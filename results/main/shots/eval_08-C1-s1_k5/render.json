@@ -1,0 +1,70 @@
+{
+  "html": "results/main/html/eval_08-C1-s1_k5.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2170,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh"
+      ]
+    },
+    "title": "Panda Riding a Motorcycle",
+    "bodyText": "🐼 Panda Riding a Motorcycle | Drag to rotate"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_08-C1-s1_k5/t0.png",
+      "bytes": 78535,
+      "sha256": "97d769332ba958972184d91ab7f25f5d6778e7d2453ca735b189c285812cf761"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_08-C1-s1_k5/t1000.png",
+      "bytes": 78103,
+      "sha256": "08f7a3ce9c33447f5e5496f51a0ef6318217a13122d789342dcf3e93ad83673c"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_08-C1-s1_k5/view_b.png",
+      "bytes": 33298,
+      "sha256": "bb4becbb8db19832b964b1e01b4a3c59d8797f481c0b26efc0dc078350867e6f"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "97d769332ba95897",
+      "t1000": "08f7a3ce9c33447f",
+      "view_b": "bb4becbb8db19832"
+    }
+  ]
+}

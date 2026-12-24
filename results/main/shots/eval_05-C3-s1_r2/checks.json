@@ -1,0 +1,163 @@
+{
+  "render": "results/main/shots/eval_05-C3-s1_r2/render.json",
+  "html": "results/main/html/eval_05-C3-s1_r2.html",
+  "prompt": null,
+  "target": [
+    {
+      "name": "goat",
+      "aliases": [
+        "goat"
+      ]
+    },
+    {
+      "name": "cart",
+      "aliases": [
+        "cart",
+        "shopping cart",
+        "trolley"
+      ]
+    }
+  ],
+  "clock": "virtual",
+  "deterministic": null,
+  "frames": {
+    "t0": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 3163,
+      "background": {
+        "r": 121,
+        "g": 162,
+        "b": 91,
+        "ratio": 0.2524
+      },
+      "nonBackgroundRatio": 0.4143,
+      "lumMean": 166.52,
+      "lumStd": 36.94
+    },
+    "t1000": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 3226,
+      "background": {
+        "r": 191,
+        "g": 227,
+        "b": 242,
+        "ratio": 0.2409
+      },
+      "nonBackgroundRatio": 0.7516,
+      "lumMean": 166.48,
+      "lumStd": 37.12
+    },
+    "view_b": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 2977,
+      "background": {
+        "r": 191,
+        "g": 227,
+        "b": 242,
+        "ratio": 0.4941
+      },
+      "nonBackgroundRatio": 0.5033,
+      "lumMean": 182.43,
+      "lumStd": 40.98
+    }
+  },
+  "diffs": {
+    "t0_vs_t1000": 0.0952,
+    "t0_vs_view_b": 0.345
+  },
+  "checks": {
+    "E0": {
+      "pass": true,
+      "source": "html.heuristic",
+      "detail": {
+        "bytes": 12388,
+        "closedHtmlTag": true,
+        "startsAsDocument": true,
+        "note": "无 gen.json 时的降级判断"
+      }
+    },
+    "E1": {
+      "pass": true,
+      "source": "render.loadError",
+      "detail": "ok"
+    },
+    "E2": {
+      "pass": true,
+      "source": "render.errors",
+      "detail": {
+        "console": 0,
+        "page": 0,
+        "requestFailed": 0,
+        "first": []
+      }
+    },
+    "E3": {
+      "pass": true,
+      "source": "pixels.t0",
+      "detail": {
+        "nonBackgroundRatio": 0.4143,
+        "uniqueColors": 3163,
+        "background": {
+          "r": 121,
+          "g": 162,
+          "b": 91,
+          "ratio": 0.2524
+        }
+      }
+    },
+    "E4": {
+      "pass": true,
+      "source": "scene.objects",
+      "detail": {
+        "groups": [
+          {
+            "name": "goat",
+            "matched": true
+          },
+          {
+            "name": "cart",
+            "matched": true
+          }
+        ],
+        "declared": {
+          "controls": "orbit",
+          "objects": [
+            "goat",
+            "shoppingCart",
+            "rig",
+            "ground"
+          ]
+        }
+      }
+    },
+    "E5": {
+      "pass": true,
+      "source": "pixels.t0_vs_view_b",
+      "detail": {
+        "diffRatio": 0.345,
+        "threshold": 0.005
+      }
+    },
+    "E6": {
+      "pass": true,
+      "source": "pixels.t0_vs_t1000",
+      "detail": {
+        "diffRatio": 0.0952,
+        "threshold": 0.005
+      }
+    }
+  },
+  "Q_exec": 7,
+  "Q_exec_max": 7,
+  "scored": 7,
+  "judged_only": [],
+  "thresholds": {
+    "nonBackgroundMin": 0.02,
+    "uniqueColorsMin": 8,
+    "frameDiffMin": 0.005,
+    "pixelTolerance": 8
+  }
+}

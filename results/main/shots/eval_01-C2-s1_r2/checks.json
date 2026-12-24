@@ -1,0 +1,165 @@
+{
+  "render": "results/main/shots/eval_01-C2-s1_r2/render.json",
+  "html": "results/main/html/eval_01-C2-s1_r2.html",
+  "prompt": null,
+  "target": [
+    {
+      "name": "pelican",
+      "aliases": [
+        "pelican"
+      ]
+    },
+    {
+      "name": "bicycle",
+      "aliases": [
+        "bicycle",
+        "bike",
+        "cycle"
+      ]
+    }
+  ],
+  "clock": "virtual",
+  "deterministic": null,
+  "frames": {
+    "t0": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 7314,
+      "background": {
+        "r": 159,
+        "g": 211,
+        "b": 232,
+        "ratio": 0.349
+      },
+      "nonBackgroundRatio": 0.6433,
+      "lumMean": 167.18,
+      "lumStd": 33.15
+    },
+    "t1000": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 7383,
+      "background": {
+        "r": 159,
+        "g": 211,
+        "b": 232,
+        "ratio": 0.3492
+      },
+      "nonBackgroundRatio": 0.643,
+      "lumMean": 167.18,
+      "lumStd": 33.17
+    },
+    "view_b": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 9152,
+      "background": {
+        "r": 159,
+        "g": 211,
+        "b": 232,
+        "ratio": 0.5369
+      },
+      "nonBackgroundRatio": 0.4553,
+      "lumMean": 176.27,
+      "lumStd": 34.71
+    }
+  },
+  "diffs": {
+    "t0_vs_t1000": 0.0227,
+    "t0_vs_view_b": 0.2491
+  },
+  "checks": {
+    "E0": {
+      "pass": true,
+      "source": "html.heuristic",
+      "detail": {
+        "bytes": 11519,
+        "closedHtmlTag": true,
+        "startsAsDocument": true,
+        "note": "无 gen.json 时的降级判断"
+      }
+    },
+    "E1": {
+      "pass": true,
+      "source": "render.loadError",
+      "detail": "ok"
+    },
+    "E2": {
+      "pass": true,
+      "source": "render.errors",
+      "detail": {
+        "console": 0,
+        "page": 0,
+        "requestFailed": 0,
+        "first": []
+      }
+    },
+    "E3": {
+      "pass": true,
+      "source": "pixels.t0",
+      "detail": {
+        "nonBackgroundRatio": 0.6433,
+        "uniqueColors": 7314,
+        "background": {
+          "r": 159,
+          "g": 211,
+          "b": 232,
+          "ratio": 0.349
+        }
+      }
+    },
+    "E4": {
+      "pass": false,
+      "source": "scene.objects",
+      "detail": {
+        "groups": [
+          {
+            "name": "pelican",
+            "matched": false
+          },
+          {
+            "name": "bicycle",
+            "matched": false
+          }
+        ],
+        "declared": {
+          "controls": "orbit",
+          "objects": [
+            "Group",
+            "Group",
+            "Group",
+            "Group",
+            "Group",
+            "Mesh"
+          ]
+        }
+      }
+    },
+    "E5": {
+      "pass": true,
+      "source": "pixels.t0_vs_view_b",
+      "detail": {
+        "diffRatio": 0.2491,
+        "threshold": 0.005
+      }
+    },
+    "E6": {
+      "pass": true,
+      "source": "pixels.t0_vs_t1000",
+      "detail": {
+        "diffRatio": 0.0227,
+        "threshold": 0.005
+      }
+    }
+  },
+  "Q_exec": 6,
+  "Q_exec_max": 7,
+  "scored": 7,
+  "judged_only": [],
+  "thresholds": {
+    "nonBackgroundMin": 0.02,
+    "uniqueColorsMin": 8,
+    "frameDiffMin": 0.005,
+    "pixelTolerance": 8
+  }
+}

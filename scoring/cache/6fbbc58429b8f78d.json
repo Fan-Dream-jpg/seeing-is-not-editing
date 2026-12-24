@@ -1,0 +1,11 @@
+{
+  "S1": 0,
+  "S2": 2,
+  "S3": 0,
+  "S4": 0,
+  "S5": 1,
+  "why": "No giraffe visible; striped balloon present with basket below, but giraffe head constraint unmet.",
+  "judge_model": "deepseek-flash",
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+  "at": "2026-12-13T16:45:39.848Z"
+}

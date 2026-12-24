@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fox Skipping Rope</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b2233; }
+  canvas { display: block; }
+  #hint {
+    position: fixed; left: 12px; bottom: 10px; color: #cfd8ea;
+    font: 13px/1.4 system-ui, sans-serif; opacity: .75; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="hint">Drag to rotate · scroll to zoom</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ---------- renderer / scene / camera ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1b2233);
+scene.fog = new THREE.Fog(0x1b2233, 12, 30);
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(4.2, 3.2, 6.4);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.35, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 3;
+controls.maxDistance = 16;
+controls.maxPolarAngle = Math.PI * 0.495;
+
+// ---------- lights ----------
+scene.add(new THREE.HemisphereLight(0xbdd7ff, 0x2a2438, 0.85));
+
+const key = new THREE.DirectionalLight(0xfff1dc, 2.1);
+key.position.set(5, 8, 5);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.near = 1;
+key.shadow.camera.far = 25;
+key.shadow.camera.left = -6;
+key.shadow.camera.right = 6;
+key.shadow.camera.top = 6;
+key.shadow.camera.bottom = -6;
+key.shadow.bias = -0.0006;
+scene.add(key);
+
+const rim = new THREE.DirectionalLight(0x7fa8ff, 1.0);
+rim.position.set(-5, 3, -5);
+scene.add(rim);
+
+// ---------- ground ----------
+const groundMat = new THREE.MeshStandardMaterial({ color: 0x3b4a63, roughness: 0.95 });
+const ground = new THREE.Mesh(new THREE.CircleGeometry(14, 64), groundMat);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const grid = new THREE.GridHelper(20, 20, 0x51637f, 0x44536b);
+grid.material.transparent = true;
+grid.material.opacity = 0.35;
+grid.position.y = 0.002;
+scene.add(grid);
+
+// ---------- fox materials ----------
+const furOrange = new THREE.MeshStandardMaterial({ color: 0xe2691f, roughness: 0.7 });
+const furLight  = new THREE.MeshStandardMaterial({ color: 0xfff3e2, roughness: 0.75 });
+const furDark   = new THREE.MeshStandardMaterial({ color: 0x2b1d16, roughness: 0.6 });
+const eyeMat    = new THREE.MeshStandardMaterial({ color: 0x14100d, roughness: 0.25 });
+const noseMat   = new THREE.MeshStandardMaterial({ color: 0x1a1210, roughness: 0.3 });
+const ropeMat   = new THREE.MeshStandardMaterial({ color: 0x4ec6e0, roughness: 0.45, metalness: 0.1 });
+const gripMat   = new THREE.MeshStandardMaterial({ color: 0xd94f5c, roughness: 0.5 });
+
+// ---------- fox group ----------
+const fox = new THREE.Group();
+fox.name = "fox";
+fox.position.y = 0;
+scene.add(fox);
+
+// torso (upright, slightly pear shaped)
+const torso = new THREE.Mesh(new THREE.SphereGeometry(0.62, 32, 24), furOrange);
+torso.name = "torso";
+torso.scale.set(0.95, 1.18, 0.8);
+torso.position.y = 1.12;
+torso.castShadow = true;
+fox.add(torso);
+
+// chest / belly patch
+const belly = new THREE.Mesh(new THREE.SphereGeometry(0.5, 28, 20), furLight);
+belly.name = "belly";
+belly.scale.set(0.78, 1.0, 0.55);
+belly.position.set(0, 1.06, 0.26);
+belly.castShadow = true;
+fox.add(belly);
+
+// neck fluff
+const neck = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 18), furLight);
+neck.name = "neck";
+neck.scale.set(1.0, 0.8, 0.9);
+neck.position.set(0, 1.68, 0.04);
+neck.castShadow = true;
+fox.add(neck);
+
+// ---------- head ----------
+const head = new THREE.Group();
+head.name = "head";
+head.position.set(0, 2.02, 0.02);
+fox.add(head);
+
+const skull = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 24), furOrange);
+skull.name = "skull";
+skull.scale.set(1.0, 0.92, 0.95);
+skull.castShadow = true;
+head.add(skull);
+
+// muzzle
+const muzzle = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.62, 24), furLight);
+muzzle.name = "muzzle";
+muzzle.rotation.x = Math.PI / 2;
+muzzle.position.set(0, -0.07, 0.5);
+muzzle.castShadow = true;
+head.add(muzzle);
+
+const nose = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), noseMat);
+nose.name = "nose";
+nose.position.set(0, -0.05, 0.79);
+head.add(nose);
+
+// cheeks
+const cheeks = [];
+[-1, 1].forEach(s => {
+  const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.2, 20, 16), furLight);
+  cheek.name = "cheek";
+  cheek.scale.set(0.9, 0.7, 0.6);
+  cheek.position.set(0.2 * s, -0.12, 0.3);
+  head.add(cheek);
+  cheeks.push(cheek);
+});
+
+// eyes
+const eyes = [];
+[-1, 1].forEach(s => {
+  const eye = new THREE.Mesh(new THREE.SphereGeometry(0.062, 16, 12), eyeMat);
+  eye.name = "eye";
+  eye.position.set(0.17 * s, 0.09, 0.37);
+  head.add(eye);
+  eyes.push(eye);
+  const glint = new THREE.Mesh(
+    new THREE.SphereGeometry(0.02, 8, 6),
+    new THREE.MeshBasicMaterial({ color: 0xffffff })
+  );
+  glint.name = "glint";
+  glint.position.set(0.19 * s, 0.12, 0.42);
+  head.add(glint);
+  eyes.push(glint);
+});
+
+// ears (tapered triangles)
+const ears = [];
+function makeEar(side) {
+  const ear = new THREE.Group();
+  ear.name = "ear";
+  const outer = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.52, 4), furOrange);
+  outer.name = "earOuter";
+  outer.position.y = 0.26;
+  outer.castShadow = true;
+  ear.add(outer);
+  const inner = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.36, 4), furDark);
+  inner.name = "earInner";
+  inner.position.set(0, 0.24, 0.06);
+  ear.add(inner);
+  ear.position.set(0.26 * side, 0.34, -0.02);
+  ear.rotation.z = -0.28 * side;
+  ear.rotation.x = -0.12;
+  return ear;
+}
+ears.push(makeEar(1));
+ears.push(makeEar(-1));
+head.add(ears[0]);
+head.add(ears[1]);
+
+// ---------- arms (pivot at shoulder so they swing) ----------
+function makeArm(side) {
+  const pivot = new THREE.Group();
+  pivot.name = side > 0 ? "armL" : "armR";
+  pivot.position.set(0.53 * side, 1.5, 0.08);
+
+  const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, 0.36, 8, 16), furOrange);
+  upper.name = "upperArm";
+  upper.position.y = -0.24;
+  upper.castShadow = true;
+  pivot.add(upper);
+
+  const paw = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 12), furDark);
+  paw.name = side > 0 ? "pawL" : "pawR";
+  paw.position.y = -0.5;
+  paw.castShadow = true;
+  pivot.add(paw);
+
+  fox.add(pivot);
+  return { pivot, paw, upper };
+}
+const armL = makeArm(1);
+const armR = makeArm(-1);
+
+// ---------- legs (pivot at hip) ----------
+function makeLeg(side) {
+  const pivot = new THREE.Group();
+  pivot.name = side > 0 ? "legL" : "legR";
+  pivot.position.set(0.24 * side, 0.68, 0);
+
+  const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.3, 8, 16), furOrange);
+  thigh.name = "thigh";
+  thigh.position.y = -0.2;
+  thigh.castShadow = true;
+  pivot.add(thigh);
+
+  const foot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), furDark);
+  foot.name = "foot";
+  foot.scale.set(1.0, 0.7, 1.5);
+  foot.position.set(0, -0.44, 0.06);
+  foot.castShadow = true;
+  pivot.add(foot);
+
+  fox.add(pivot);
+  return { pivot, thigh, foot };
+}
+const legL = makeLeg(1);
+const legR = makeLeg(-1);
+
+// ---------- tail ----------
+const tail = new THREE.Group();
+tail.name = "tail";
+tail.position.set(0, 0.95, -0.5);
+const tailGeo = new THREE.CapsuleGeometry(0.19, 0.75, 10, 20);
+const tailBody = new THREE.Mesh(tailGeo, furOrange);
+tailBody.name = "tailBody";
+tailBody.position.set(0, -0.35, -0.18);
+tailBody.rotation.x = -0.9;
+tailBody.castShadow = true;
+tail.add(tailBody);
+const tailTip = new THREE.Mesh(new THREE.SphereGeometry(0.2, 20, 16), furLight);
+tailTip.name = "tailTip";
+tailTip.position.set(0, -0.72, -0.42);
+tailTip.castShadow = true;
+tail.add(tailTip);
+fox.add(tail);
+
+// ---------- skipping rope ----------
+// Static handles (held in paws); the rope itself is a dynamic line loop.
+const ropeGroup = new THREE.Group();
+ropeGroup.name = "rope";
+scene.add(ropeGroup);
+
+function makeHandle(side) {
+  const g = new THREE.Group();
+  g.name = side > 0 ? "handleL" : "handleR";
+  const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.34, 12), gripMat);
+  grip.name = "grip";
+  grip.castShadow = true;
+  g.add(grip);
+  const capA = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), ropeMat);
+  capA.name = "cap";
+  capA.position.y = 0.17;
+  g.add(capA);
+  const capB = capA.clone();
+  capB.name = "cap";
+  capB.position.y = -0.17;
+  g.add(capB);
+  return g;
+}
+const handleL = makeHandle(1);
+const handleR = makeHandle(-1);
+ropeGroup.add(handleL, handleR);
+
+// Rope curve, rebuilt each frame.
+const ROPE_SEGMENTS = 90;
+const ropePositions = new Float32Array((ROPE_SEGMENTS + 1) * 3);
+const ropeGeom = new THREE.BufferGeometry();
+ropeGeom.setAttribute('position', new THREE.BufferAttribute(ropePositions, 3));
+const ropeLine = new THREE.LineLoop(
+  ropeGeom,
+  new THREE.LineBasicMaterial({ color: 0x4ec6e0 })
+);
+ropeLine.name = "ropeLine";
+ropeGroup.add(ropeLine);
+
+// ---------- animation state ----------
+const clock = new THREE.Clock();
+const pawPos = { L: new THREE.Vector3(), R: new THREE.Vector3() };
+const tmpQuat = new THREE.Quaternion();
+
+let skipPhase = 0;      // rope rotation phase
+let jumpPhase = 0;      // body bounce phase
+
+function updateRope(t) {
+  // Paw world positions (after arm swing is applied)
+  armL.paw.getWorldPosition(pawPos.L);
+  armR.paw.getWorldPosition(pawPos.R);
+
+  // place handles in the paws
+  handleL.position.copy(pawPos.L);
+  handleR.position.copy(pawPos.R);
+  handleL.quaternion.copy(armL.pivot.getWorldQuaternion(tmpQuat));
+  handleR.quaternion.copy(armR.pivot.getWorldQuaternion(tmpQuat));
+
+  // rope hangs from the two paw points, swinging under and around.
+  const a = pawPos.L, b = pawPos.R;
+  const span = a.distanceTo(b);
+
+  const swing = Math.sin(skipPhase) * 0.9;   // side-to-side travel
+  const lift  = Math.cos(skipPhase);
+
+  const arr = ropePositions;
+  const n = ROPE_SEGMENTS;
+
+  for (let i = 0; i <= n; i++) {
+    const u = i / n;                     // 0..1 around loop
+    let p;
+
+    if (u < 0.5) {
+      // lower part of the loop: sags beneath the fox, sweeping forward/back
+      const v = u / 0.5;                 // 0..1 from left paw to right paw
+      const dip = Math.sin(v * Math.PI); // 0 at ends, 1 in middle
+      p = new THREE.Vector3().lerpVectors(a, b, v);
+      p.y -= (1.55 + 0.25 * lift) * dip;    // sag depth
+      p.z += swing * (v - 0.5) * 2.0 * dip; // pendulum sweep
+    } else {
+      // upper part: sweeps up and over, offset the other way
+      const v = (u - 0.5) / 0.5;         // 0..1
+      const arc = Math.sin(v * Math.PI);
+      p = new THREE.Vector3().lerpVectors(b, a, v);
+      p.y += (span * 0.55 + 0.35) * arc;
+      p.z -= (1.1 * swing) * arc;
+    }
+
+    arr[i * 3 + 0] = p.x;
+    arr[i * 3 + 1] = Math.max(p.y, 0.02);
+    arr[i * 3 + 2] = p.z;
+  }
+  ropeGeom.attributes.position.needsUpdate = true;
+  ropeGeom.computeBoundingSphere();
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+
+  // rope / skip cadence
+  const ROPE_SPEED = 4.6;
+  skipPhase += dt * ROPE_SPEED;
+  jumpPhase = skipPhase;
+
+  // body bounce: small hop once per rope cycle
+  const hop = Math.max(0, Math.sin(jumpPhase)) * 0.22;
+  fox.position.y = hop;
+
+  // squash/stretch
+  const stretch = 1 + Math.max(0, Math.sin(jumpPhase)) * 0.045;
+  torso.scale.set(0.95 / stretch, 1.18 * stretch, 0.8 / stretch);
+
+  // arms swing gently with the rope
+  armL.pivot.rotation.x = -0.55 + Math.sin(skipPhase) * 0.18;
+  armL.pivot.rotation.z = 0.45;
+  armR.pivot.rotation.x = -0.55 - Math.sin(skipPhase) * 0.18;
+  armR.pivot.rotation.z = -0.45;
+
+  // legs kick on the hop — right foot lifts first, then left
+  const kL = Math.max(0, Math.sin(jumpPhase));
+  const kR = Math.max(0, Math.sin(jumpPhase + Math.PI));
+  legL.pivot.rotation.x = kL * 0.6;
+  legR.pivot.rotation.x = kR * 0.6;
+
+  // head bob & slight tilt toward the rope's sway
+  head.rotation.x = -0.04 + Math.sin(jumpPhase * 2) * 0.03;
+  head.rotation.y = Math.sin(skipPhase) * 0.1;
+  head.position.y = 2.02 + hop * 0.25;
+
+  // tail wag
+  tail.rotation.y = Math.sin(t * 2.4) * 0.35;
+  tail.rotation.x = Math.sin(t * 1.7) * 0.08;
+
+  // update matrices so paw world positions are current for the rope
+  fox.updateMatrixWorld(true);
+  updateRope(t);
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+animate();
+
+// ---------- resize ----------
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ---------- required globals ----------
+window.__scene = {
+  objects: [
+    // fox subject
+    fox, torso, belly, neck, head, skull, muzzle, nose,
+    ...cheeks, ...eyes, ...ears,
+    armL.pivot, armL.paw, armL.upper,
+    armR.pivot, armR.paw, armR.upper,
+    legL.pivot, legL.thigh, legL.foot,
+    legR.pivot, legR.thigh, legR.foot,
+    tail, tailBody, tailTip,
+    // skipping rope prop
+    ropeGroup, handleL, handleR, ropeLine,
+    // scene helpers
+    ground, grid
+  ],
+  controls: "orbit"
+};
+</script>
+</body>
+</html>

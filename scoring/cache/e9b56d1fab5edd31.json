@@ -1,0 +1,11 @@
+{
+  "S1": 2,
+  "S2": 2,
+  "S3": 1,
+  "S4": 1,
+  "S5": 1,
+  "why": "Goat and cart recognizable, but goat's hooves don't clearly grip handle; apple appears on ground outside cart.",
+  "judge_model": "deepseek-flash",
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+  "at": "2026-12-13T16:45:13.859Z"
+}

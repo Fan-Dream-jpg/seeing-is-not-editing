@@ -1,0 +1,64 @@
+{
+  "html": "results/main/html/eval_10-C1-s1_k1.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2161,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh"
+      ]
+    },
+    "title": "Cat Fishing from a Small Boat",
+    "bodyText": "Cat Fishing 🐱🎣 — Drag to rotate"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_10-C1-s1_k1/t0.png",
+      "bytes": 26520,
+      "sha256": "f173d85648327d100bfb7f70b758ab473afdce32a7d14a97e313c3fa1803aaf5"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_10-C1-s1_k1/t1000.png",
+      "bytes": 26744,
+      "sha256": "6899cf4d82d5b57dc008773afd498f7acf0fe0c4d358650314d1675d9e2a47d1"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_10-C1-s1_k1/view_b.png",
+      "bytes": 24060,
+      "sha256": "839721fea2062e1d3274bba6586f0cad35376a8c40f7baadaadf66974de8b20f"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "f173d85648327d10",
+      "t1000": "6899cf4d82d5b57d",
+      "view_b": "839721fea2062e1d"
+    }
+  ]
+}

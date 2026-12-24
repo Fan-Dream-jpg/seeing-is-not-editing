@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frog Playing Drum</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #111; }
+  canvas { display: block; }
+  #info {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #ddd;
+    font-family: sans-serif;
+    font-size: 14px;
+    pointer-events: none;
+    background: rgba(0,0,0,0.5);
+    padding: 8px 12px;
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+<div id="info">🐸 Frog Playing a Drum — drag to orbit</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// --- Scene ---
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x223322);
+scene.fog = new THREE.Fog(0x223322, 8, 20);
+
+// --- Camera ---
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(4, 3, 6);
+camera.lookAt(0, 0.8, 0);
+
+// --- Renderer ---
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+// --- Orbit Controls ---
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.8, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.minDistance = 3;
+controls.maxDistance = 15;
+controls.maxPolarAngle = Math.PI / 2.1;
+
+// --- Lights ---
+// Ambient
+const ambient = new THREE.AmbientLight(0xffffff, 0.5);
+scene.add(ambient);
+
+// Key light
+const keyLight = new THREE.DirectionalLight(0xfff5e0, 2.5);
+keyLight.position.set(5, 8, 5);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.width = 1024;
+keyLight.shadow.mapSize.height = 1024;
+keyLight.shadow.camera.near = 1;
+keyLight.shadow.camera.far = 20;
+keyLight.shadow.camera.left = -5;
+keyLight.shadow.camera.right = 5;
+keyLight.shadow.camera.top = 5;
+keyLight.shadow.camera.bottom = -5;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+// Fill light
+const fillLight = new THREE.DirectionalLight(0x88aaff, 0.8);
+fillLight.position.set(-4, 3, -3);
+scene.add(fillLight);
+
+// Rim / back light
+const rimLight = new THREE.DirectionalLight(0xffaa66, 1.2);
+rimLight.position.set(-2, 4, -6);
+scene.add(rimLight);
+
+// Ground plane
+const groundGeo = new THREE.CircleGeometry(12, 32);
+const groundMat = new THREE.MeshStandardMaterial({ color: 0x2a4a2a, roughness: 0.95, metalness: 0.0 });
+const ground = new THREE.Mesh(groundGeo, groundMat);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// --- Objects array for window.__scene ---
+const objects = [];
+
+// ============================================================
+// FROG
+// ============================================================
+const frogGroup = new THREE.Group();
+frogGroup.position.set(0, 0, 0.2);
+
+const frogGreen = new THREE.MeshStandardMaterial({ color: 0x4caf50, roughness: 0.6, metalness: 0.05 });
+const frogDarkGreen = new THREE.MeshStandardMaterial({ color: 0x388e3c, roughness: 0.7, metalness: 0.05 });
+const frogBelly = new THREE.MeshStandardMaterial({ color: 0xa5d6a7, roughness: 0.8, metalness: 0.0 });
+const frogEyeWhite = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
+const frogEyeBlack = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.2 });
+const frogMouth = new THREE.MeshStandardMaterial({ color: 0x1b5e20, roughness: 0.8 });
+
+// --- Body (squat sphere) ---
+const bodyGeo = new THREE.SphereGeometry(0.85, 32, 24);
+const body = new THREE.Mesh(bodyGeo, frogGreen);
+body.scale.set(1.0, 0.75, 0.9);
+body.position.y = 0.65;
+body.castShadow = true;
+body.receiveShadow = true;
+frogGroup.add(body);
+
+// Belly patch
+const bellyGeo = new THREE.SphereGeometry(0.6, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.55);
+const belly = new THREE.Mesh(bellyGeo, frogBelly);
+belly.scale.set(1.0, 0.5, 0.85);
+belly.position.set(0, 0.55, 0.35);
+belly.rotation.x = 0.25;
+belly.castShadow = true;
+frogGroup.add(belly);
+
+// --- Head (merged into body for frog look, but add distinct top) ---
+// Frog head is basically part of body, so we add eyes on top
+
+// --- Eyes (two bumps on top) ---
+const eyePositions = [
+  { x: -0.42, y: 1.25, z: 0.55 },
+  { x:  0.42, y: 1.25, z: 0.55 }
+];
+
+eyePositions.forEach(pos => {
+  // Eye bump (sphere)
+  const bumpGeo = new THREE.SphereGeometry(0.28, 20, 20);
+  const bump = new THREE.Mesh(bumpGeo, frogGreen);
+  bump.position.set(pos.x, pos.y, pos.z);
+  bump.castShadow = true;
+  frogGroup.add(bump);
+
+  // White of eye
+  const whiteGeo = new THREE.SphereGeometry(0.18, 16, 16);
+  const white = new THREE.Mesh(whiteGeo, frogEyeWhite);
+  white.position.set(pos.x, pos.y + 0.08, pos.z + 0.12);
+  white.castShadow = true;
+  frogGroup.add(white);
+
+  // Pupil
+  const pupilGeo = new THREE.SphereGeometry(0.09, 12, 12);
+  const pupil = new THREE.Mesh(pupilGeo, frogEyeBlack);
+  pupil.position.set(pos.x, pos.y + 0.08, pos.z + 0.26);
+  pupil.castShadow = true;
+  frogGroup.add(pupil);
+});
+
+// --- Mouth (wide curve) ---
+const mouthGeo = new THREE.TorusGeometry(0.3, 0.04, 8, 24, Math.PI);
+const mouth = new THREE.Mesh(mouthGeo, frogMouth);
+mouth.position.set(0, 0.62, 0.78);
+mouth.rotation.x = 0.2;
+mouth.rotation.z = 0.1;
+frogGroup.add(mouth);
+
+// --- Nostrils (two tiny spheres) ---
+const nostrilMat = new THREE.MeshStandardMaterial({ color: 0x2e7d32 });
+[-0.12, 0.12].forEach(x => {
+  const nGeo = new THREE.SphereGeometry(0.04, 8, 8);
+  const n = new THREE.Mesh(nGeo, nostrilMat);
+  n.position.set(x, 0.95, 0.82);
+  frogGroup.add(n);
+});
+
+// --- Front legs (arms) ---
+const armGeo = new THREE.CylinderGeometry(0.1, 0.12, 0.7, 12, 4);
+const armMat = frogDarkGreen;
+
+// Left arm - holding drumstick
+const leftArm = new THREE.Mesh(armGeo, armMat);
+leftArm.position.set(-0.7, 0.45, 0.55);
+leftArm.rotation.z = 0.7;
+leftArm.rotation.x = -0.3;
+leftArm.castShadow = true;
+frogGroup.add(leftArm);
+
+// Left hand (sphere)
+const leftHandGeo = new THREE.SphereGeometry(0.14, 12, 12);
+const leftHand = new THREE.Mesh(leftHandGeo, frogGreen);
+leftHand.position.set(-1.05, 0.15, 0.75);
+leftHand.castShadow = true;
+frogGroup.add(leftHand);
+
+// Right arm
+const rightArm = new THREE.Mesh(armGeo, armMat);
+rightArm.position.set(0.7, 0.45, 0.55);
+rightArm.rotation.z = -0.7;
+rightArm.rotation.x = -0.3;
+rightArm.castShadow = true;
+frogGroup.add(rightArm);
+
+// Right hand
+const rightHandGeo = new THREE.SphereGeometry(0.14, 12, 12);
+const rightHand = new THREE.Mesh(rightHandGeo, frogGreen);
+rightHand.position.set(1.05, 0.15, 0.75);
+rightHand.castShadow = true;
+frogGroup.add(rightHand);
+
+// --- Back legs (folded, big thighs) ---
+const backLegGeo = new THREE.SphereGeometry(0.35, 16, 14);
+const backLegMat = frogGreen;
+
+// Left thigh
+const leftThigh = new THREE.Mesh(backLegGeo, backLegMat);
+leftThigh.scale.set(1.0, 0.7, 1.2);
+leftThigh.position.set(-0.75, 0.35, -0.35);
+leftThigh.rotation.z = 0.3;
+leftThigh.castShadow = true;
+frogGroup.add(leftThigh);
+
+// Right thigh
+const rightThigh = new THREE.Mesh(backLegGeo, backLegMat);
+rightThigh.scale.set(1.0, 0.7, 1.2);
+rightThigh.position.set(0.75, 0.35, -0.35);
+rightThigh.rotation.z = -0.3;
+rightThigh.castShadow = true;
+frogGroup.add(rightThigh);
+
+// Left foot
+const footGeo = new THREE.SphereGeometry(0.22, 12, 10);
+const leftFoot = new THREE.Mesh(footGeo, frogDarkGreen);
+leftFoot.scale.set(0.9, 0.5, 1.4);
+leftFoot.position.set(-0.65, 0.08, 0.15);
+leftFoot.castShadow = true;
+frogGroup.add(leftFoot);
+
+// Right foot
+const rightFoot = new THREE.Mesh(footGeo, frogDarkGreen);
+rightFoot.scale.set(0.9, 0.5, 1.4);
+rightFoot.position.set(0.65, 0.08, 0.15);
+rightFoot.castShadow = true;
+frogGroup.add(rightFoot);
+
+scene.add(frogGroup);
+objects.push(frogGroup);
+
+// ============================================================
+// DRUM
+// ============================================================
+const drumGroup = new THREE.Group();
+drumGroup.position.set(0, 0.55, 1.5);
+
+// Drum body (cylinder)
+const drumBodyGeo = new THREE.CylinderGeometry(0.65, 0.65, 0.7, 32);
+const drumBodyMat = new THREE.MeshStandardMaterial({ color: 0x8b4513, roughness: 0.7, metalness: 0.1 });
+const drumBody = new THREE.Mesh(drumBodyGeo, drumBodyMat);
+drumBody.castShadow = true;
+drumBody.receiveShadow = true;
+drumGroup.add(drumBody);
+
+// Drum head (top skin)
+const drumHeadGeo = new THREE.CylinderGeometry(0.66, 0.66, 0.06, 32);
+const drumHeadMat = new THREE.MeshStandardMaterial({ color: 0xf5e6c8, roughness: 0.9, metalness: 0.0 });
+const drumHead = new THREE.Mesh(drumHeadGeo, drumHeadMat);
+drumHead.position.y = 0.38;
+drumHead.castShadow = true;
+drumHead.receiveShadow = true;
+drumGroup.add(drumHead);
+
+// Drum rim (top ring)
+const rimGeo = new THREE.TorusGeometry(0.66, 0.04, 10, 40);
+const rimMat = new THREE.MeshStandardMaterial({ color: 0xd4a017, roughness: 0.4, metalness: 0.6 });
+const rim = new THREE.Mesh(rimGeo, rimMat);
+rim.rotation.x = Math.PI / 2;
+rim.position.y = 0.36;
+rim.castShadow = true;
+drumGroup.add(rim);
+
+// Bottom rim
+const rimBottom = new THREE.Mesh(rimGeo, rimMat);
+rimBottom.rotation.x = Math.PI / 2;
+rimBottom.position.y = -0.36;
+rimBottom.castShadow = true;
+drumGroup.add(rimBottom);
+
+// Tension ropes / lacing (thin cylinders around drum)
+const ropeMat = new THREE.MeshStandardMaterial({ color: 0xc9a86c, roughness: 0.8 });
+for (let i = 0; i < 8; i++) {
+  const angle = (i / 8) * Math.PI * 2;
+  const ropeGeo = new THREE.CylinderGeometry(0.015, 0.015, 0.72, 4);
+  const rope = new THREE.Mesh(ropeGeo, ropeMat);
+  rope.position.set(Math.cos(angle) * 0.65, 0, Math.sin(angle) * 0.65);
+  drumGroup.add(rope);
+}
+
+// Drum stand (three legs)
+const standMat = new THREE.MeshStandardMaterial({ color: 0x3e2723, roughness: 0.8 });
+for (let i = 0; i < 3; i++) {
+  const angle = (i / 3) * Math.PI * 2 + Math.PI / 6;
+  const legGeo = new THREE.CylinderGeometry(0.04, 0.05, 0.9, 8);
+  const leg = new THREE.Mesh(legGeo, standMat);
+  leg.position.set(Math.cos(angle) * 0.55, -0.75, Math.sin(angle) * 0.55);
+  // Slight outward tilt
+  const tiltAngle = 0.25;
+  leg.rotation.z = -Math.cos(angle) * tiltAngle;
+  leg.rotation.x = Math.sin(angle) * tiltAngle;
+  leg.castShadow = true;
+  drumGroup.add(leg);
+}
+
+scene.add(drumGroup);
+objects.push(drumGroup);
+
+// ============================================================
+// DRUMSTICKS
+// ============================================================
+// Left drumstick (in left hand)
+const stickMat = new THREE.MeshStandardMaterial({ color: 0xdeb887, roughness: 0.6 });
+const stickTipMat = new THREE.MeshStandardMaterial({ color: 0xcccccc, roughness: 0.4, metalness: 0.3 });
+
+function createDrumstick() {
+  const stickGroup = new THREE.Group();
+  const shaftGeo = new THREE.CylinderGeometry(0.03, 0.035, 0.8, 8);
+  const shaft = new THREE.Mesh(shaftGeo, stickMat);
+  shaft.castShadow = true;
+  stickGroup.add(shaft);
+
+  const tipGeo = new THREE.SphereGeometry(0.05, 8, 8);
+  const tip = new THREE.Mesh(tipGeo, stickTipMat);
+  tip.position.y = 0.42;
+  tip.castShadow = true;
+  stickGroup.add(tip);
+
+  return stickGroup;
+}
+
+// Left stick - angled down toward drum
+const leftStick = createDrumstick();
+leftStick.position.set(-1.05, 0.15, 0.75);
+leftStick.rotation.z = -0.6;
+leftStick.rotation.x = 0.5;
+leftStick.rotation.y = 0.3;
+scene.add(leftStick);
+objects.push(leftStick);
+
+// Right stick - raised, angled toward drum
+const rightStick = createDrumstick();
+rightStick.position.set(1.05, 0.15, 0.75);
+rightStick.rotation.z = 0.4;
+rightStick.rotation.x = -0.3;
+rightStick.rotation.y = -0.2;
+scene.add(rightStick);
+objects.push(rightStick);
+
+// ============================================================
+// ANIMATION: Frog drumming
+// ============================================================
+const clock = new THREE.Clock();
+
+// Store original positions
+const leftArmOrig = { rotZ: 0.7, rotX: -0.3 };
+const rightArmOrig = { rotZ: -0.7, rotX: -0.3 };
+const leftStickOrig = { z: -0.6, x: 0.5 };
+const rightStickOrig = { z: 0.4, x: -0.3 };
+const leftHandOrig = { y: 0.15, x: -1.05, z: 0.75 };
+const rightHandOrig = { y: 0.15, x: 1.05, z: 0.75 };
+
+// Small decorative lily pad
+const lilyMat = new THREE.MeshStandardMaterial({ color: 0x2e7d32, roughness: 0.9, side: THREE.DoubleSide });
+const lilyGeo = new THREE.CircleGeometry(0.8, 20);
+const lily = new THREE.Mesh(lilyGeo, lilyMat);
+lily.rotation.x = -Math.PI / 2;
+lily.position.set(-2.5, 0.02, -1.5);
+lily.receiveShadow = true;
+scene.add(lily);
+
+// Another lily pad
+const lily2 = new THREE.Mesh(lilyGeo, lilyMat);
+lily2.rotation.x = -Math.PI / 2;
+lily2.position.set(2.2, 0.02, -2.0);
+lily2.scale.set(0.6, 0.6, 0.6);
+lily2.receiveShadow = true;
+scene.add(lily2);
+
+// ============================================================
+// RESIZE
+// ============================================================
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ============================================================
+// RENDER LOOP
+// ============================================================
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  // Frog subtle breathing/bobbing
+  frogGroup.position.y = Math.sin(t * 2) * 0.02;
+
+  // Drumming motion - beat pattern (two hits per cycle)
+  // Beat frequency
+  const beatPhase = t * 6.0;
+  const beat1 = Math.pow(Math.max(0, Math.sin(beatPhase)), 8);
+  const beat2 = Math.pow(Math.max(0, Math.sin(beatPhase + Math.PI)), 8);
+
+  // Right arm beats (main rhythm)
+  const rightDown = beat1 * 0.9;
+  rightArm.rotation.z = rightArmOrig.rotZ - rightDown * 1.0;
+  rightArm.rotation.x = rightArmOrig.rotX + rightDown * 0.8;
+  rightStick.rotation.z = rightStickOrig.z - rightDown * 0.7;
+  rightStick.rotation.x = rightStickOrig.x + rightDown * 1.2;
+  rightStick.position.y = rightHandOrig.y + rightDown * -0.25;
+  rightStick.position.z = rightHandOrig.z + rightDown * 0.7;
+
+  // Left arm beats (offbeat)
+  const leftDown = beat2 * 0.7;
+  leftArm.rotation.z = leftArmOrig.rotZ + leftDown * 1.0;
+  leftArm.rotation.x = leftArmOrig.rotX + leftDown * 0.6;
+  leftStick.rotation.z = leftStickOrig.z + leftDown * 0.6;
+  leftStick.rotation.x = leftStickOrig.x + leftDown * 1.0;
+  leftStick.position.y = leftHandOrig.y + leftDown * -0.2;
+  leftStick.position.z = leftHandOrig.z + leftDown * 0.6;
+
+  // Head bobbing with beat
+  const headBob = Math.sin(beatPhase) * 0.03;
+  frogGroup.children.forEach((child, i) => {
+    // Subtle rotation for head area
+  });
+
+  // Drum head vibration when hit
+  const drumVib = Math.max(beat1, beat2) * 0.008;
+  drumHead.position.y = 0.38 + drumVib;
+
+  // Subtle eye blink
+  const blink = Math.sin(t * 0.8) > 0.98 ? 0.2 : 1.0;
+  // (eyes don't move much for simplicity)
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+animate();
+
+// ============================================================
+// EXPOSE SCENE
+// ============================================================
+window.__scene = {
+  objects: objects,
+  controls: "orbit"
+};
+</script>
+</body>
+</html>

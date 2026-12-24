@@ -1,0 +1,160 @@
+{
+  "render": "results/main/shots/eval_02-C2-s2_r3/render.json",
+  "html": "results/main/html/eval_02-C2-s2_r3.html",
+  "prompt": null,
+  "target": [
+    {
+      "name": "penguin",
+      "aliases": [
+        "penguin"
+      ]
+    },
+    {
+      "name": "skateboard",
+      "aliases": [
+        "skateboard",
+        "board"
+      ]
+    }
+  ],
+  "clock": "virtual",
+  "deterministic": null,
+  "frames": {
+    "t0": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 6226,
+      "background": {
+        "r": 26,
+        "g": 43,
+        "b": 60,
+        "ratio": 0.3745
+      },
+      "nonBackgroundRatio": 0.6251,
+      "lumMean": 98.01,
+      "lumStd": 57.65
+    },
+    "t1000": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 6272,
+      "background": {
+        "r": 26,
+        "g": 43,
+        "b": 60,
+        "ratio": 0.3748
+      },
+      "nonBackgroundRatio": 0.6248,
+      "lumMean": 98.26,
+      "lumStd": 57.92
+    },
+    "view_b": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 5963,
+      "background": {
+        "r": 26,
+        "g": 43,
+        "b": 60,
+        "ratio": 0.4078
+      },
+      "nonBackgroundRatio": 0.5917,
+      "lumMean": 91.55,
+      "lumStd": 55
+    }
+  },
+  "diffs": {
+    "t0_vs_t1000": 0.0754,
+    "t0_vs_view_b": 0.3006
+  },
+  "checks": {
+    "E0": {
+      "pass": true,
+      "source": "html.heuristic",
+      "detail": {
+        "bytes": 12515,
+        "closedHtmlTag": true,
+        "startsAsDocument": true,
+        "note": "无 gen.json 时的降级判断"
+      }
+    },
+    "E1": {
+      "pass": true,
+      "source": "render.loadError",
+      "detail": "ok"
+    },
+    "E2": {
+      "pass": true,
+      "source": "render.errors",
+      "detail": {
+        "console": 0,
+        "page": 0,
+        "requestFailed": 0,
+        "first": []
+      }
+    },
+    "E3": {
+      "pass": true,
+      "source": "pixels.t0",
+      "detail": {
+        "nonBackgroundRatio": 0.6251,
+        "uniqueColors": 6226,
+        "background": {
+          "r": 26,
+          "g": 43,
+          "b": 60,
+          "ratio": 0.3745
+        }
+      }
+    },
+    "E4": {
+      "pass": true,
+      "source": "scene.objects",
+      "detail": {
+        "groups": [
+          {
+            "name": "penguin",
+            "matched": true
+          },
+          {
+            "name": "skateboard",
+            "matched": true
+          }
+        ],
+        "declared": {
+          "controls": "orbit",
+          "objects": [
+            "penguin",
+            "skateboard"
+          ]
+        }
+      }
+    },
+    "E5": {
+      "pass": true,
+      "source": "pixels.t0_vs_view_b",
+      "detail": {
+        "diffRatio": 0.3006,
+        "threshold": 0.005
+      }
+    },
+    "E6": {
+      "pass": true,
+      "source": "pixels.t0_vs_t1000",
+      "detail": {
+        "diffRatio": 0.0754,
+        "threshold": 0.005
+      }
+    }
+  },
+  "Q_exec": 7,
+  "Q_exec_max": 7,
+  "scored": 7,
+  "judged_only": [],
+  "thresholds": {
+    "nonBackgroundMin": 0.02,
+    "uniqueColorsMin": 8,
+    "frameDiffMin": 0.005,
+    "pixelTolerance": 8
+  }
+}

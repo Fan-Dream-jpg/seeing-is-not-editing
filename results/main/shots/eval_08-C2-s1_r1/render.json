@@ -1,0 +1,49 @@
+{
+  "html": "results/main/html/eval_08-C2-s1_r1.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 1375,
+  "facts": {
+    "canvasCount": 0,
+    "canvas": null,
+    "webgl": null,
+    "scene": null,
+    "title": "Panda Riding a Motorcycle",
+    "bodyText": ""
+  },
+  "errors": {
+    "console": [],
+    "page": [
+      "Unexpected token ':'"
+    ],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_08-C2-s1_r1/t0.png",
+      "bytes": 2730,
+      "sha256": "29c7ec0c4783eb0f794facf32879da49c8cbd6908329124ea5d2d277d9faab7b"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_08-C2-s1_r1/t1000.png",
+      "bytes": 2730,
+      "sha256": "29c7ec0c4783eb0f794facf32879da49c8cbd6908329124ea5d2d277d9faab7b"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_08-C2-s1_r1/view_b.png",
+      "bytes": 2730,
+      "sha256": "29c7ec0c4783eb0f794facf32879da49c8cbd6908329124ea5d2d277d9faab7b"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "29c7ec0c4783eb0f",
+      "t1000": "29c7ec0c4783eb0f",
+      "view_b": "29c7ec0c4783eb0f"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "html": "results/main/html/eval_09-C1-s2_k3.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 1489,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": null,
+    "title": "Giraffe in a Hot-Air Balloon Basket",
+    "bodyText": "🦒 Giraffe in a Hot-Air Balloon Basket"
+  },
+  "errors": {
+    "console": [],
+    "page": [
+      "neckSegments.map is not a function or its return value is not iterable"
+    ],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_09-C1-s2_k3/t0.png",
+      "bytes": 5901,
+      "sha256": "b32ddd123f4e4ba6f18143a5ccb7be056e6d61a3a64ff30b569bd55d5000fd64"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_09-C1-s2_k3/t1000.png",
+      "bytes": 5901,
+      "sha256": "b32ddd123f4e4ba6f18143a5ccb7be056e6d61a3a64ff30b569bd55d5000fd64"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_09-C1-s2_k3/view_b.png",
+      "bytes": 5901,
+      "sha256": "b32ddd123f4e4ba6f18143a5ccb7be056e6d61a3a64ff30b569bd55d5000fd64"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "b32ddd123f4e4ba6",
+      "t1000": "b32ddd123f4e4ba6",
+      "view_b": "b32ddd123f4e4ba6"
+    }
+  ]
+}

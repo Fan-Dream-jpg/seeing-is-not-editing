@@ -1,0 +1,60 @@
+{
+  "html": "results/main/html/eval_08-C1b-s2_r2.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2867,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "motorcycle",
+        "panda",
+        "Mesh",
+        "GridHelper"
+      ]
+    },
+    "title": "Panda Riding a Motorcycle",
+    "bodyText": ""
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_08-C1b-s2_r2/t0.png",
+      "bytes": 135968,
+      "sha256": "aa92531bc2e58a4dacbba73354f9ea78286500d4b288458064ece612b8f6cc89"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_08-C1b-s2_r2/t1000.png",
+      "bytes": 135751,
+      "sha256": "f52812b63568e9dfa8af750b05cb944add6adc906189136af5fd17ea588f6d64"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_08-C1b-s2_r2/view_b.png",
+      "bytes": 83990,
+      "sha256": "3ac8f506ad5bc945742891a3dcc7e378e2a035c9904dc596e3856da33157b6d4"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "aa92531bc2e58a4d",
+      "t1000": "f52812b63568e9df",
+      "view_b": "3ac8f506ad5bc945"
+    }
+  ]
+}

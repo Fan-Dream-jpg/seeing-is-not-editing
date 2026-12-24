@@ -1,0 +1,159 @@
+{
+  "render": "results/main/shots/eval_04-C1-s1_k5/render.json",
+  "html": "results/main/html/eval_04-C1-s1_k5.html",
+  "prompt": null,
+  "target": [
+    {
+      "name": "fox",
+      "aliases": [
+        "fox"
+      ]
+    },
+    {
+      "name": "rope",
+      "aliases": [
+        "rope",
+        "skipping rope",
+        "jump rope"
+      ]
+    }
+  ],
+  "clock": "virtual",
+  "deterministic": null,
+  "frames": {
+    "t0": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 1,
+      "background": {
+        "r": 168,
+        "g": 216,
+        "b": 234,
+        "ratio": 1
+      },
+      "nonBackgroundRatio": 0,
+      "lumMean": 207.09,
+      "lumStd": 0
+    },
+    "t1000": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 1,
+      "background": {
+        "r": 168,
+        "g": 216,
+        "b": 234,
+        "ratio": 1
+      },
+      "nonBackgroundRatio": 0,
+      "lumMean": 207.09,
+      "lumStd": 0
+    },
+    "view_b": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 1,
+      "background": {
+        "r": 168,
+        "g": 216,
+        "b": 234,
+        "ratio": 1
+      },
+      "nonBackgroundRatio": 0,
+      "lumMean": 207.09,
+      "lumStd": 0
+    }
+  },
+  "diffs": {
+    "t0_vs_t1000": 0,
+    "t0_vs_view_b": 0
+  },
+  "checks": {
+    "E0": {
+      "pass": true,
+      "source": "html.heuristic",
+      "detail": {
+        "bytes": 9443,
+        "closedHtmlTag": true,
+        "startsAsDocument": true,
+        "note": "无 gen.json 时的降级判断"
+      }
+    },
+    "E1": {
+      "pass": true,
+      "source": "render.loadError",
+      "detail": "ok"
+    },
+    "E2": {
+      "pass": false,
+      "source": "render.errors",
+      "detail": {
+        "console": 2,
+        "page": 0,
+        "requestFailed": 2,
+        "first": [
+          "Failed to load resource: the server responded with a status of 404 ()",
+          "Failed to load resource: the server responded with a status of 404 ()",
+          "https://cdn.jsdelivr.net/npm/three@r170/examples/jsm/controls/OrbitControls.js :: net::ERR_ABORTED"
+        ]
+      }
+    },
+    "E3": {
+      "pass": false,
+      "source": "pixels.t0",
+      "detail": {
+        "nonBackgroundRatio": 0,
+        "uniqueColors": 1,
+        "background": {
+          "r": 168,
+          "g": 216,
+          "b": 234,
+          "ratio": 1
+        }
+      }
+    },
+    "E4": {
+      "pass": false,
+      "source": "scene.objects",
+      "detail": {
+        "groups": [
+          {
+            "name": "fox",
+            "matched": false
+          },
+          {
+            "name": "rope",
+            "matched": false
+          }
+        ],
+        "declared": null
+      }
+    },
+    "E5": {
+      "pass": false,
+      "source": "pixels.t0_vs_view_b",
+      "detail": {
+        "diffRatio": 0,
+        "threshold": 0.005
+      }
+    },
+    "E6": {
+      "pass": false,
+      "source": "pixels.t0_vs_t1000",
+      "detail": {
+        "diffRatio": 0,
+        "threshold": 0.005
+      }
+    }
+  },
+  "Q_exec": 2,
+  "Q_exec_max": 7,
+  "scored": 7,
+  "judged_only": [],
+  "thresholds": {
+    "nonBackgroundMin": 0.02,
+    "uniqueColorsMin": 8,
+    "frameDiffMin": 0.005,
+    "pixelTolerance": 8
+  }
+}

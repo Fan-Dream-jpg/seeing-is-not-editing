@@ -1,0 +1,11 @@
+{
+  "S1": 2,
+  "S2": 2,
+  "S3": 2,
+  "S4": 1,
+  "S5": 2,
+  "why": "Giraffe head/neck visible in striped balloon basket, basket below balloon, head above basket rim.",
+  "judge_model": "deepseek-flash",
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+  "at": "2026-12-13T16:45:40.496Z"
+}

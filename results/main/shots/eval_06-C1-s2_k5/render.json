@@ -1,0 +1,49 @@
+{
+  "html": "results/main/html/eval_06-C1-s2_k5.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 1666,
+  "facts": {
+    "canvasCount": 0,
+    "canvas": null,
+    "webgl": null,
+    "scene": null,
+    "title": "",
+    "bodyText": ""
+  },
+  "errors": {
+    "console": [],
+    "page": [
+      "Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    ],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_06-C1-s2_k5/t0.png",
+      "bytes": 2731,
+      "sha256": "f6444324546bccca461e0ef075b249d719ab86bccec13747e07b8ab2efbaf4fe"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_06-C1-s2_k5/t1000.png",
+      "bytes": 2731,
+      "sha256": "f6444324546bccca461e0ef075b249d719ab86bccec13747e07b8ab2efbaf4fe"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_06-C1-s2_k5/view_b.png",
+      "bytes": 2731,
+      "sha256": "f6444324546bccca461e0ef075b249d719ab86bccec13747e07b8ab2efbaf4fe"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "f6444324546bccca",
+      "t1000": "f6444324546bccca",
+      "view_b": "f6444324546bccca"
+    }
+  ]
+}

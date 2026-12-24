@@ -1,0 +1,61 @@
+{
+  "html": "results/main/html/eval_06-C0-s1_r1.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 3608,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Points"
+      ]
+    },
+    "title": "Octopus Playing Piano",
+    "bodyText": "🦑 Octopus playing piano — drag to orbit"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_06-C0-s1_r1/t0.png",
+      "bytes": 99349,
+      "sha256": "fb98e8da918746b1aa4bbb3048eaf798881c1cd8ea2c8ed90fee468004b42988"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_06-C0-s1_r1/t1000.png",
+      "bytes": 98953,
+      "sha256": "071c7dd3667e9a07036cab6e9f099a31aedea61824daa781e5de34304c2e75f1"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_06-C0-s1_r1/view_b.png",
+      "bytes": 70988,
+      "sha256": "9b0c48927649faa6eabdc3d79631fc85afb6cc391023a7ec8e153e763852d64c"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "fb98e8da918746b1",
+      "t1000": "071c7dd3667e9a07",
+      "view_b": "9b0c48927649faa6"
+    }
+  ]
+}

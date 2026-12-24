@@ -1,0 +1,63 @@
+{
+  "html": "results/main/html/eval_01-C2-s1_r3.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 3032,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "bicycle",
+        "rearWheel",
+        "frontWheel",
+        "crank",
+        "pelican",
+        "head",
+        "Mesh"
+      ]
+    },
+    "title": "Pelican Riding a Bicycle",
+    "bodyText": "Pelican Riding a Bicycle\n\nDrag to orbit · Scroll to zoom"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_01-C2-s1_r3/t0.png",
+      "bytes": 76022,
+      "sha256": "b44292a1bb9f873aa7861e2f1cef04e2b1629e502eba0375d6df300e40fc5115"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_01-C2-s1_r3/t1000.png",
+      "bytes": 76313,
+      "sha256": "220a77c51a5e8bafff46f6ff024f25819cb27b7e304168992159d451023f130a"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_01-C2-s1_r3/view_b.png",
+      "bytes": 67257,
+      "sha256": "cd051aa8b204ed75c61babae6482498bc208ce4149cc4377c03c3cf1cd1144e0"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "b44292a1bb9f873a",
+      "t1000": "220a77c51a5e8baf",
+      "view_b": "cd051aa8b204ed75"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "html": "results/main/html/eval_08-C1-s2_k5.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 1359,
+  "facts": {
+    "canvasCount": 0,
+    "canvas": null,
+    "webgl": null,
+    "scene": null,
+    "title": "Panda Riding a Motorcycle",
+    "bodyText": ""
+  },
+  "errors": {
+    "console": [],
+    "page": [
+      "Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+    ],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_08-C1-s2_k5/t0.png",
+      "bytes": 2730,
+      "sha256": "a245898373be8ef81dc17900844be13aa3147802d46d9c5804efae6ffab43d64"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_08-C1-s2_k5/t1000.png",
+      "bytes": 2730,
+      "sha256": "a245898373be8ef81dc17900844be13aa3147802d46d9c5804efae6ffab43d64"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_08-C1-s2_k5/view_b.png",
+      "bytes": 2730,
+      "sha256": "a245898373be8ef81dc17900844be13aa3147802d46d9c5804efae6ffab43d64"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "a245898373be8ef8",
+      "t1000": "a245898373be8ef8",
+      "view_b": "a245898373be8ef8"
+    }
+  ]
+}

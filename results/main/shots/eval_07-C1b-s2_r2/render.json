@@ -1,0 +1,64 @@
+{
+  "html": "results/main/html/eval_07-C1b-s2_r2.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2633,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "robot",
+        "bakingTable",
+        "dough",
+        "breadLoaf",
+        "oven",
+        "flourSack",
+        "baguetteBasket",
+        "steam"
+      ]
+    },
+    "title": "Robot Baking Bread",
+    "bodyText": "Robot Baking Bread"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_07-C1b-s2_r2/t0.png",
+      "bytes": 84105,
+      "sha256": "45629136e331b0391ee985013e16ff2306dc921b5bad608686b14c1f5b3a0546"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_07-C1b-s2_r2/t1000.png",
+      "bytes": 82700,
+      "sha256": "e6e79ec48a8aad02b75bd767eb8d5832820811357e160550d33163e5228296e1"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_07-C1b-s2_r2/view_b.png",
+      "bytes": 56544,
+      "sha256": "3546d6e6bd013c310b7551f7b906fd73666ddd2ac336e21ae9b80a35e4c82c1e"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "45629136e331b039",
+      "t1000": "e6e79ec48a8aad02",
+      "view_b": "3546d6e6bd013c31"
+    }
+  ]
+}

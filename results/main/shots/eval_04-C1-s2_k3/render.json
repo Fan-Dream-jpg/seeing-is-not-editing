@@ -1,0 +1,95 @@
+{
+  "html": "results/main/html/eval_04-C1-s2_k3.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2820,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Group",
+        "Mesh",
+        "Mesh",
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "DirectionalLight",
+        "DirectionalLight",
+        "DirectionalLight",
+        "AmbientLight"
+      ]
+    },
+    "title": "Fox Skipping Rope",
+    "bodyText": "🦊 Fox skipping rope | Drag to rotate"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_04-C1-s2_k3/t0.png",
+      "bytes": 127582,
+      "sha256": "1bcb7c48d1e92757d46437e454f6f19e4cc6028289410c2236fe1ad327e07673"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_04-C1-s2_k3/t1000.png",
+      "bytes": 127120,
+      "sha256": "7216c5242a7f97b920157fdba2ba920afda74dcd93b612fc7e94dc900d61c81e"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_04-C1-s2_k3/view_b.png",
+      "bytes": 97788,
+      "sha256": "83621c8f80049dffc4aafd16e5984beafd7bd195766df7e9d8c4087fd6438219"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "1bcb7c48d1e92757",
+      "t1000": "7216c5242a7f97b9",
+      "view_b": "83621c8f80049dff"
+    }
+  ]
+}

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Octopus Playing Piano</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b1020;}
+  canvas{display:block;}
+  #hint{position:fixed;left:12px;bottom:10px;color:#9fb3d1;font:12px/1.4 system-ui,sans-serif;opacity:.8;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="hint">Drag to orbit · Scroll to zoom</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b1020);
+scene.fog = new THREE.Fog(0x0b1020, 18, 45);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(7, 5, 9);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.8, 0.4);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 4;
+controls.maxDistance = 26;
+controls.maxPolarAngle = Math.PI * 0.52;
+
+// ---------- Lighting ----------
+scene.add(new THREE.HemisphereLight(0x8fa8ff, 0x1b2238, 0.85));
+
+const keyLight = new THREE.DirectionalLight(0xfff0dd, 2.0);
+keyLight.position.set(6, 10, 7);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.left = -10;
+keyLight.shadow.camera.right = 10;
+keyLight.shadow.camera.top = 10;
+keyLight.shadow.camera.bottom = -10;
+keyLight.shadow.camera.near = 1;
+keyLight.shadow.camera.far = 40;
+keyLight.shadow.bias = -0.0006;
+scene.add(keyLight);
+
+const rim = new THREE.DirectionalLight(0x7f9dff, 1.2);
+rim.position.set(-7, 5, -6);
+scene.add(rim);
+
+const fill = new THREE.PointLight(0xff8fb0, 18, 22, 2);
+fill.position.set(-3, 2.8, 5);
+scene.add(fill);
+
+// ---------- Floor ----------
+const floor = new THREE.Mesh(
+  new THREE.CircleGeometry(18, 64),
+  new THREE.MeshStandardMaterial({ color: 0x16203a, roughness: 0.95, metalness: 0.05 })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const grid = new THREE.GridHelper(30, 30, 0x2a3a63, 0x1c2743);
+grid.position.y = 0.002;
+scene.add(grid);
+
+// ---------- Materials ----------
+const woodDark = new THREE.MeshStandardMaterial({ color: 0x2c1a12, roughness: 0.55, metalness: 0.15 });
+const woodLight = new THREE.MeshStandardMaterial({ color: 0x5a3423, roughness: 0.5, metalness: 0.1 });
+const whiteKeyMat = new THREE.MeshStandardMaterial({ color: 0xf3f0e6, roughness: 0.35, metalness: 0.02 });
+const blackKeyMat = new THREE.MeshStandardMaterial({ color: 0x14151a, roughness: 0.4, metalness: 0.2 });
+const octoMat = new THREE.MeshStandardMaterial({ color: 0xd2577a, roughness: 0.55, metalness: 0.05 });
+const octoLight = new THREE.MeshStandardMaterial({ color: 0xe98aa4, roughness: 0.5 });
+const eyeWhiteMat = new THREE.MeshStandardMaterial({ color: 0xfdf8f2, roughness: 0.3 });
+const eyeBlackMat = new THREE.MeshStandardMaterial({ color: 0x0a0a10, roughness: 0.2 });
+const nostrilMat = new THREE.MeshStandardMaterial({ color: 0x8c2f4e });
+
+// ---------- Piano ----------
+const piano = new THREE.Group();
+piano.name = 'piano';
+scene.add(piano);
+
+// Upright-style body behind the keyboard
+const pBody = new THREE.Mesh(new THREE.BoxGeometry(5.6, 2.0, 1.9), woodDark);
+pBody.position.set(0, 1.4, -1.5);
+pBody.castShadow = true;
+pBody.receiveShadow = true;
+piano.add(pBody);
+
+// Top lid
+const lid = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.16, 2.1), woodLight);
+lid.position.set(0, 2.44, -1.5);
+lid.castShadow = true;
+piano.add(lid);
+
+// Front panel under keys
+const frontPanel = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.9, 0.35), woodLight);
+frontPanel.position.set(0, 0.7, -0.05);
+frontPanel.castShadow = true;
+piano.add(frontPanel);
+
+// Keyboard bed (top surface at y = 1.42)
+const bed = new THREE.Mesh(
+  new THREE.BoxGeometry(5.7, 0.22, 0.95),
+  new THREE.MeshStandardMaterial({ color: 0x1d120e, roughness: 0.7 })
+);
+bed.position.set(0, 1.31, 0.4);
+bed.castShadow = true;
+bed.receiveShadow = true;
+piano.add(bed);
+
+// Fallboard strip behind the keys
+const fall = new THREE.Mesh(new THREE.BoxGeometry(5.7, 0.18, 0.22), woodLight);
+fall.position.set(0, 1.47, -0.08);
+piano.add(fall);
+
+// ---- Keys ----
+// White key tops at y = 1.55, key centers at z = 0.46
+const KEY_TOP_Y = 1.55;
+const whiteCount = 21;
+const kw = 0.24;
+const keyThick = 0.13;
+const keyDepth = 0.72;
+const keyZ = 0.46;
+const startX = -(whiteCount - 1) * kw / 2;
+
+const keyboardGroup = new THREE.Group();
+keyboardGroup.name = 'keyboard';
+piano.add(keyboardGroup);
+
+const whiteKeyGeo = new THREE.BoxGeometry(kw * 0.9, keyThick, keyDepth);
+const blackKeyGeo = new THREE.BoxGeometry(kw * 0.55, keyThick * 2.0, keyDepth * 0.6);
+
+for (let i = 0; i < whiteCount; i++) {
+  const x = startX + i * kw;
+  const k = new THREE.Mesh(whiteKeyGeo, whiteKeyMat);
+  k.position.set(x, KEY_TOP_Y - keyThick / 2, keyZ);
+  k.castShadow = true;
+  k.receiveShadow = true;
+  keyboardGroup.add(k);
+}
+
+// Black keys: skip gaps after E and B within each 7-white-key octave
+const blackAfter = new Set([0, 1, 3, 4, 5]);
+for (let i = 0; i < whiteCount - 1; i++) {
+  if (!blackAfter.has(i % 7)) continue;
+  const x = startX + i * kw + kw / 2;
+  const b = new THREE.Mesh(blackKeyGeo, blackKeyMat);
+  b.position.set(x, KEY_TOP_Y - keyThick * 0.42 + 0.02, keyZ - 0.1);
+  b.castShadow = true;
+  b.receiveShadow = true;
+  keyboardGroup.add(b);
+}
+
+// Music desk + sheet
+const desk = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.0, 0.08), woodLight);
+desk.position.set(0, 2.4, -0.75);
+desk.rotation.x = -0.22;
+desk.castShadow = true;
+piano.add(desk);
+
+const sheet = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.6, 0.78),
+  new THREE.MeshStandardMaterial({ color: 0xf7f1de, roughness: 0.9, emissive: 0x332f22, emissiveIntensity: 0.4 })
+);
+sheet.position.set(0, 2.41, -0.7);
+sheet.rotation.x = -0.22;
+piano.add(sheet);
+
+// Piano legs
+const legGeo = new THREE.CylinderGeometry(0.09, 0.07, 1.0, 12);
+[[-2.5, 0.15], [2.5, 0.15], [-2.4, -1.4], [2.4, -1.4]].forEach(([x, z]) => {
+  const leg = new THREE.Mesh(legGeo, woodDark);
+  leg.position.set(x, 0.5, z);
+  leg.castShadow = true;
+  piano.add(leg);
+});
+
+// Pedals / lyre
+const lyre = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.12), woodDark);
+lyre.position.set(0, 0.45, -1.0);
+piano.add(lyre);
+
+// ---------- Bench ----------
+const bench = new THREE.Group();
+bench.name = 'bench';
+const benchTop = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.16, 0.8), woodLight);
+benchTop.position.y = 1.05;
+benchTop.castShadow = true;
+bench.add(benchTop);
+const benchLegGeo = new THREE.CylinderGeometry(0.06, 0.06, 1.0, 10);
+[[-1.0, 0.3], [1.0, 0.3], [-1.0, -0.3], [1.0, -0.3]].forEach(([x, z]) => {
+  const l = new THREE.Mesh(benchLegGeo, woodDark);
+  l.position.set(x, 0.5, z);
+  l.castShadow = true;
+  bench.add(l);
+});
+bench.position.set(0, 0, 2.5);
+scene.add(bench);
+
+// ---------- Octopus ----------
+const octopus = new THREE.Group();
+octopus.name = 'octopus';
+scene.add(octopus);
+
+// Mantle / head
+const head = new THREE.Mesh(new THREE.SphereGeometry(1.05, 40, 32), octoMat);
+head.scale.set(1.0, 1.18, 1.0);
+const headBase = new THREE.Vector3(0, 2.75, 1.7);
+head.position.copy(headBase);
+head.rotation.x = 0.22;
+head.castShadow = true;
+head.receiveShadow = true;
+octopus.add(head);
+
+// Brow cap accent
+const brow = new THREE.Mesh(
+  new THREE.SphereGeometry(1.06, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.42),
+  octoLight
+);
+brow.scale.set(1.0, 1.18, 1.0);
+brow.position.copy(headBase);
+brow.rotation.x = 0.22;
+octopus.add(brow);
+
+// Eyes
+function makeEye(x) {
+  const g = new THREE.Group();
+  const w = new THREE.Mesh(new THREE.SphereGeometry(0.26, 24, 20), eyeWhiteMat);
+  const p = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 16), eyeBlackMat);
+  p.position.set(0, 0, 0.19);
+  const shine = new THREE.Mesh(
+    new THREE.SphereGeometry(0.035, 10, 8),
+    new THREE.MeshBasicMaterial({ color: 0xffffff })
+  );
+  shine.position.set(0.055, 0.06, 0.27);
+  g.add(w, p, shine);
+  g.position.set(x, 2.98, 2.5);
+  g.rotation.x = -0.12;
+  return g;
+}
+octopus.add(makeEye(-0.38), makeEye(0.38));
+
+// Nostril dots
+const dotGeo = new THREE.SphereGeometry(0.05, 10, 8);
+const d1 = new THREE.Mesh(dotGeo, nostrilMat); d1.position.set(-0.12, 2.7, 2.65);
+const d2 = new THREE.Mesh(dotGeo, nostrilMat); d2.position.set(0.12, 2.7, 2.65);
+octopus.add(d1, d2);
+
+// Shoulders blob
+const shoulders = new THREE.Mesh(new THREE.SphereGeometry(0.85, 32, 24), octoMat);
+shoulders.scale.set(1.3, 0.72, 0.95);
+const shoulderBaseY = 2.33;
+shoulders.position.set(0, shoulderBaseY, 1.4);
+shoulders.castShadow = true;
+octopus.add(shoulders);
+
+// ---------- Tentacles ----------
+function buildTentacle({ sx, sy, sz, c1, c2, end, radius, segs = 72 }) {
+  const curve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(sx, sy, sz),
+    new THREE.Vector3(c1[0], c1[1], c1[2]),
+    new THREE.Vector3(c2[0], c2[1], c2[2]),
+    new THREE.Vector3(end[0], end[1], end[2])
+  ], false, 'catmullrom', 0.4);
+
+  const radial = 12;
+  const geo = new THREE.TubeGeometry(curve, segs, radius, radial, false);
+  const pos = geo.attributes.position;
+  const v = new THREE.Vector3();
+  const ringSize = radial + 1;
+
+  for (let ring = 0; ring <= segs; ring++) {
+    const t = ring / segs;
+    const scale = 1 - 0.75 * t;
+    const c = curve.getPointAt(t);
+    for (let j = 0; j < ringSize; j++) {
+      const idx = ring * ringSize + j;
+      v.fromBufferAttribute(pos, idx).sub(c).multiplyScalar(scale).add(c);
+      pos.setXYZ(idx, v.x, v.y, v.z);
+    }
+  }
+  pos.needsUpdate = true;
+  geo.computeVertexNormals();
+
+  const mesh = new THREE.Mesh(geo, octoMat);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  octopus.add(mesh);
+
+  const tip = curve.getPointAt(1);
+  const tipBall = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.55, 14, 12), octoLight);
+  tipBall.position.copy(tip);
+  tipBall.castShadow = true;
+  octopus.add(tipBall);
+
+  return { mesh, curve, tip, tipBall, kind: 'other' };
+}
+
+const tentacles = [];
+
+// Two big arms reaching outward over the keyboard
+tentacles.push(buildTentacle({
+  sx: -0.75, sy: 2.22, sz: 1.2,
+  c1: [-1.8, 1.6, 1.85], c2: [-2.05, 1.15, 1.0],
+  end: [-1.7, KEY_TOP_Y + 0.07, keyZ], radius: 0.19
+}));
+tentacles.push(buildTentacle({
+  sx: 0.75, sy: 2.22, sz: 1.2,
+  c1: [1.8, 1.6, 1.85], c2: [2.05, 1.15, 1.0],
+  end: [1.7, KEY_TOP_Y + 0.07, keyZ], radius: 0.19
+}));
+
+// Curly side tentacles draped toward the bench
+tentacles.push(buildTentacle({
+  sx: -0.9, sy: 2.1, sz: 1.45,
+  c1: [-2.2, 1.75, 2.6], c2: [-2.6, 1.2, 3.05],
+  end: [-1.95, 0.35, 2.65], radius: 0.17
+}));
+tentacles.push(buildTentacle({
+  sx: 0.9, sy: 2.1, sz: 1.45,
+  c1: [2.2, 1.75, 2.6], c2: [2.6, 1.2, 3.05],
+  end: [1.95, 0.35, 2.65], radius: 0.17
+}));
+
+// Four "playing" fingers pressing white keys, tips resting just above key tops
+const playSpots = [-1.0, -0.35, 0.35, 1.0];
+playSpots.forEach((x, idx) => {
+  const tilt = idx % 2 ? 0.12 : -0.12;
+  const tt = buildTentacle({
+    sx: x * 0.55, sy: 2.24, sz: 1.55,
+    c1: [x * 0.85, 1.95, 2.0],
+    c2: [x + tilt, 1.66, 1.15],
+    end: [x, KEY_TOP_Y + 0.035, keyZ + 0.02],
+    radius: 0.14
+  });
+  tt.kind = 'playing';
+  tentacles.push(tt);
+});
+
+// Two more tucked around the body sides
+tentacles.push(buildTentacle({
+  sx: -0.6, sy: 2.0, sz: 1.75,
+  c1: [-1.5, 1.45, 2.35], c2: [-1.15, 1.1, 2.85],
+  end: [-0.6, 0.4, 2.55], radius: 0.15
+}));
+tentacles.push(buildTentacle({
+  sx: 0.6, sy: 2.0, sz: 1.75,
+  c1: [1.5, 1.45, 2.35], c2: [1.15, 1.1, 2.85],
+  end: [0.6, 0.4, 2.55], radius: 0.15
+}));
+
+// ---------- Floating glowing music notes ----------
+const notesGroup = new THREE.Group();
+notesGroup.name = 'musicNotes';
+scene.add(notesGroup);
+
+const noteMat = new THREE.MeshStandardMaterial({
+  color: 0xffe08a, emissive: 0xffb844, emissiveIntensity: 0.9, roughness: 0.4
+});
+const notes = [];
+function makeNote(x, y, z, s) {
+  const g = new THREE.Group();
+  const headN = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 12), noteMat);
+  headN.scale.set(1.3, 0.85, 1);
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.5, 8), noteMat);
+  stem.position.set(0.14, 0.26, 0);
+  const flag = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.08, 0.02), noteMat);
+  flag.position.set(0.22, 0.46, 0);
+  g.add(headN, stem, flag);
+  g.position.set(x, y, z);
+  g.scale.setScalar(s);
+  notesGroup.add(g);
+  notes.push({ g, baseY: y, spin: Math.random() * 0.6 + 0.3, phase: Math.random() * 6.28 });
+}
+makeNote(-2.4, 3.9, 1.2, 1.0);
+makeNote(-1.4, 4.5, 0.5, 0.8);
+makeNote(1.9, 4.2, 0.7, 0.95);
+makeNote(2.9, 4.9, 1.4, 0.7);
+
+// ---------- Animate ----------
+const clock = new THREE.Clock();
+
+function animate() {
+  const t = clock.getElapsedTime();
+
+  // Head bob
+  head.position.y = headBase.y + Math.sin(t * 1.4) * 0.05;
+  head.rotation.z = Math.sin(t * 0.9) * 0.04;
+  brow.position.y = head.position.y;
+  shoulders.position.y = shoulderBaseY + Math.sin(t * 1.4 + 0.3) * 0.03;
+
+  // Tentacles: playing fingers tap keys, others sway subtly
+  for (let i = 0; i < tentacles.length; i++) {
+    const tt = tentacles[i];
+    if (tt.kind === 'playing') {
+      const tap = Math.max(0, Math.sin(t * 5.5 + i * 1.7));
+      tt.tipBall.position.y = tt.tip.y - tap * 0.045;
+      tt.tipBall.position.x = tt.tip.x;
+      tt.tipBall.position.z = tt.tip.z;
+      tt.tipBall.scale.setScalar(1 + tap * 0.15);
+    } else {
+      tt.tipBall.position.x = tt.tip.x + Math.sin(t * 0.7 + i) * 0.025;
+    }
+  }
+
+  // Notes drift
+  for (let i = 0; i < notes.length; i++) {
+    const n = notes[i];
+    n.g.position.y = n.baseY + Math.sin(t * n.spin + n.phase) * 0.35 + Math.sin(t * 0.4 + i) * 0.15;
+    n.g.rotation.y = t * 0.5 + i;
+    n.g.rotation.z = Math.sin(t * n.spin) * 0.25;
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+renderer.setAnimationLoop(animate);
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+// ---------- Scene contract ----------
+window.__scene = {
+  objects: [
+    { name: 'octopus', type: 'group', description: 'pink octopus with mantle, eyes and tentacles' },
+    { name: 'piano', type: 'group', description: 'upright piano with body, lid, music desk and keys' },
+    { name: 'keyboard', type: 'group', description: '21 white keys and black keys' },
+    { name: 'bench', type: 'group', description: 'wooden piano bench' },
+    { name: 'musicNotes', type: 'group', description: 'floating glowing note glyphs' },
+    { name: 'floor', type: 'mesh', description: 'dark circular floor with grid' }
+  ],
+  controls: 'orbit'
+};
+</script>
+</body>
+</html>

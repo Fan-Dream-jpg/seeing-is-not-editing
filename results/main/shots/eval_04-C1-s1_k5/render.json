@@ -1,0 +1,53 @@
+{
+  "html": "results/main/html/eval_04-C1-s1_k5.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 1603,
+  "facts": {
+    "canvasCount": 0,
+    "canvas": null,
+    "webgl": null,
+    "scene": null,
+    "title": "Fox Skipping Rope",
+    "bodyText": ""
+  },
+  "errors": {
+    "console": [
+      "Failed to load resource: the server responded with a status of 404 ()",
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "page": [],
+    "requests": [
+      "https://cdn.jsdelivr.net/npm/three@r170/examples/jsm/controls/OrbitControls.js :: net::ERR_ABORTED",
+      "https://cdn.jsdelivr.net/npm/three@r170/build/three.module.js :: net::ERR_ABORTED"
+    ]
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_04-C1-s1_k5/t0.png",
+      "bytes": 2731,
+      "sha256": "1d6e1c2a7178fc39069a413f39edfb2b8c250ca71e193c2101893382092a00dc"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_04-C1-s1_k5/t1000.png",
+      "bytes": 2731,
+      "sha256": "1d6e1c2a7178fc39069a413f39edfb2b8c250ca71e193c2101893382092a00dc"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_04-C1-s1_k5/view_b.png",
+      "bytes": 2731,
+      "sha256": "1d6e1c2a7178fc39069a413f39edfb2b8c250ca71e193c2101893382092a00dc"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "1d6e1c2a7178fc39",
+      "t1000": "1d6e1c2a7178fc39",
+      "view_b": "1d6e1c2a7178fc39"
+    }
+  ]
+}

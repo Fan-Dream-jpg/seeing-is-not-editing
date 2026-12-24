@@ -1,0 +1,61 @@
+{
+  "html": "results/main/html/eval_09-C3-s2_r1.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 3357,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Giraffe (subject)",
+        "HotAirBalloonBasket (prop)",
+        "BalloonEnvelope",
+        "Clouds (decor)",
+        "GroundPlane"
+      ]
+    },
+    "title": "Giraffe in a Hot-Air Balloon Basket",
+    "bodyText": "🦒 Giraffe in a Balloon Basket — Drag to rotate"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_09-C3-s2_r1/t0.png",
+      "bytes": 50834,
+      "sha256": "1906770fe963aafe0ae043ebcba063fff89be0755d65b417747bca2d7b95674d"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_09-C3-s2_r1/t1000.png",
+      "bytes": 51235,
+      "sha256": "29d2ccaa8fe3e66492c63e3b4c4326cf892b0519fe1cf0964d54f9e49f884e32"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_09-C3-s2_r1/view_b.png",
+      "bytes": 49301,
+      "sha256": "c10f370cf2d33d3411e5007a814cf05731243abb3138012fa490716a81fc4d9c"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "1906770fe963aafe",
+      "t1000": "29d2ccaa8fe3e664",
+      "view_b": "c10f370cf2d33d34"
+    }
+  ]
+}

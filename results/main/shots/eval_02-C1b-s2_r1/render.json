@@ -1,0 +1,49 @@
+{
+  "html": "results/main/html/eval_02-C1b-s2_r1.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 1700,
+  "facts": {
+    "canvasCount": 0,
+    "canvas": null,
+    "webgl": null,
+    "scene": null,
+    "title": "Penguin Riding a Skateboard",
+    "bodyText": "🐧 Penguin on a Skateboard 🛹"
+  },
+  "errors": {
+    "console": [],
+    "page": [
+      "Identifier 'tailGeo' has already been declared"
+    ],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_02-C1b-s2_r1/t0.png",
+      "bytes": 5635,
+      "sha256": "09be65997b6b6479542e89c15ddcd9c13ff66010cfd94ac8a0e9af998c9921a1"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_02-C1b-s2_r1/t1000.png",
+      "bytes": 5635,
+      "sha256": "09be65997b6b6479542e89c15ddcd9c13ff66010cfd94ac8a0e9af998c9921a1"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_02-C1b-s2_r1/view_b.png",
+      "bytes": 5635,
+      "sha256": "09be65997b6b6479542e89c15ddcd9c13ff66010cfd94ac8a0e9af998c9921a1"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "09be65997b6b6479",
+      "t1000": "09be65997b6b6479",
+      "view_b": "09be65997b6b6479"
+    }
+  ]
+}

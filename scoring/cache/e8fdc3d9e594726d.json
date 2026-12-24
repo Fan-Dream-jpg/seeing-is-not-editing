@@ -1,0 +1,11 @@
+{
+  "S1": 2,
+  "S2": 2,
+  "S3": 1,
+  "S4": 1,
+  "S5": 1,
+  "why": "Frog and drum present, but frog floats beside drum, holds one stick, mouth closed.",
+  "judge_model": "deepseek-flash",
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+  "at": "2026-12-13T16:45:02.736Z"
+}

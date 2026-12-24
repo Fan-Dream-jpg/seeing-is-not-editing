@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Penguin on a Skateboard</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1a2a3a; }
+  #info { position: absolute; bottom: 12px; width: 100%; text-align: center; color: #cfe3f0; font-family: system-ui, sans-serif; font-size: 12px; opacity: 0.7; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="info">Drag to orbit · Scroll to zoom</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ---------- Renderer / Scene / Camera ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a2a3a);
+scene.fog = new THREE.Fog(0x1a2a3a, 12, 28);
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(3.5, 2.8, 5.2);
+camera.lookAt(0, 1.1, 0);
+
+// ---------- Lights ----------
+const hemi = new THREE.HemisphereLight(0xbfd9ff, 0x334455, 0.9);
+scene.add(hemi);
+
+const key = new THREE.DirectionalLight(0xffffff, 2.2);
+key.position.set(4, 7, 5);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -6;
+key.shadow.camera.right = 6;
+key.shadow.camera.top = 6;
+key.shadow.camera.bottom = -6;
+key.shadow.camera.near = 0.5;
+key.shadow.camera.far = 20;
+key.shadow.bias = -0.0005;
+scene.add(key);
+
+const rim = new THREE.DirectionalLight(0x88bbff, 0.8);
+rim.position.set(-5, 3, -4);
+scene.add(rim);
+
+// ---------- Ground ----------
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(9, 64),
+  new THREE.MeshStandardMaterial({ color: 0x2e4256, roughness: 0.95, metalness: 0.0 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// ---------- Materials ----------
+const matBlack = new THREE.MeshStandardMaterial({ color: 0x1b1f26, roughness: 0.55, metalness: 0.1 });
+const matWhite = new THREE.MeshStandardMaterial({ color: 0xf2f4f8, roughness: 0.6 });
+const matOrange = new THREE.MeshStandardMaterial({ color: 0xff8c1a, roughness: 0.5 });
+const matBeak = new THREE.MeshStandardMaterial({ color: 0xffa033, roughness: 0.4 });
+const matEye = new THREE.MeshStandardMaterial({ color: 0x0a0a0a, roughness: 0.2 });
+const matDeck = new THREE.MeshStandardMaterial({ color: 0x2fbf71, roughness: 0.55, metalness: 0.05 });
+const matGrip = new THREE.MeshStandardMaterial({ color: 0x14161a, roughness: 0.95 });
+const matTruck = new THREE.MeshStandardMaterial({ color: 0xc9ccd1, roughness: 0.35, metalness: 0.85 });
+const matWheel = new THREE.MeshStandardMaterial({ color: 0xffcf3d, roughness: 0.5, metalness: 0.1 });
+
+// ---------- Skateboard ----------
+const skateboard = new THREE.Group();
+skateboard.position.set(0, 0, 0);
+
+// Deck: rounded shape using an extruded rounded rectangle-ish (use capsule-ish cylinder flattened)
+const deckGeo = new THREE.BoxGeometry(1.0, 0.08, 3.0, 1, 1, 8);
+// curve slightly the ends by modifying vertices
+{
+  const pos = deckGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const z = pos.getZ(i);
+    const y = pos.getY(i);
+    // kick up the nose and tail
+    let lift = 0;
+    if (z > 1.0) lift = Math.pow((z - 1.0) / 0.5, 2) * 0.18;
+    if (z < -1.0) lift = Math.pow((z + 1.0) / -0.5, 2) * 0.18;
+    if (y > 0) pos.setY(i, y + lift);
+    else pos.setY(i, y + lift * 0.6);
+  }
+  deckGeo.computeVertexNormals();
+}
+const deck = new THREE.Mesh(deckGeo, matDeck);
+deck.castShadow = true;
+deck.receiveShadow = true;
+skateboard.add(deck);
+
+// Grip tape (thin top layer)
+const grip = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.015, 2.85), matGrip);
+grip.position.y = 0.048;
+grip.castShadow = true;
+skateboard.add(grip);
+
+// Trucks and wheels
+function makeTruck(zPos) {
+  const g = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 0.18), matTruck);
+  base.position.y = -0.06;
+  base.castShadow = true;
+  g.add(base);
+
+  const hanger = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.62, 12), matTruck);
+  hanger.rotation.z = Math.PI / 2;
+  hanger.position.y = -0.13;
+  hanger.castShadow = true;
+  g.add(hanger);
+
+  const wheelGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.12, 20);
+  for (const side of [-1, 1]) {
+    const w = new THREE.Mesh(wheelGeo, matWheel);
+    w.rotation.z = Math.PI / 2;
+    w.position.set(side * 0.32, -0.15, 0);
+    w.castShadow = true;
+    g.add(w);
+    // hub
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.13, 12), matTruck);
+    hub.rotation.z = Math.PI / 2;
+    hub.position.set(side * 0.32, -0.15, 0);
+    g.add(hub);
+  }
+
+  g.position.z = zPos;
+  return g;
+}
+
+skateboard.add(makeTruck(0.95));
+skateboard.add(makeTruck(-0.95));
+
+skateboard.position.y = 0.28;
+skateboard.rotation.y = 0.25;
+scene.add(skateboard);
+
+// ---------- Penguin ----------
+const penguin = new THREE.Group();
+
+// Body (rounded egg shape)
+const bodyGeo = new THREE.SphereGeometry(0.55, 32, 24);
+bodyGeo.scale(1.0, 1.35, 0.95);
+const body = new THREE.Mesh(bodyGeo, matBlack);
+body.position.y = 0.72;
+body.castShadow = true;
+penguin.add(body);
+
+// White belly
+const bellyGeo = new THREE.SphereGeometry(0.44, 32, 24);
+bellyGeo.scale(0.92, 1.2, 0.7);
+const belly = new THREE.Mesh(bellyGeo, matWhite);
+belly.position.set(0, 0.70, 0.30);
+belly.castShadow = true;
+penguin.add(belly);
+
+// Head
+const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 24), matBlack);
+head.position.set(0, 1.42, 0.06);
+head.castShadow = true;
+penguin.add(head);
+
+// Face white patch
+const faceGeo = new THREE.SphereGeometry(0.27, 24, 20);
+faceGeo.scale(1.0, 0.9, 0.6);
+const face = new THREE.Mesh(faceGeo, matWhite);
+face.position.set(0, 1.40, 0.22);
+penguin.add(face);
+
+// Beak
+const beak = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.32, 16), matBeak);
+beak.rotation.x = Math.PI / 2;
+beak.position.set(0, 1.38, 0.48);
+beak.castShadow = true;
+penguin.add(beak);
+
+// Eyes
+const eyeGeo = new THREE.SphereGeometry(0.055, 16, 12);
+for (const side of [-1, 1]) {
+  const eye = new THREE.Mesh(eyeGeo, matEye);
+  eye.position.set(side * 0.135, 1.50, 0.44);
+  penguin.add(eye);
+  const glint = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  glint.position.set(side * 0.135 + 0.015, 1.515, 0.485);
+  penguin.add(glint);
+}
+
+// Wings / flippers
+function makeWing(side) {
+  const wing = new THREE.Group();
+  const wGeo = new THREE.SphereGeometry(0.16, 20, 16);
+  wGeo.scale(0.55, 1.7, 0.75);
+  const w = new THREE.Mesh(wGeo, matBlack);
+  w.castShadow = true;
+  w.position.set(side * 0.34, -0.28, 0);
+  wing.add(w);
+  wing.position.set(side * 0.50, 1.00, 0.02);
+  wing.rotation.z = side * 0.55;
+  wing.rotation.x = -0.25;
+  return wing;
+}
+const wingL = makeWing(-1);
+const wingR = makeWing(1);
+penguin.add(wingL, wingR);
+
+// Feet (orange)
+function makeFoot(side) {
+  const foot = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 12), matOrange);
+  foot.scale.set(1.0, 0.45, 1.5);
+  foot.position.set(side * 0.20, 0.10, 0.22);
+  foot.castShadow = true;
+  return foot;
+}
+penguin.add(makeFoot(-1), makeFoot(1));
+
+// Position penguin on the skateboard
+penguin.position.set(0, skateboard.position.y + 0.08, 0);
+penguin.rotation.y = skateboard.rotation.y;
+penguin.rotation.z = -0.06;
+scene.add(penguin);
+
+// A little scarf for character
+const scarf = new THREE.Mesh(
+  new THREE.TorusGeometry(0.31, 0.055, 12, 32),
+  new THREE.MeshStandardMaterial({ color: 0xe63946, roughness: 0.7 })
+);
+scarf.rotation.x = Math.PI / 2;
+scarf.position.set(0, 1.14, 0.05);
+scarf.castShadow = true;
+penguin.add(scarf);
+const scarfTail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.34, 0.06), new THREE.MeshStandardMaterial({ color: 0xe63946, roughness: 0.7 }));
+scarfTail.position.set(0.22, 0.96, 0.24);
+scarfTail.rotation.z = 0.25;
+scarfTail.castShadow = true;
+penguin.add(scarfTail);
+
+// ---------- Controls ----------
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.0, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 2.5;
+controls.maxDistance = 14;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.update();
+
+// ---------- Resize ----------
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ---------- Animate ----------
+const clock = new THREE.Clock();
+function animate() {
+  const t = clock.getElapsedTime();
+  // gentle bobbing
+  penguin.position.y = skateboard.position.y + 0.08 + Math.sin(t * 2.2) * 0.02;
+  wingL.rotation.z = -0.55 + Math.sin(t * 3.0) * 0.12;
+  wingR.rotation.z = 0.55 - Math.sin(t * 3.0 + 0.5) * 0.12;
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+renderer.setAnimationLoop(animate);
+
+// ---------- Scene exposure ----------
+window.__scene = {
+  objects: ['penguin', 'skateboard'],
+  controls: 'orbit'
+};
+</script>
+</body>
+</html>

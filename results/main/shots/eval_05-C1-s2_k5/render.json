@@ -1,0 +1,59 @@
+{
+  "html": "results/main/html/eval_05-C1-s2_k5.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2624,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Group",
+        "Mesh"
+      ]
+    },
+    "title": "Goat Pushing a Shopping Cart",
+    "bodyText": "Drag to orbit · Scroll to zoom"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_05-C1-s2_k5/t0.png",
+      "bytes": 50822,
+      "sha256": "846c3eca0b4bda10c300ac16da0e748004167c679b3a19077e674c6c2717591b"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_05-C1-s2_k5/t1000.png",
+      "bytes": 51280,
+      "sha256": "d87460ba208cf16fd8b457ccbb612f59ba3acd49c9b46aac10e45a829e0e6611"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_05-C1-s2_k5/view_b.png",
+      "bytes": 44724,
+      "sha256": "a575852f1ef1883825712c329cf23f6f90364df3ce195b058b2077d9b376ef0d"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "846c3eca0b4bda10",
+      "t1000": "d87460ba208cf16f",
+      "view_b": "a575852f1ef18838"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "render": "results/main/shots/eval_09-C3-s2_r2/render.json",
+  "html": "results/main/html/eval_09-C3-s2_r2.html",
+  "prompt": null,
+  "target": [
+    {
+      "name": "giraffe",
+      "aliases": [
+        "giraffe"
+      ]
+    },
+    {
+      "name": "balloon",
+      "aliases": [
+        "balloon"
+      ]
+    },
+    {
+      "name": "basket",
+      "aliases": [
+        "basket",
+        "gondola"
+      ]
+    }
+  ],
+  "clock": "virtual",
+  "deterministic": null,
+  "frames": {
+    "t0": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 5375,
+      "background": {
+        "r": 170,
+        "g": 212,
+        "b": 245,
+        "ratio": 0.5881
+      },
+      "nonBackgroundRatio": 0.3979,
+      "lumMean": 173.45,
+      "lumStd": 54.11
+    },
+    "t1000": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 5465,
+      "background": {
+        "r": 170,
+        "g": 212,
+        "b": 245,
+        "ratio": 0.5867
+      },
+      "nonBackgroundRatio": 0.3993,
+      "lumMean": 173.36,
+      "lumStd": 54.12
+    },
+    "view_b": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 7274,
+      "background": {
+        "r": 170,
+        "g": 212,
+        "b": 245,
+        "ratio": 0.7212
+      },
+      "nonBackgroundRatio": 0.2652,
+      "lumMean": 178.01,
+      "lumStd": 56.93
+    }
+  },
+  "diffs": {
+    "t0_vs_t1000": 0.0571,
+    "t0_vs_view_b": 0.3418
+  },
+  "checks": {
+    "E0": {
+      "pass": true,
+      "source": "html.heuristic",
+      "detail": {
+        "bytes": 14991,
+        "closedHtmlTag": true,
+        "startsAsDocument": true,
+        "note": "无 gen.json 时的降级判断"
+      }
+    },
+    "E1": {
+      "pass": true,
+      "source": "render.loadError",
+      "detail": "ok"
+    },
+    "E2": {
+      "pass": true,
+      "source": "render.errors",
+      "detail": {
+        "console": 0,
+        "page": 0,
+        "requestFailed": 0,
+        "first": []
+      }
+    },
+    "E3": {
+      "pass": true,
+      "source": "pixels.t0",
+      "detail": {
+        "nonBackgroundRatio": 0.3979,
+        "uniqueColors": 5375,
+        "background": {
+          "r": 170,
+          "g": 212,
+          "b": 245,
+          "ratio": 0.5881
+        }
+      }
+    },
+    "E4": {
+      "pass": true,
+      "source": "scene.objects",
+      "detail": {
+        "groups": [
+          {
+            "name": "giraffe",
+            "matched": true
+          },
+          {
+            "name": "balloon",
+            "matched": true
+          },
+          {
+            "name": "basket",
+            "matched": true
+          }
+        ],
+        "declared": {
+          "controls": "orbit",
+          "objects": [
+            "giraffe (subject)",
+            "hot_air_balloon_basket (prop)",
+            "balloon_envelope",
+            "burner_flame",
+            "clouds",
+            "ground"
+          ]
+        }
+      }
+    },
+    "E5": {
+      "pass": true,
+      "source": "pixels.t0_vs_view_b",
+      "detail": {
+        "diffRatio": 0.3418,
+        "threshold": 0.005
+      }
+    },
+    "E6": {
+      "pass": true,
+      "source": "pixels.t0_vs_t1000",
+      "detail": {
+        "diffRatio": 0.0571,
+        "threshold": 0.005
+      }
+    }
+  },
+  "Q_exec": 7,
+  "Q_exec_max": 7,
+  "scored": 7,
+  "judged_only": [],
+  "thresholds": {
+    "nonBackgroundMin": 0.02,
+    "uniqueColorsMin": 8,
+    "frameDiffMin": 0.005,
+    "pixelTolerance": 8
+  }
+}

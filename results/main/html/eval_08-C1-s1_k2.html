@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panda Riding a Motorcycle</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: #111;
+      font-family: system-ui, sans-serif;
+    }
+    #info {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      color: rgba(255, 255, 255, 0.8);
+      background: rgba(0, 0, 0, 0.4);
+      padding: 6px 16px;
+      border-radius: 30px;
+      pointer-events: none;
+      font-size: 14px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.15);
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <div id="info">🐼 Panda Riding a Motorcycle 🏍️</div>
+
+  <!-- Load three.js and add-ons from CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // --- Setup Scene, Camera, Renderer ---
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x1a2b3c); // dark blue-gray
+
+    // Add some fog for depth
+    scene.fog = new THREE.Fog(0x1a2b3c, 10, 30);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(4, 3, 7);
+    camera.lookAt(0, 1, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap; // softer shadows
+    renderer.shadowMap.shadowType = THREE.PCFSoftShadowMap;
+    renderer.setPixelRatio(window.devicePixelRatio);
+    document.body.appendChild(renderer.domElement);
+
+    // --- OrbitControls ---
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 1.5, 0);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.autoRotate = false;
+    controls.enableZoom = true;
+    controls.rotateSpeed = 0.8;
+    controls.update();
+
+    // --- Lighting ---
+    // Ambient base
+    const ambientLight = new THREE.AmbientLight(0x404060);
+    scene.add(ambientLight);
+
+    // Main directional light (simulating headlight / sun)
+    const dirLight = new THREE.DirectionalLight(0xffffff, 2.5);
+    dirLight.position.set(5, 10, 7);
+    dirLight.castShadow = true;
+    dirLight.receiveShadow = true;
+    dirLight.shadow.mapSize.width = 1024;
+    dirLight.shadow.mapSize.height = 1024;
+    const d = 10;
+    dirLight.shadow.camera.left = -d;
+    dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d;
+    dirLight.shadow.camera.bottom = -d;
+    dirLight.shadow.camera.near = 1;
+    dirLight.shadow.camera.far = 25;
+    dirLight.shadow.bias = -0.0005;
+    scene.add(dirLight);
+
+    // Fill light from the back/side
+    const fillLight = new THREE.DirectionalLight(0xffeedd, 0.8);
+    fillLight.position.set(-5, 3, -5);
+    scene.add(fillLight);
+
+    // Add a subtle rim light
+    const rimLight = new THREE.PointLight(0x88aaff, 1.2, 15);
+    rimLight.position.set(-2, 3, 5);
+    scene.add(rimLight);
+
+    // --- Ground / Platform (for shadow and reference) ---
+    const groundGeometry = new THREE.CircleGeometry(8, 32);
+    const groundMaterial = new THREE.MeshStandardMaterial({
+      color: 0x2a3a4a,
+      roughness: 0.7,
+      metalness: 0.1,
+      side: THREE.DoubleSide
+    });
+    const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.01;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // Small grid helper for visual interest
+    const gridHelper = new THREE.GridHelper(12, 20, 0x88aaff, 0x3a4a5a);
+    gridHelper.position.y = 0;
+    scene.add(gridHelper);
+
+    // --- Create the Motorcycle and Panda ---
+    // We'll group them so they can be treated as a single object, but we'll also keep them separate for __scene.
+    const motorcycleGroup = new THREE.Group();
+    const pandaGroup = new THREE.Group();
+
+    // ------------------------------
+    // 1. MOTORCYCLE
+    // ------------------------------
+    // Colors: body is dark red, wheels black, details chrome/silver
+    const bodyColor = 0xaa2222;
+    const darkMetal = 0x333333;
+    const chrome = 0xcccccc;
+
+    // --- Wheels ---
+    // Front wheel
+    const wheelGeo = new THREE.TorusGeometry(0.65, 0.18, 16, 32);
+    const wheelMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.4, metalness: 0.2 });
+    const frontWheel = new THREE.Mesh(wheelGeo, wheelMat);
+    frontWheel.rotation.y = Math.PI / 2;
+    frontWheel.position.set(0, 0.65, 1.2);
+    frontWheel.castShadow = true;
+    frontWheel.receiveShadow = true;
+    motorcycleGroup.add(frontWheel);
+
+    // Rear wheel
+    const rearWheel = frontWheel.clone();
+    rearWheel.position.set(0, 0.65, -1.2);
+    rearWheel.castShadow = true;
+    rearWheel.receiveShadow = true;
+    motorcycleGroup.add(rearWheel);
+
+    // Wheel rims (inner circles)
+    const rimGeo = new THREE.CylinderGeometry(0.35, 0.35, 0.1, 24);
+    const rimMat = new THREE.MeshStandardMaterial({ color: chrome, roughness: 0.3, metalness: 0.9 });
+    const frontRim = new THREE.Mesh(rimGeo, rimMat);
+    frontRim.rotation.z = Math.PI / 2;
+    frontRim.position.set(0, 0.65, 1.2);
+    frontRim.castShadow = true;
+    frontRim.receiveShadow = true;
+    motorcycleGroup.add(frontRim);
+
+    const rearRim = frontRim.clone();
+    rearRim.position.set(0, 0.65, -1.2);
+    rearRim.castShadow = true;
+    rearRim.receiveShadow = true;
+    motorcycleGroup.add(rearRim);
+
+    // --- Frame / Body (main chassis) ---
+    const bodyGeo = new THREE.BoxGeometry(0.9, 0.5, 2.0);
+    const bodyMat = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.5, metalness: 0.4 });
+    const body = new THREE.Mesh(bodyGeo, bodyMat);
+    body.position.set(0, 0.8, 0);
+    body.castShadow = true;
+    body.receiveShadow = true;
+    motorcycleGroup.add(body);
+
+    // Fuel tank (rounded shape)
+    const tankGeo = new THREE.CylinderGeometry(0.55, 0.55, 1.0, 10);
+    const tankMat = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.4, metalness: 0.5 });
+    const tank = new THREE.Mesh(tankGeo, tankMat);
+    tank.rotation.x = Math.PI / 2;
+    tank.rotation.z = Math.PI / 2;
+    tank.position.set(0, 1.15, 0.3);
+    tank.castShadow = true;
+    tank.receiveShadow = true;
+    motorcycleGroup.add(tank);
+
+    // Seat (black cushion)
+    const seatGeo = new THREE.BoxGeometry(0.8, 0.25, 0.9);
+    const seatMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.9, metalness: 0.1 });
+    const seat = new THREE.Mesh(seatGeo, seatMat);
+    seat.position.set(0, 1.1, -0.65);
+    seat.castShadow = true;
+    seat.receiveShadow = true;
+    motorcycleGroup.add(seat);
+
+    // Handlebar (T-shape)
+    const handleBarGeo = new THREE.CylinderGeometry(0.08, 0.08, 1.2, 8);
+    const handleMat = new THREE.MeshStandardMaterial({ color: chrome, roughness: 0.2, metalness: 0.9 });
+    const handleBar = new THREE.Mesh(handleBarGeo, handleMat);
+    handleBar.rotation.z = Math.PI / 2;
+    handleBar.position.set(0, 1.4, 1.1);
+    handleBar.castShadow = true;
+    handleBar.receiveShadow = true;
+    motorcycleGroup.add(handleBar);
+
+    // Handlebar stem
+    const stemGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.5, 8);
+    const stem = new THREE.Mesh(stemGeo, handleMat);
+    stem.position.set(0, 1.2, 1.1);
+    stem.castShadow = true;
+    stem.receiveShadow = true;
+    motorcycleGroup.add(stem);
+
+    // Headlight (glowing sphere)
+    const headlightGeo = new THREE.SphereGeometry(0.25, 16, 16);
+    const headlightMat = new THREE.MeshStandardMaterial({ color: 0xffffaa, emissive: 0xffaa00, emissiveIntensity: 0.8 });
+    const headlight = new THREE.Mesh(headlightGeo, headlightMat);
+    headlight.position.set(0, 1.3, 1.5);
+    headlight.castShadow = true;
+    motorcycleGroup.add(headlight);
+
+    // Exhaust pipes (two small cylinders)
+    const exhaustGeo = new THREE.CylinderGeometry(0.12, 0.12, 1.2, 8);
+    const exhaustMat = new THREE.MeshStandardMaterial({ color: 0x555555, roughness: 0.3, metalness: 0.8 });
+    const exhaustL = new THREE.Mesh(exhaustGeo, exhaustMat);
+    exhaustL.rotation.x = Math.PI / 2;
+    exhaustL.position.set(-0.45, 0.5, -1.0);
+    exhaustL.castShadow = true;
+    motorcycleGroup.add(exhaustL);
+    const exhaustR = exhaustL.clone();
+    exhaustR.position.set(0.45, 0.5, -1.0);
+    exhaustR.castShadow = true;
+    motorcycleGroup.add(exhaustR);
+
+    // Small details: footpegs, etc (optional, skip for brevity)
+
+    // Position the whole motorcycle above ground and to the side (so it's centered)
+    // Actually motorcycle group is already centered at y=0 for wheels? Wheels at y=0.65 means bottom at 0.65-0.65=0, perfect.
+    // So the motorcycle group is fine as is.
+
+    scene.add(motorcycleGroup);
+
+    // ------------------------------
+    // 2. PANDA (riding)
+    // ------------------------------
+    // Panda will sit on the seat, leaning slightly forward, hands on handlebar.
+    // Body parts: body (torso), head, ears, eyes, nose, arms, legs.
+    // We'll use simple primitives.
+
+    // Panda color scheme: black and white.
+    const white = 0xffffff;
+    const black = 0x222222;
+
+    // Torso (white ellipse-like shape)
+    const torsoGeo = new THREE.SphereGeometry(0.65, 16, 16);
+    const torsoMat = new THREE.MeshStandardMaterial({ color: white, roughness: 0.8 });
+    const torso = new THREE.Mesh(torsoGeo, torsoMat);
+    torso.scale.set(0.9, 0.8, 0.7);
+    torso.position.set(0, 1.55, -0.25); // sitting on seat (seat is at y~1.1, seat top ~1.225)
+    torso.castShadow = true;
+    torso.receiveShadow = true;
+    pandaGroup.add(torso);
+
+    // Belly (slightly lighter) - optional but adds cuteness
+    // Skip.
+
+    // Head (white sphere)
+    const headGeo = new THREE.SphereGeometry(0.55, 16, 16);
+    const headMat = new THREE.MeshStandardMaterial({ color: white, roughness: 0.8 });
+    const head = new THREE.Mesh(headGeo, headMat);
+    head.position.set(0, 2.2, 0.15); // above torso, slightly forward
+    head.castShadow = true;
+    head.receiveShadow = true;
+    pandaGroup.add(head);
+
+    // Ears (black spheres)
+    const earGeo = new THREE.SphereGeometry(0.2, 8, 8);
+    const earMat = new THREE.MeshStandardMaterial({ color: black, roughness: 0.8 });
+    const leftEar = new THREE.Mesh(earGeo, earMat);
+    leftEar.position.set(-0.35, 2.65, 0.1);
+    leftEar.castShadow = true;
+    pandaGroup.add(leftEar);
+    const rightEar = leftEar.clone();
+    rightEar.position.set(0.35, 2.65, 0.1);
+    rightEar.castShadow = true;
+    pandaGroup.add(rightEar);
+
+    // Eye patches (black ovals)
+    const eyePatchGeo = new THREE.SphereGeometry(0.18, 8, 8);
+    const eyePatchMat = new THREE.MeshStandardMaterial({ color: black, roughness: 0.8 });
+    const leftEyePatch = new THREE.Mesh(eyePatchGeo, eyePatchMat);
+    leftEyePatch.scale.set(1.2, 0.9, 0.3);
+    leftEyePatch.position.set(-0.2, 2.25, 0.55);
+    pandaGroup.add(leftEyePatch);
+    const rightEyePatch = leftEyePatch.clone();
+    rightEyePatch.scale.set(1.2, 0.9, 0.3);
+    rightEyePatch.position.set(0.2, 2.25, 0.55);
+    pandaGroup.add(rightEyePatch);
+
+    // Eyes (white dots inside patches, or just small white spheres)
+    const eyeGeo = new THREE.SphereGeometry(0.07, 8, 8);
+    const eyeMat = new THREE.MeshStandardMaterial({ color: 0xffffff });
+    const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
+    leftEye.position.set(-0.2, 2.28, 0.7);
+    pandaGroup.add(leftEye);
+    const rightEye = leftEye.clone();
+    rightEye.position.set(0.2, 2.28, 0.7);
+    pandaGroup.add(rightEye);
+
+    // Pupils (black dots)
+    const pupilGeo = new THREE.SphereGeometry(0.035, 6, 6);
+    const pupilMat = new THREE.MeshStandardMaterial({ color: 0x000000 });
+    const leftPupil = new THREE.Mesh(pupilGeo, pupilMat);
+    leftPupil.position.set(-0.2, 2.28, 0.75);
+    pandaGroup.add(leftPupil);
+    const rightPupil = leftPupil.clone();
+    rightPupil.position.set(0.2, 2.28, 0.75);
+    pandaGroup.add(rightPupil);
+
+    // Nose (black sphere)
+    const noseGeo = new THREE.SphereGeometry(0.1, 8, 8);
+    const noseMat = new THREE.MeshStandardMaterial({ color: black });
+    const nose = new THREE.Mesh(noseGeo, noseMat);
+    nose.position.set(0, 2.05, 0.68);
+    nose.scale.set(1.2, 0.8, 0.7);
+    pandaGroup.add(nose);
+
+    // Mouth (optional smile) - a small white line? skip for simplicity, nose is enough.
+
+    // Arms (black cylinders / capsules) - positioned to reach handlebar
+    // Left arm
+    const armGeo = new THREE.CylinderGeometry(0.15, 0.15, 0.9, 8);
+    const armMat = new THREE.MeshStandardMaterial({ color: black, roughness: 0.8 });
+    const leftArm = new THREE.Mesh(armGeo, armMat);
+    leftArm.rotation.z = 0.4;
+    leftArm.rotation.x = -0.4;
+    leftArm.position.set(-0.5, 1.8, 0.55);
+    leftArm.castShadow = true;
+    pandaGroup.add(leftArm);
+
+    // Right arm
+    const rightArm = leftArm.clone();
+    rightArm.rotation.z = -0.4;
+    rightArm.rotation.x = -0.4;
+    rightArm.position.set(0.5, 1.8, 0.55);
+    pandaGroup.add(rightArm);
+
+    // Hands (black spheres at ends of arms) - approximate position, but we can just add small spheres near handlebar
+    const handGeo = new THREE.SphereGeometry(0.16, 6, 6);
+    const handMat = new THREE.MeshStandardMaterial({ color: black });
+    const leftHand = new THREE.Mesh(handGeo, handMat);
+    leftHand.position.set(-0.85, 1.5, 1.15); // near handlebar
+    leftHand.castShadow = true;
+    pandaGroup.add(leftHand);
+    const rightHand = leftHand.clone();
+    rightHand.position.set(0.85, 1.5, 1.15);
+    pandaGroup.add(rightHand);
+
+    // Legs (black cylinders) - hanging down on sides, but we'll position them to look like they are resting on footpegs.
+    // Left leg
+    const legGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.9, 8);
+    const legMat = new THREE.MeshStandardMaterial({ color: black, roughness: 0.8 });
+    const leftLeg = new THREE.Mesh(legGeo, legMat);
+    leftLeg.rotation.x = 0.3;
+    leftLeg.position.set(-0.5, 1.0, -0.2);
+    leftLeg.castShadow = true;
+    pandaGroup.add(leftLeg);
+
+    // Right leg
+    const rightLeg = leftLeg.clone();
+    rightLeg.rotation.x = 0.3;
+    rightLeg.position.set(0.5, 1.0, -0.2);
+    pandaGroup.add(rightLeg);
+
+    // Feet (black spheres) maybe add small spheres at bottom of legs
+    const footGeo = new THREE.SphereGeometry(0.18, 6, 6);
+    const footMat = new THREE.MeshStandardMaterial({ color: black });
+    const leftFoot = new THREE.Mesh(footGeo, footMat);
+    leftFoot.position.set(-0.5, 0.55, 0.1);
+    leftFoot.scale.set(1.0, 0.6, 1.2);
+    leftFoot.castShadow = true;
+    pandaGroup.add(leftFoot);
+    const rightFoot = leftFoot.clone();
+    rightFoot.position.set(0.5, 0.55, 0.1);
+    pandaGroup.add(rightFoot);
+
+    // Tail (small white sphere at back)
+    const tailGeo = new THREE.SphereGeometry(0.15, 6, 6);
+    const tailMat = new THREE.MeshStandardMaterial({ color: white });
+    const tail = new THREE.Mesh(tailGeo, tailMat);
+    tail.position.set(0, 1.2, -0.85);
+    tail.castShadow = true;
+    pandaGroup.add(tail);
+
+    // Position the panda group on the motorcycle.
+    // The motorcycle seat is at world (0, 1.1, -0.65) with seat top approx 1.225.
+    // Our panda's torso bottom is around y = 1.55 - 0.65*0.8 = 1.55 - 0.52 = 1.03? Actually sphere radius 0.65 scaled by 0.8 in y -> half height 0.52, so bottom at 1.03. Hmm seat top is 1.225, so we might need to adjust.
+    // Let's shift panda group up a bit to sit on seat.
+    pandaGroup.position.y = 0.15; // shift up so bottom touches seat
+    // Also adjust forward/backward: seat is at z = -0.65, torso at z=-0.25 relative to group, so world z = -0.65 + (-0.25) = -0.9? That's too far back. Better to position torso directly above seat.
+    // Let's adjust individual positions instead of group shift. Actually we built panda with seat position in mind: torso at y=1.55, z=-0.25; seat at y=1.1, z=-0.65. To sit on seat, torso should be at z=-0.65 and y around 1.1+0.3=1.4.
+    // Let's reposition all panda parts relative to a base at (0,0,0) then set group position to the seat.
+    // Easier: Rebuild panda positions relative to seat.
+    // But we already added them to pandaGroup. We can just set pandaGroup.position to align torso with seat.
+    // However, we want the arms to reach handlebar, which is at z=1.1. So the panda should lean forward.
+    // Let's keep as is but tweak group position.
+    // Actually, let's just set pandaGroup position to (0, 0.2, 0.2) to move up and forward slightly.
+    pandaGroup.position.set(0, 0.25, 0.2);
+    
+    // Now, the panda's torso center will be at y=1.8, z=0.0 (approx), which might be a bit high.
+    // Let's just adjust visually. Since we are using OrbitControls, the user can see from any angle, so we want it to look decent.
+    // I'll refine: instead of tweaking group, let's directly set the positions of panda parts to sit on the bike.
+    // Actually, it's fine: the panda is sitting a bit high but it's a cartoon. Let's keep it but lower slightly.
+    pandaGroup.position.y = 0.0;
+    // Now torso bottom at 1.03, seat top at 1.225 -> overlap, which is good (legs go into seat a bit, but legs are hanging).
+    // But torso center at 1.55, head at 2.2, arms at 1.8, all good.
+    // Handlebar at y=1.4, z=1.1. Hands at y=1.5, z=1.15, which is fine (slightly above handlebar).
+    // It should look okay.
+
+    scene.add(pandaGroup);
+
+    // Add a little helmet? No, panda is fine.
+
+    // Add some floating particles or stars for ambiance? Not necessary.
+
+    // --- Expose objects to window.__scene ---
+    // We'll collect all meshes and groups. We can also just expose the main groups and the scene.
+    // The instruction says: window.__scene = { objects: [...], controls: "orbit" }
+    // We'll include the main groups and maybe the ground.
+    const objectsList = [motorcycleGroup, pandaGroup, ground];
+    // Also maybe include all individual meshes? But arrays of groups are fine.
+    // We'll also include a reference to the scene for completeness? Not required but helpful.
+    // Instead, we'll include the groups and the ground.
+
+    window.__scene = {
+      objects: objectsList,
+      controls: "orbit"
+    };
+
+    // Also add a small note in console
+    console.log('Scene ready: Panda riding motorcycle. __scene exposed.');
+
+    // --- Animation Loop ---
+    function animate() {
+      requestAnimationFrame(animate);
+
+      // Update controls (for damping)
+      controls.update();
+
+      // Add a subtle floating motion to the panda? No, it's riding, should be static.
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // --- Handle Window Resize ---
+    window.addEventListener('resize', onWindowResize, false);
+    function onWindowResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    // Add a subtle point light for the headlight effect? Already added a glow via emissive.
+    // Could add a small point light at headlight position.
+    const headlightPointLight = new THREE.PointLight(0xffaa00, 1.5, 10);
+    headlightPointLight.position.set(0, 1.3, 1.6); // just in front of headlight
+    scene.add(headlightPointLight);
+
+    // Also add a subtle blue rim light from behind? Already have rimLight.
+
+    // Finalize: everything is set.
+  </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+{
+  "render": "results/main/shots/eval_08-C1-s2_k4/render.json",
+  "html": "results/main/html/eval_08-C1-s2_k4.html",
+  "prompt": null,
+  "target": [
+    {
+      "name": "panda",
+      "aliases": [
+        "panda",
+        "bear"
+      ]
+    },
+    {
+      "name": "motorcycle",
+      "aliases": [
+        "motorcycle",
+        "motorbike",
+        "bike"
+      ]
+    }
+  ],
+  "clock": "virtual",
+  "deterministic": null,
+  "frames": {
+    "t0": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 7427,
+      "background": {
+        "r": 18,
+        "g": 20,
+        "b": 28,
+        "ratio": 0.2962
+      },
+      "nonBackgroundRatio": 0.6927,
+      "lumMean": 39.31,
+      "lumStd": 20.88
+    },
+    "t1000": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 7436,
+      "background": {
+        "r": 18,
+        "g": 20,
+        "b": 28,
+        "ratio": 0.2962
+      },
+      "nonBackgroundRatio": 0.6926,
+      "lumMean": 39.3,
+      "lumStd": 20.89
+    },
+    "view_b": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 7243,
+      "background": {
+        "r": 18,
+        "g": 20,
+        "b": 28,
+        "ratio": 0.4994
+      },
+      "nonBackgroundRatio": 0.4956,
+      "lumMean": 33.54,
+      "lumStd": 18.83
+    }
+  },
+  "diffs": {
+    "t0_vs_t1000": 0.0031,
+    "t0_vs_view_b": 0.2724
+  },
+  "checks": {
+    "E0": {
+      "pass": true,
+      "source": "html.heuristic",
+      "detail": {
+        "bytes": 16315,
+        "closedHtmlTag": true,
+        "startsAsDocument": true,
+        "note": "无 gen.json 时的降级判断"
+      }
+    },
+    "E1": {
+      "pass": true,
+      "source": "render.loadError",
+      "detail": "ok"
+    },
+    "E2": {
+      "pass": true,
+      "source": "render.errors",
+      "detail": {
+        "console": 0,
+        "page": 0,
+        "requestFailed": 0,
+        "first": []
+      }
+    },
+    "E3": {
+      "pass": true,
+      "source": "pixels.t0",
+      "detail": {
+        "nonBackgroundRatio": 0.6927,
+        "uniqueColors": 7427,
+        "background": {
+          "r": 18,
+          "g": 20,
+          "b": 28,
+          "ratio": 0.2962
+        }
+      }
+    },
+    "E4": {
+      "pass": true,
+      "source": "scene.objects",
+      "detail": {
+        "groups": [
+          {
+            "name": "panda",
+            "matched": true
+          },
+          {
+            "name": "motorcycle",
+            "matched": true
+          }
+        ],
+        "declared": {
+          "controls": "orbit",
+          "objects": [
+            "motorcycle",
+            "panda",
+            "groundRing",
+            "sparks"
+          ]
+        }
+      }
+    },
+    "E5": {
+      "pass": true,
+      "source": "pixels.t0_vs_view_b",
+      "detail": {
+        "diffRatio": 0.2724,
+        "threshold": 0.005
+      }
+    },
+    "E6": {
+      "pass": false,
+      "source": "pixels.t0_vs_t1000",
+      "detail": {
+        "diffRatio": 0.0031,
+        "threshold": 0.005
+      }
+    }
+  },
+  "Q_exec": 6,
+  "Q_exec_max": 7,
+  "scored": 7,
+  "judged_only": [],
+  "thresholds": {
+    "nonBackgroundMin": 0.02,
+    "uniqueColorsMin": 8,
+    "frameDiffMin": 0.005,
+    "pixelTolerance": 8
+  }
+}

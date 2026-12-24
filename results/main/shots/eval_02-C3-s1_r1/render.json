@@ -1,0 +1,58 @@
+{
+  "html": "results/main/html/eval_02-C3-s1_r1.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2523,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "skateboard",
+        "penguin"
+      ]
+    },
+    "title": "Penguin on a Skateboard",
+    "bodyText": ""
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_02-C3-s1_r1/t0.png",
+      "bytes": 29304,
+      "sha256": "28ef6127370b0bf55e543bf081c3b36bfed5a6a67aa6ec9baf38e29a9edc4c7b"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_02-C3-s1_r1/t1000.png",
+      "bytes": 29304,
+      "sha256": "28ef6127370b0bf55e543bf081c3b36bfed5a6a67aa6ec9baf38e29a9edc4c7b"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_02-C3-s1_r1/view_b.png",
+      "bytes": 25953,
+      "sha256": "021f21770c4d2e537e24b0e98b42026c99d90757c297f63b52b4ab8bfa5b3e26"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "28ef6127370b0bf5",
+      "t1000": "28ef6127370b0bf5",
+      "view_b": "021f21770c4d2e53"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "html": "results/main/html/eval_08-C3-s1_r3.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2694,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": null
+    },
+    "title": "Panda Riding a Motorcycle",
+    "bodyText": "Drag to orbit • Scroll to zoom"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_08-C3-s1_r3/t0.png",
+      "bytes": 66206,
+      "sha256": "cb3d4f76c7de83814123a196b62c5d2f587381f191e5a9a0716057f70dfbaf11"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_08-C3-s1_r3/t1000.png",
+      "bytes": 65943,
+      "sha256": "b0eeec3e537229ad0a3ff37b9491deb89548de09224a08b01f42f5284ad919fd"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_08-C3-s1_r3/view_b.png",
+      "bytes": 58603,
+      "sha256": "eba2bdf11c0a70714fcd7e73bd95de37f48528f6acfdfb3ed9dab1ae9515f752"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "cb3d4f76c7de8381",
+      "t1000": "b0eeec3e537229ad",
+      "view_b": "eba2bdf11c0a7071"
+    }
+  ]
+}

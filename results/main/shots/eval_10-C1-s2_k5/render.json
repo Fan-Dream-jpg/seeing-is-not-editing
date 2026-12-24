@@ -1,0 +1,62 @@
+{
+  "html": "results/main/html/eval_10-C1-s2_k5.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 3099,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Group",
+        "Mesh",
+        "Group",
+        "Group",
+        "Group"
+      ]
+    },
+    "title": "Cat Fishing from a Boat",
+    "bodyText": ""
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_10-C1-s2_k5/t0.png",
+      "bytes": 38629,
+      "sha256": "c6507b22aa6832eda71b3e179c4dd5b8cf8c80f1c6c09599788383a8ab5dc81f"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_10-C1-s2_k5/t1000.png",
+      "bytes": 38822,
+      "sha256": "9dbdbd3f6923e2b21e96b2eb9a30aecae984900653ec3be4ae37c30e897e540f"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_10-C1-s2_k5/view_b.png",
+      "bytes": 24517,
+      "sha256": "e0fc6d5b47c9062654b478b4bced270120c30b1478e714510804af54f31be6f8"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "c6507b22aa6832ed",
+      "t1000": "9dbdbd3f6923e2b2",
+      "view_b": "e0fc6d5b47c90626"
+    }
+  ]
+}

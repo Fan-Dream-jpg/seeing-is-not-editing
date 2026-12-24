@@ -1,0 +1,62 @@
+{
+  "html": "results/main/html/eval_09-C1-s2_k1.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2590,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Mesh",
+        "Group",
+        "Group",
+        "Mesh",
+        "[object]"
+      ]
+    },
+    "title": "Giraffe in a Hot-Air Balloon Basket",
+    "bodyText": "Giraffe in a Hot-Air Balloon Basket — drag to orbit"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_09-C1-s2_k1/t0.png",
+      "bytes": 75596,
+      "sha256": "19de63e05514d361fe6afcafed36adee9166203278a8b5ad710b6628e9ce1eba"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_09-C1-s2_k1/t1000.png",
+      "bytes": 75303,
+      "sha256": "693ac7c4ccb1a1c7febb833d8a4d040cae25d7d9b3032dd08a6c31d9de64c4a2"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_09-C1-s2_k1/view_b.png",
+      "bytes": 67757,
+      "sha256": "ea68921ad1451f47de97f97a750611b16bdb942238d8362b4a1e6edcf4620239"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "19de63e05514d361",
+      "t1000": "693ac7c4ccb1a1c7",
+      "view_b": "ea68921ad1451f47"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "S1": 2,
+  "S2": 2,
+  "S3": 2,
+  "S4": 2,
+  "S5": 1,
+  "why": "Cat, boat, rod, and water visible; fish on hook not clearly visible, so one constraint unmet.",
+  "judge_model": "deepseek-flash",
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+  "at": "2026-12-13T16:45:44.385Z"
+}

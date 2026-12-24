@@ -1,0 +1,11 @@
+{
+  "S1": 0,
+  "S2": 2,
+  "S3": 1,
+  "S4": 0,
+  "S5": 0,
+  "why": "No giraffe visible; balloon is solid red not striped; basket below balloon but no giraffe head.",
+  "judge_model": "deepseek-flash",
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+  "at": "2026-12-13T16:45:43.224Z"
+}

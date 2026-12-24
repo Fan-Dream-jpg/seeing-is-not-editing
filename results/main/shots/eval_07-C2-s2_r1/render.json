@@ -1,0 +1,64 @@
+{
+  "html": "results/main/html/eval_07-C2-s2_r1.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2352,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Points",
+        "Group"
+      ]
+    },
+    "title": "Robot Baking Bread",
+    "bodyText": ""
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_07-C2-s2_r1/t0.png",
+      "bytes": 39241,
+      "sha256": "ffc497d0c22672f80289f07707cb2923c7314df917de114ed2e9c16545050514"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_07-C2-s2_r1/t1000.png",
+      "bytes": 39264,
+      "sha256": "2116bd25ab8fce2b9c5b1ad17d6e40cadd159389a87c3a2f213c60fc3c5798a5"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_07-C2-s2_r1/view_b.png",
+      "bytes": 34094,
+      "sha256": "d91dd4f3519a7e9919c61d62a6c059bec1eaac2f5c9a426aee593c4f7602ad6d"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "ffc497d0c22672f8",
+      "t1000": "2116bd25ab8fce2b",
+      "view_b": "d91dd4f3519a7e99"
+    }
+  ]
+}

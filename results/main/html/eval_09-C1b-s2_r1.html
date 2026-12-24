@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giraffe in a hot-air balloon basket</title>
+  <style>
+    body { margin: 0; overflow: hidden; background-color: #87CEEB; font-family: sans-serif; }
+    #info {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      pointer-events: none;
+      font-size: 14px;
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body>
+  <div id="info">🦒 Giraffe in a hot-air balloon basket | Drag to rotate</div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // --- Scene setup ---
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x87CEEB); // sky blue
+
+    // --- Camera ---
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(12, 8, 18);
+    camera.lookAt(0, 3, 0);
+
+    // --- Renderer ---
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    document.body.appendChild(renderer.domElement);
+
+    // --- Controls ---
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 3, 0);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.8;
+    controls.enableZoom = true;
+    controls.maxPolarAngle = Math.PI / 2.2;
+
+    // --- Lighting ---
+    // Ambient light for soft fill
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambientLight);
+
+    // Main directional light (sun)
+    const sunLight = new THREE.DirectionalLight(0xfff5e6, 1.2);
+    sunLight.position.set(10, 20, 5);
+    sunLight.castShadow = true;
+    sunLight.receiveShadow = true;
+    sunLight.shadow.mapSize.width = 1024;
+    sunLight.shadow.mapSize.height = 1024;
+    const d = 15;
+    sunLight.shadow.camera.left = -d;
+    sunLight.shadow.camera.right = d;
+    sunLight.shadow.camera.top = d;
+    sunLight.shadow.camera.bottom = -d;
+    sunLight.shadow.camera.near = 1;
+    sunLight.shadow.camera.far = 50;
+    scene.add(sunLight);
+
+    // Fill light from opposite side
+    const fillLight = new THREE.DirectionalLight(0xcce0ff, 0.4);
+    fillLight.position.set(-8, 5, -10);
+    scene.add(fillLight);
+
+    // Subtle rim light
+    const rimLight = new THREE.DirectionalLight(0xffeedd, 0.3);
+    rimLight.position.set(-5, 0, 10);
+    scene.add(rimLight);
+
+    // --- Ground plane (to catch shadows, will be invisible-ish) ---
+    const groundGeometry = new THREE.CircleGeometry(25, 32);
+    const groundMaterial = new THREE.MeshStandardMaterial({ color: 0x7ec850, transparent: true, opacity: 0.3, side: THREE.DoubleSide });
+    const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.5;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // --- Helper: Create a giraffe standing inside the basket ---
+    const giraffeGroup = new THREE.Group();
+    giraffeGroup.position.set(0, 2.4, 0); // Start at basket floor level
+
+    // Giraffe body (ellipsoid)
+    const bodyGeo = new THREE.SphereGeometry(0.9, 16, 16);
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0xE8B85C, roughness: 0.6, emissive: 0x221100 });
+    const body = new THREE.Mesh(bodyGeo, bodyMat);
+    body.scale.set(1.3, 0.9, 0.9);
+    body.position.y = 1.2;
+    body.castShadow = true;
+    body.receiveShadow = true;
+    giraffeGroup.add(body);
+
+    // Spots on body (simple small spheres)
+    const spotMat = new THREE.MeshStandardMaterial({ color: 0x8B5A2B });
+    const spotPositions = [
+      [0.5, 1.5, 0.5], [0.3, 1.8, -0.4], [-0.4, 1.6, 0.6], [-0.2, 1.8, -0.5],
+      [0.8, 1.2, 0.2], [-0.7, 1.1, -0.3], [0.1, 2.0, 0.0], [-0.1, 0.9, 0.8]
+    ];
+    spotPositions.forEach(pos => {
+      const spot = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), spotMat);
+      spot.position.set(pos[0], pos[1], pos[2]);
+      spot.castShadow = true;
+      giraffeGroup.add(spot);
+    });
+
+    // Neck (cylinder)
+    const neckGeo = new THREE.CylinderGeometry(0.32, 0.45, 2.5, 8);
+    const neckMat = new THREE.MeshStandardMaterial({ color: 0xE8B85C, roughness: 0.6 });
+    const neck = new THREE.Mesh(neckGeo, neckMat);
+    neck.position.set(0.4, 2.4, 0);
+    neck.rotation.z = -0.25;
+    neck.castShadow = true;
+    neck.receiveShadow = true;
+    giraffeGroup.add(neck);
+
+    // Neck spots
+    for (let i = 0; i < 5; i++) {
+      const spot = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 6), spotMat);
+      spot.position.set(0.4 + i * 0.15, 1.6 + i * 0.5, 0.4);
+      spot.castShadow = true;
+      giraffeGroup.add(spot);
+      const spot2 = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 6), spotMat);
+      spot2.position.set(0.4 + i * 0.15, 1.6 + i * 0.5, -0.4);
+      spot2.castShadow = true;
+      giraffeGroup.add(spot2);
+    }
+
+    // Head (ellipsoid)
+    const headGeo = new THREE.SphereGeometry(0.5, 12, 12);
+    const headMat = new THREE.MeshStandardMaterial({ color: 0xE8B85C, roughness: 0.6 });
+    const head = new THREE.Mesh(headGeo, headMat);
+    head.scale.set(1.1, 0.9, 0.8);
+    head.position.set(0.9, 3.7, 0);
+    head.castShadow = true;
+    head.receiveShadow = true;
+    giraffeGroup.add(head);
+
+    // Snout
+    const snoutGeo = new THREE.CylinderGeometry(0.3, 0.35, 0.5, 8);
+    const snoutMat = new THREE.MeshStandardMaterial({ color: 0xD9A04A });
+    const snout = new THREE.Mesh(snoutGeo, snoutMat);
+    snout.position.set(1.3, 3.6, 0);
+    snout.rotation.z = -0.2;
+    snout.castShadow = true;
+    giraffeGroup.add(snout);
+
+    // Eyes (two black spheres)
+    const eyeMat = new THREE.MeshStandardMaterial({ color: 0x111111 });
+    const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), eyeMat);
+    eyeL.position.set(1.1, 3.9, 0.35);
+    eyeL.castShadow = true;
+    giraffeGroup.add(eyeL);
+    const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), eyeMat);
+    eyeR.position.set(1.1, 3.9, -0.35);
+    eyeR.castShadow = true;
+    giraffeGroup.add(eyeR);
+
+    // Ossicones (little horns)
+    const hornMat = new THREE.MeshStandardMaterial({ color: 0x8B5A2B });
+    const hornL = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.5, 6), hornMat);
+    hornL.position.set(0.7, 4.2, 0.25);
+    hornL.castShadow = true;
+    giraffeGroup.add(hornL);
+    const hornR = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.5, 6), hornMat);
+    hornR.position.set(0.7, 4.2, -0.25);
+    hornR.castShadow = true;
+    giraffeGroup.add(hornR);
+
+    // Ears
+    const earMat = new THREE.MeshStandardMaterial({ color: 0xE8B85C });
+    const earL = new THREE.Mesh(new THREE.SphereGeometry(0.18, 6, 6), earMat);
+    earL.scale.set(0.6, 0.4, 1.0);
+    earL.position.set(0.5, 4.1, 0.55);
+    earL.castShadow = true;
+    giraffeGroup.add(earL);
+    const earR = new THREE.Mesh(new THREE.SphereGeometry(0.18, 6, 6), earMat);
+    earR.scale.set(0.6, 0.4, 1.0);
+    earR.position.set(0.5, 4.1, -0.55);
+    earR.castShadow = true;
+    giraffeGroup.add(earR);
+
+    // Legs (four cylinders)
+    const legMat = new THREE.MeshStandardMaterial({ color: 0xC99A4B });
+    const legPositions = [
+      [-0.6, 0.5, 0.5], [0.6, 0.5, 0.5], [-0.6, 0.5, -0.5], [0.6, 0.5, -0.5]
+    ];
+    legPositions.forEach(pos => {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 1.0, 6), legMat);
+      leg.position.set(pos[0], pos[1], pos[2]);
+      leg.castShadow = true;
+      leg.receiveShadow = true;
+      giraffeGroup.add(leg);
+    });
+
+    // Little tail (tiny cone)
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.6, 6), legMat);
+    tail.position.set(-1.2, 1.2, 0);
+    tail.rotation.z = 0.5;
+    tail.castShadow = true;
+    giraffeGroup.add(tail);
+
+    // Add giraffe group to scene (will be positioned relative to basket)
+    scene.add(giraffeGroup);
+
+    // --- Hot-air balloon basket ---
+    const basketGroup = new THREE.Group();
+    basketGroup.position.set(0, 0, 0);
+
+    // Basket body (brown wicker)
+    const basketMat = new THREE.MeshStandardMaterial({ color: 0x8B5A2B, roughness: 0.9, emissive: 0x221100 });
+    const basketGeo = new THREE.CylinderGeometry(2.8, 2.5, 2.2, 8);
+    const basket = new THREE.Mesh(basketGeo, basketMat);
+    basket.position.y = 1.1;
+    basket.castShadow = true;
+    basket.receiveShadow = true;
+    basketGroup.add(basket);
+
+    // Basket rim (top ring)
+    const rimMat = new THREE.MeshStandardMaterial({ color: 0x6B4A1B });
+    const rimGeo = new THREE.TorusGeometry(2.9, 0.15, 8, 24);
+    const rim = new THREE.Mesh(rimGeo, rimMat);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = 2.2;
+    rim.castShadow = true;
+    rim.receiveShadow = true;
+    basketGroup.add(rim);
+
+    // Basket bottom rim
+    const bottomRim = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.12, 8, 24), rimMat);
+    bottomRim.rotation.x = Math.PI / 2;
+    bottomRim.position.y = 0.05;
+    bottomRim.castShadow = true;
+    basketGroup.add(bottomRim);
+
+    // Wicker vertical lines (decorative)
+    for (let i = 0; i < 12; i++) {
+      const angle = (i / 12) * Math.PI * 2;
+      const x = Math.cos(angle) * 2.65;
+      const z = Math.sin(angle) * 2.65;
+      const plank = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.2, 0.08), new THREE.MeshStandardMaterial({ color: 0x6B4A1B }));
+      plank.position.set(x, 1.1, z);
+      plank.rotation.y = angle;
+      plank.castShadow = true;
+      plank.receiveShadow = true;
+      basketGroup.add(plank);
+    }
+
+    // Horizontal bands
+    for (let y = 0.1; y < 2.2; y += 0.5) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.06, 6, 16), new THREE.MeshStandardMaterial({ color: 0x5A3A1A }));
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = y;
+      ring.castShadow = true;
+      basketGroup.add(ring);
+    }
+
+    // Ropes connecting basket to balloon (four lines)
+    const ropeMat = new THREE.LineBasicMaterial({ color: 0xC0A060 });
+    const ropePoints = [
+      [[1.8, 2.2, 1.8], [0.8, 5.5, 0.8]],
+      [[-1.8, 2.2, 1.8], [-0.8, 5.5, 0.8]],
+      [[1.8, 2.2, -1.8], [0.8, 5.5, -0.8]],
+      [[-1.8, 2.2, -1.8], [-0.8, 5.5, -0.8]]
+    ];
+    ropePoints.forEach(pair => {
+      const points = [new THREE.Vector3(pair[0][0], pair[0][1], pair[0][2]), 
+                      new THREE.Vector3(pair[1][0], pair[1][1], pair[1][2])];
+      const geometry = new THREE.BufferGeometry().setFromPoints(points);
+      const line = new THREE.Line(geometry, ropeMat);
+      basketGroup.add(line);
+    });
+
+    // Add basket group to scene
+    scene.add(basketGroup);
+
+    // --- Balloon envelope (above the basket) ---
+    const balloonGroup = new THREE.Group();
+    balloonGroup.position.set(0, 7.0, 0); // Above basket
+
+    // Main balloon shape (sphere scaled)
+    const balloonMat = new THREE.MeshStandardMaterial({ color: 0xE63946, roughness: 0.4, emissive: 0x330000 });
+    const balloonGeo = new THREE.SphereGeometry(3.2, 24, 24);
+    const balloon = new THREE.Mesh(balloonGeo, balloonMat);
+    balloon.scale.set(1.1, 1.3, 1.1);
+    balloon.castShadow = true;
+    balloon.receiveShadow = true;
+    balloonGroup.add(balloon);
+
+    // Balloon stripes (vertical)
+    const stripeMat = new THREE.MeshStandardMaterial({ color: 0xF4A261 });
+    for (let i = 0; i < 8; i++) {
+      const angle = (i / 8) * Math.PI * 2;
+      const stripeGeo = new THREE.TorusGeometry(3.2, 0.15, 8, 24, Math.PI * 0.6);
+      const stripe = new THREE.Mesh(stripeGeo, stripeMat);
+      stripe.rotation.y = angle;
+      stripe.rotation.x = Math.PI / 2;
+      stripe.position.y = 0;
+      stripe.scale.set(1.1, 1.0, 1.1);
+      stripe.castShadow = true;
+      balloonGroup.add(stripe);
+    }
+
+    // Balloon top cap
+    const capMat = new THREE.MeshStandardMaterial({ color: 0x2A9D8F });
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(1.0, 12, 12), capMat);
+    cap.scale.set(1.1, 0.5, 1.1);
+    cap.position.y = 2.8;
+    cap.castShadow = true;
+    balloonGroup.add(cap);
+
+    // Bottom opening ring
+    const openingRing = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.2, 8, 16), new THREE.MeshStandardMaterial({ color: 0x2A9D8F }));
+    openingRing.rotation.x = Math.PI / 2;
+    openingRing.position.y = -3.0;
+    openingRing.castShadow = true;
+    balloonGroup.add(openingRing);
+
+    scene.add(balloonGroup);
+
+    // Adjust giraffe height to sit nicely in basket
+    giraffeGroup.position.y = 2.2;
+
+    // --- Small decorative clouds (floating transparent spheres) ---
+    function createCloud(x, y, z, scale) {
+      const cloudGroup = new THREE.Group();
+      const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.7, roughness: 1.0 });
+      const parts = [
+        [0, 0, 0, 0.8], [0.8, 0.2, 0.3, 0.6], [-0.7, 0.1, -0.2, 0.7], [0.4, -0.3, 0.6, 0.5], [-0.3, 0.4, -0.5, 0.5]
+      ];
+      parts.forEach(p => {
+        const sphere = new THREE.Mesh(new THREE.SphereGeometry(p[3] * scale, 6, 6), cloudMat);
+        sphere.position.set(p[0] * scale, p[1] * scale, p[2] * scale);
+        sphere.castShadow = false;
+        sphere.receiveShadow = false;
+        cloudGroup.add(sphere);
+      });
+      cloudGroup.position.set(x, y, z);
+      return cloudGroup;
+    }
+
+    scene.add(createCloud(-8, 9, -6, 1.5));
+    scene.add(createCloud(9, 11, 5, 1.8));
+    scene.add(createCloud(-5, 12, 8, 1.2));
+    scene.add(createCloud(7, 8, -8, 1.0));
+
+    // --- Animation loop ---
+    function animate() {
+      requestAnimationFrame(animate);
+
+      // Slight gentle rotation of the whole balloon/giraffe system?
+      // Actually, let's just make the scene feel alive with a tiny bob.
+      const time = Date.now() * 0.001;
+      balloonGroup.position.y = 7.0 + Math.sin(time * 0.8) * 0.15;
+      basketGroup.position.y = Math.sin(time * 0.8) * 0.15;
+      giraffeGroup.position.y = 2.2 + Math.sin(time * 0.8) * 0.15;
+
+      // Update controls (auto-rotate enabled)
+      controls.update();
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // --- Handle window resize ---
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // --- Set the global scene reference as required ---
+    window.__scene = {
+      objects: [giraffeGroup, basketGroup, balloonGroup],
+      controls: "orbit"
+    };
+
+    console.log('Scene ready: Giraffe in a hot-air balloon basket 🦒🎈');
+  </script>
+</body>
+</html>

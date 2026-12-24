@@ -1,0 +1,58 @@
+{
+  "html": "results/main/html/eval_05-C2-s1_r2.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 3269,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "goat",
+        "cart"
+      ]
+    },
+    "title": "Goat pushing a shopping cart",
+    "bodyText": "🐐 Goat pushing a shopping cart • drag to orbit"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_05-C2-s1_r2/t0.png",
+      "bytes": 76420,
+      "sha256": "dc8ed93b45cc2f0b3c0261fc7985f6dc3f7a275a67858522352f32c9d0d11cde"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_05-C2-s1_r2/t1000.png",
+      "bytes": 75804,
+      "sha256": "7b0fcd337b2c046956502e3bc5a6c0efb97de02df47b3fa48fd326943553bd23"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_05-C2-s1_r2/view_b.png",
+      "bytes": 61183,
+      "sha256": "8b7071682cd3189e3b9018b29f90dac74fc7ffa32fd2d786586f0f4613529a46"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "dc8ed93b45cc2f0b",
+      "t1000": "7b0fcd337b2c0469",
+      "view_b": "8b7071682cd3189e"
+    }
+  ]
+}

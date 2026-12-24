@@ -1,0 +1,66 @@
+{
+  "html": "results/main/html/eval_07-C1-s2_k1.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2599,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Group",
+        "Group",
+        "Mesh",
+        "Group",
+        "Group",
+        "Points",
+        "Group",
+        "Group",
+        "Group"
+      ]
+    },
+    "title": "Robot Baking Bread",
+    "bodyText": "Drag to orbit · Scroll to zoom"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_07-C1-s2_k1/t0.png",
+      "bytes": 112223,
+      "sha256": "c1410330bd00d2fc37e7d5977815f8aa35ad946b7f98a64fd94c1735bd5679cc"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_07-C1-s2_k1/t1000.png",
+      "bytes": 112896,
+      "sha256": "1c749defa2268cd57cd00498058108f683599ce1d6d2052462a59b57066e5976"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_07-C1-s2_k1/view_b.png",
+      "bytes": 93997,
+      "sha256": "402c4c3f2ec7b84603e481a21f332df2dd25a1c5e1b06038866d675478c01ede"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "c1410330bd00d2fc",
+      "t1000": "1c749defa2268cd5",
+      "view_b": "402c4c3f2ec7b846"
+    }
+  ]
+}

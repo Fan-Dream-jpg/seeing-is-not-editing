@@ -1,0 +1,6 @@
+* -text
+*.html -text
+*.csv -text
+*.jsonl -text
+*.png binary
+*.log binary

@@ -1,0 +1,179 @@
+{
+  "render": "results/main/shots/eval_10-C1-s1_k1/render.json",
+  "html": "results/main/html/eval_10-C1-s1_k1.html",
+  "prompt": null,
+  "target": [
+    {
+      "name": "cat",
+      "aliases": [
+        "cat"
+      ]
+    },
+    {
+      "name": "boat",
+      "aliases": [
+        "boat",
+        "raft",
+        "canoe"
+      ]
+    },
+    {
+      "name": "rod",
+      "aliases": [
+        "rod",
+        "fishing rod",
+        "line"
+      ]
+    }
+  ],
+  "clock": "virtual",
+  "deterministic": null,
+  "frames": {
+    "t0": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 2126,
+      "background": {
+        "r": 39,
+        "g": 91,
+        "b": 131,
+        "ratio": 0.6235
+      },
+      "nonBackgroundRatio": 0.3122,
+      "lumMean": 101.77,
+      "lumStd": 36.76
+    },
+    "t1000": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 2170,
+      "background": {
+        "r": 39,
+        "g": 91,
+        "b": 131,
+        "ratio": 0.6234
+      },
+      "nonBackgroundRatio": 0.3123,
+      "lumMean": 101.77,
+      "lumStd": 36.76
+    },
+    "view_b": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 1794,
+      "background": {
+        "r": 136,
+        "g": 187,
+        "b": 221,
+        "ratio": 0.9304
+      },
+      "nonBackgroundRatio": 0.0695,
+      "lumMean": 171.67,
+      "lumStd": 27.82
+    }
+  },
+  "diffs": {
+    "t0_vs_t1000": 0.0021,
+    "t0_vs_view_b": 0.8081
+  },
+  "checks": {
+    "E0": {
+      "pass": true,
+      "source": "html.heuristic",
+      "detail": {
+        "bytes": 13401,
+        "closedHtmlTag": true,
+        "startsAsDocument": true,
+        "note": "无 gen.json 时的降级判断"
+      }
+    },
+    "E1": {
+      "pass": true,
+      "source": "render.loadError",
+      "detail": "ok"
+    },
+    "E2": {
+      "pass": true,
+      "source": "render.errors",
+      "detail": {
+        "console": 0,
+        "page": 0,
+        "requestFailed": 0,
+        "first": []
+      }
+    },
+    "E3": {
+      "pass": true,
+      "source": "pixels.t0",
+      "detail": {
+        "nonBackgroundRatio": 0.3122,
+        "uniqueColors": 2126,
+        "background": {
+          "r": 39,
+          "g": 91,
+          "b": 131,
+          "ratio": 0.6235
+        }
+      }
+    },
+    "E4": {
+      "pass": false,
+      "source": "scene.objects",
+      "detail": {
+        "groups": [
+          {
+            "name": "cat",
+            "matched": false
+          },
+          {
+            "name": "boat",
+            "matched": false
+          },
+          {
+            "name": "rod",
+            "matched": false
+          }
+        ],
+        "declared": {
+          "controls": "orbit",
+          "objects": [
+            "Group",
+            "Group",
+            "Group",
+            "Group",
+            "Mesh",
+            "Mesh",
+            "Mesh",
+            "Mesh"
+          ]
+        }
+      }
+    },
+    "E5": {
+      "pass": true,
+      "source": "pixels.t0_vs_view_b",
+      "detail": {
+        "diffRatio": 0.8081,
+        "threshold": 0.005
+      }
+    },
+    "E6": {
+      "pass": false,
+      "source": "pixels.t0_vs_t1000",
+      "detail": {
+        "diffRatio": 0.0021,
+        "threshold": 0.005
+      }
+    }
+  },
+  "Q_exec": 5,
+  "Q_exec_max": 7,
+  "scored": 7,
+  "judged_only": [],
+  "thresholds": {
+    "nonBackgroundMin": 0.02,
+    "uniqueColorsMin": 8,
+    "frameDiffMin": 0.005,
+    "pixelTolerance": 8
+  }
+}

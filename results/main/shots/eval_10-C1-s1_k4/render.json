@@ -1,0 +1,67 @@
+{
+  "html": "results/main/html/eval_10-C1-s1_k4.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2082,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "boat",
+        "cat",
+        "fishingRod",
+        "water",
+        "sun",
+        "clouds",
+        "bobber",
+        "oars",
+        "seat",
+        "whiskers",
+        "tail"
+      ]
+    },
+    "title": "Cat Fishing from a Boat",
+    "bodyText": "🐱 Cat fishing from a small boat — Drag to rotate"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_10-C1-s1_k4/t0.png",
+      "bytes": 33877,
+      "sha256": "d32ce6df49a6e579e1016d307f07083df32d67447fe8043b49daec51e287bbd3"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_10-C1-s1_k4/t1000.png",
+      "bytes": 34292,
+      "sha256": "06dfaa0147dd98079e89df3cec9c5390f05efe6bbd65e9c733bcef5fa1da807c"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_10-C1-s1_k4/view_b.png",
+      "bytes": 29644,
+      "sha256": "902985937f0d52094ae030245ad44530efa9e9f484c41a2fdf28e394992ee5b9"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "d32ce6df49a6e579",
+      "t1000": "06dfaa0147dd9807",
+      "view_b": "902985937f0d5209"
+    }
+  ]
+}

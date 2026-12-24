@@ -1,0 +1,65 @@
+{
+  "html": "results/main/html/eval_07-C3-s1_r2.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2781,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Robot",
+        "HeldLoaf",
+        "Table",
+        "BreadLoaf",
+        "",
+        "RollingPin",
+        "DoughBowl",
+        "Oven",
+        "Steam"
+      ]
+    },
+    "title": "Robot Baking Bread",
+    "bodyText": "Drag to orbit · Scroll to zoom"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_07-C3-s1_r2/t0.png",
+      "bytes": 101750,
+      "sha256": "58853dd735607ec8afae9ae7b8fb642a0d3ad51db554e5b3b2c7fa7575bdaa69"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_07-C3-s1_r2/t1000.png",
+      "bytes": 101087,
+      "sha256": "f1544c4b6b4d9f968a599d9e613260b56d3a082195e049a18d7baf1d560806a9"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_07-C3-s1_r2/view_b.png",
+      "bytes": 64098,
+      "sha256": "98df2dec3d711982066d530aeba01c93690079a387f0741db56598cbe967f493"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "58853dd735607ec8",
+      "t1000": "f1544c4b6b4d9f96",
+      "view_b": "98df2dec3d711982"
+    }
+  ]
+}

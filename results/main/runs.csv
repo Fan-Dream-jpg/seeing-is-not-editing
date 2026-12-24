@@ -1,0 +1,301 @@
+run_id,prompt_id,difficulty,condition,seed,round,call_index,selected,provider,model,finish_reason,tokens_in,tokens_out,usd,html_bytes,html_sha8,imgs,E0,E1,E2,E3,E4,E5,E6,Q_exec,render_ms,note
+eval_01-C1-s1,eval_01,easy,C1,1,1,1,1,api,deepseek-flash,stop,113,4312,0,13024,b44a192c,0,1,1,1,1,1,1,0,6,3960,sample 1/5
+eval_01-C1-s1,eval_01,easy,C1,1,1,2,0,api,deepseek-flash,stop,113,5110,0,14269,e04b4bc8,0,1,1,1,1,0,1,1,6,3762,sample 2/5
+eval_01-C1-s1,eval_01,easy,C1,1,1,3,0,api,deepseek-flash,stop,113,3555,0,10163,a165ebc6,0,1,1,0,0,0,0,0,2,2288,sample 3/5
+eval_01-C1-s1,eval_01,easy,C1,1,1,4,0,api,deepseek-flash,stop,113,4926,0,14107,9c1eba44,0,1,1,1,1,0,1,0,5,3294,sample 4/5
+eval_01-C1-s1,eval_01,easy,C1,1,1,5,0,api,deepseek-flash,stop,113,2666,0,7627,ddf52685,0,1,1,1,1,0,1,0,5,3093,sample 5/5
+eval_01-C3-s1,eval_01,easy,C3,1,1,1,0,api,deepseek-flash,stop,113,4790,0,14180,65931d7b,0,1,1,1,1,0,1,1,6,3167,initial
+eval_01-C3-s1,eval_01,easy,C3,1,2,2,0,api,deepseek-flash,stop,5602,4417,0,12863,1b242032,2,1,1,1,1,1,1,1,7,3173,repair 1/2 (errors+visual)
+eval_01-C3-s1,eval_01,easy,C3,1,3,3,1,api,deepseek-flash,stop,10707,4412,0,12857,3e8a1ed2,2,1,1,1,1,1,1,1,7,3149,repair 2/2 (errors+visual)
+eval_01-C2-s1,eval_01,easy,C2,1,1,1,0,api,deepseek-flash,stop,113,4573,0,12655,2b00ae8b,0,1,1,0,1,0,0,0,3,2159,initial
+eval_01-C2-s1,eval_01,easy,C2,1,2,2,0,api,deepseek-flash,stop,4826,4192,0,11520,0b007ccb,0,1,1,1,1,0,1,1,6,3478,repair 1/2 (errors)
+eval_01-C2-s1,eval_01,easy,C2,1,3,3,1,api,deepseek-flash,stop,9051,4200,0,11530,63252295,0,1,1,1,1,1,1,1,7,3539,repair 2/2 (errors)
+eval_01-C1b-s1,eval_01,easy,C1b,1,1,1,0,api,deepseek-flash,stop,113,3878,0,11060,91a8d75b,0,1,1,0,1,0,1,0,4,3352,initial
+eval_01-C1b-s1,eval_01,easy,C1b,1,2,2,0,api,deepseek-flash,stop,4013,3789,0,10545,3887cabb,0,1,1,1,1,0,1,0,5,3231,repair 1/2 (placebo)
+eval_01-C1b-s1,eval_01,easy,C1b,1,3,3,1,api,deepseek-flash,stop,7824,3720,0,10358,23457e58,0,1,1,1,1,1,1,0,6,3196,repair 2/2 (placebo)
+eval_01-C0-s1,eval_01,easy,C0,1,1,1,1,api,deepseek-flash,stop,113,4809,0,13926,918e2b4c,0,1,1,1,1,0,1,1,6,3431,initial
+eval_01-C1b-s2,eval_01,easy,C1b,2,1,1,0,api,deepseek-flash,stop,113,4127,0,11515,f4fa80f0,0,1,1,1,1,1,1,1,7,3223,initial
+eval_01-C1b-s2,eval_01,easy,C1b,2,2,2,0,api,deepseek-flash,stop,4258,3776,0,10438,ac8ea1e6,0,1,1,1,1,0,1,1,6,3181,repair 1/2 (placebo)
+eval_01-C1b-s2,eval_01,easy,C1b,2,3,3,1,api,deepseek-flash,stop,8056,3232,0,8998,578595b4,0,1,1,1,1,0,1,1,6,2649,repair 2/2 (placebo)
+eval_01-C1-s2,eval_01,easy,C1,2,1,1,0,api,deepseek-flash,stop,113,2962,0,8296,48df2558,0,1,1,1,1,0,1,0,5,2997,sample 1/5
+eval_01-C1-s2,eval_01,easy,C1,2,1,2,1,api,deepseek-flash,stop,113,4415,0,12152,77304a77,0,1,1,1,1,0,1,1,6,3420,sample 2/5
+eval_01-C1-s2,eval_01,easy,C1,2,1,3,0,api,deepseek-flash,stop,113,3427,0,9881,542b4dae,0,1,1,1,1,0,1,1,6,2794,sample 3/5
+eval_01-C1-s2,eval_01,easy,C1,2,1,4,0,api,deepseek-flash,stop,113,4548,0,12639,20df0069,0,1,1,1,1,0,1,1,6,3175,sample 4/5
+eval_01-C1-s2,eval_01,easy,C1,2,1,5,0,api,deepseek-flash,stop,113,4022,0,12391,c5ec61d1,0,1,1,1,1,0,1,1,6,2988,sample 5/5
+eval_01-C0-s2,eval_01,easy,C0,2,1,1,1,api,deepseek-flash,stop,113,3232,0,8897,f3710a86,0,1,1,1,1,1,1,0,6,2666,initial
+eval_01-C2-s2,eval_01,easy,C2,2,1,1,0,api,deepseek-flash,stop,113,3687,0,10447,46209606,0,1,1,1,1,0,1,1,6,3120,initial
+eval_01-C2-s2,eval_01,easy,C2,2,2,2,0,api,deepseek-flash,stop,3829,3600,0,10113,af75a8f3,0,1,1,1,1,1,1,1,7,3029,repair 1/2 (errors)
+eval_01-C2-s2,eval_01,easy,C2,2,3,3,1,api,deepseek-flash,stop,7449,3721,0,10531,22ebe60a,0,1,1,1,1,1,1,1,7,3144,repair 2/2 (errors)
+eval_01-C3-s2,eval_01,easy,C3,2,1,1,0,api,deepseek-flash,stop,113,4937,0,14611,19b7d81b,0,1,1,1,1,1,1,0,6,3110,initial
+eval_01-C3-s2,eval_01,easy,C3,2,2,2,0,api,deepseek-flash,stop,5747,5142,0,15055,9f0cf0fd,2,1,1,1,1,1,1,1,7,3054,repair 1/2 (errors+visual)
+eval_01-C3-s2,eval_01,easy,C3,2,3,3,1,api,deepseek-flash,stop,11577,5265,0,15362,3784ebfb,2,1,1,1,1,1,1,1,7,2964,repair 2/2 (errors+visual)
+eval_02-C1b-s1,eval_02,easy,C1b,1,1,1,0,api,deepseek-flash,stop,114,4581,0,13980,98d96f7a,0,1,1,1,1,1,1,1,7,3584,initial
+eval_02-C1b-s1,eval_02,easy,C1b,1,2,2,0,api,deepseek-flash,stop,4713,4282,0,12971,fb3122ae,0,1,1,1,1,1,1,1,7,3483,repair 1/2 (placebo)
+eval_02-C1b-s1,eval_02,easy,C1b,1,3,3,1,api,deepseek-flash,stop,9017,3970,0,11670,4c08e85a,0,1,1,1,1,1,1,1,7,3508,repair 2/2 (placebo)
+eval_02-C3-s1,eval_02,easy,C3,1,1,1,0,api,deepseek-flash,stop,114,2659,0,7868,22656a80,0,1,1,1,1,1,1,0,6,2971,initial
+eval_02-C3-s1,eval_02,easy,C3,1,2,2,0,api,deepseek-flash,stop,3470,3170,0,9345,a424a37f,2,1,1,1,1,1,1,1,7,3162,repair 1/2 (errors+visual)
+eval_02-C3-s1,eval_02,easy,C3,1,3,3,1,api,deepseek-flash,stop,7329,2992,0,8664,09ac1c8a,2,1,1,1,1,1,1,1,7,3157,repair 2/2 (errors+visual)
+eval_02-C0-s1,eval_02,easy,C0,1,1,1,1,api,deepseek-flash,stop,114,3776,0,11281,81906e24,0,1,1,1,1,0,1,0,5,3388,initial
+eval_02-C2-s1,eval_02,easy,C2,1,1,1,0,api,deepseek-flash,stop,114,3577,0,10368,10c7717a,0,1,1,1,1,0,1,0,5,3094,initial
+eval_02-C2-s1,eval_02,easy,C2,1,2,2,0,api,deepseek-flash,stop,3736,3818,0,10969,fd8ea7ba,0,1,1,1,1,0,1,1,6,3071,repair 1/2 (errors)
+eval_02-C2-s1,eval_02,easy,C2,1,3,3,1,api,deepseek-flash,stop,7587,3868,0,11120,baacb611,0,1,1,1,1,0,1,1,6,3141,repair 2/2 (errors)
+eval_02-C1-s1,eval_02,easy,C1,1,1,1,1,api,deepseek-flash,stop,114,3307,0,9568,72e27d1f,0,1,1,1,1,1,1,1,7,3203,sample 1/5
+eval_02-C1-s1,eval_02,easy,C1,1,1,2,0,api,deepseek-flash,stop,114,3475,0,10725,e34723b9,0,1,1,1,1,0,1,0,5,2899,sample 2/5
+eval_02-C1-s1,eval_02,easy,C1,1,1,3,0,api,deepseek-flash,stop,114,3637,0,10755,801c6eec,0,1,1,1,1,0,1,1,6,3203,sample 3/5
+eval_02-C1-s1,eval_02,easy,C1,1,1,4,0,api,deepseek-flash,stop,114,3122,0,9013,97ff98d0,0,1,1,1,1,1,1,1,7,3235,sample 4/5
+eval_02-C1-s1,eval_02,easy,C1,1,1,5,0,api,deepseek-flash,stop,114,2694,0,7729,81591ce8,0,1,1,1,1,0,1,0,5,3164,sample 5/5
+eval_02-C3-s2,eval_02,easy,C3,2,1,1,0,api,deepseek-flash,stop,114,3979,0,12588,ff2d2ead,0,1,1,1,1,0,1,1,6,3412,initial
+eval_02-C3-s2,eval_02,easy,C3,2,2,2,0,api,deepseek-flash,stop,4793,3635,0,11268,a5b2aa59,2,1,1,1,1,1,1,1,7,3466,repair 1/2 (errors+visual)
+eval_02-C3-s2,eval_02,easy,C3,2,3,3,1,api,deepseek-flash,stop,9117,3419,0,10506,9b219e91,2,1,1,1,1,1,1,1,7,3361,repair 2/2 (errors+visual)
+eval_02-C0-s2,eval_02,easy,C0,2,1,1,1,api,deepseek-flash,stop,114,3972,0,12316,179b12b6,0,1,1,1,1,0,1,0,5,3518,initial
+eval_02-C1-s2,eval_02,easy,C1,2,1,1,0,api,deepseek-flash,stop,114,2818,0,8148,c0f7deb5,0,1,1,1,1,0,1,1,6,3191,sample 1/5
+eval_02-C1-s2,eval_02,easy,C1,2,1,2,0,api,deepseek-flash,stop,114,3693,0,10892,70df1118,0,1,1,1,1,0,1,0,5,3086,sample 2/5
+eval_02-C1-s2,eval_02,easy,C1,2,1,3,1,api,deepseek-flash,stop,114,4895,0,17263,925c0c24,0,1,1,1,1,1,1,1,7,3345,sample 3/5
+eval_02-C1-s2,eval_02,easy,C1,2,1,4,0,api,deepseek-flash,stop,114,3726,0,11850,c6acee79,0,1,1,1,1,0,1,1,6,3229,sample 4/5
+eval_02-C1-s2,eval_02,easy,C1,2,1,5,0,api,deepseek-flash,stop,114,3254,0,9935,c49cda8d,0,1,1,1,1,0,1,0,5,3195,sample 5/5
+eval_02-C1b-s2,eval_02,easy,C1b,2,1,1,0,api,deepseek-flash,stop,114,4488,0,15790,f20eff3d,0,1,1,0,0,0,0,0,2,2147,initial
+eval_02-C1b-s2,eval_02,easy,C1b,2,2,2,0,api,deepseek-flash,stop,4620,4077,0,14013,838375cb,0,1,1,1,1,0,1,1,6,3375,repair 1/2 (placebo)
+eval_02-C1b-s2,eval_02,easy,C1b,2,3,3,1,api,deepseek-flash,stop,8719,2886,0,9645,a6e628f4,0,1,1,1,1,0,1,1,6,3032,repair 2/2 (placebo)
+eval_02-C2-s2,eval_02,easy,C2,2,1,1,0,api,deepseek-flash,stop,114,4279,0,14923,bffe10ff,0,1,1,1,1,0,1,1,6,3312,initial
+eval_02-C2-s2,eval_02,easy,C2,2,2,2,0,api,deepseek-flash,stop,4422,3885,0,13329,8d55fda7,0,1,1,1,1,1,1,1,7,3209,repair 1/2 (errors)
+eval_02-C2-s2,eval_02,easy,C2,2,3,3,1,api,deepseek-flash,stop,8327,3641,0,12519,c78b22ad,0,1,1,1,1,1,1,1,7,3262,repair 2/2 (errors)
+eval_03-C1b-s1,eval_03,easy,C1b,1,1,1,0,api,deepseek-flash,stop,112,5227,0,15100,700fccf7,0,1,1,1,1,1,1,1,7,3784,initial
+eval_03-C1b-s1,eval_03,easy,C1b,1,2,2,0,api,deepseek-flash,stop,5357,3967,0,10957,77ede257,0,1,1,1,1,1,1,1,7,3339,repair 1/2 (placebo)
+eval_03-C1b-s1,eval_03,easy,C1b,1,3,3,1,api,deepseek-flash,stop,9346,3938,0,10860,4b3b0ce4,0,1,1,1,1,0,1,1,6,3241,repair 2/2 (placebo)
+eval_03-C2-s1,eval_03,easy,C2,1,1,1,0,api,deepseek-flash,stop,112,5028,0,15852,4527b4af,0,1,1,0,0,0,0,0,2,2209,initial
+eval_03-C2-s1,eval_03,easy,C2,1,2,2,0,api,deepseek-flash,stop,5241,4694,0,14333,c36d9884,0,1,1,1,1,0,1,1,6,3579,repair 1/2 (errors)
+eval_03-C2-s1,eval_03,easy,C2,1,3,3,1,api,deepseek-flash,stop,9968,4677,0,14321,2f5040a3,0,1,1,1,1,1,1,1,7,3514,repair 2/2 (errors)
+eval_03-C1-s1,eval_03,easy,C1,1,1,1,1,api,deepseek-flash,stop,112,5059,0,15604,0cefd0a4,0,1,1,1,1,0,1,1,6,3400,sample 1/5
+eval_03-C1-s1,eval_03,easy,C1,1,1,2,0,api,deepseek-flash,stop,112,4531,0,12824,da6e9274,0,1,1,1,1,0,1,1,6,4144,sample 2/5
+eval_03-C1-s1,eval_03,easy,C1,1,1,3,0,api,deepseek-flash,stop,112,4918,0,15342,2af77c44,0,1,1,1,1,0,1,1,6,3956,sample 3/5
+eval_03-C1-s1,eval_03,easy,C1,1,1,4,0,api,deepseek-flash,stop,112,3834,0,10821,02b944b8,0,1,1,0,0,0,0,0,2,2106,sample 4/5
+eval_03-C1-s1,eval_03,easy,C1,1,1,5,0,api,deepseek-flash,stop,112,4965,0,15070,13ff1660,0,1,1,1,1,0,1,1,6,3404,sample 5/5
+eval_03-C3-s1,eval_03,easy,C3,1,1,1,0,api,deepseek-flash,stop,112,4858,0,15528,b90f2abe,0,1,1,0,0,0,0,0,2,2261,initial
+eval_03-C3-s1,eval_03,easy,C3,1,2,2,0,api,deepseek-flash,stop,5739,4188,0,12895,ac9a60fb,2,1,1,1,1,1,1,1,7,3512,repair 1/2 (errors+visual)
+eval_03-C3-s1,eval_03,easy,C3,1,3,3,1,api,deepseek-flash,stop,10614,4241,0,13038,5509e327,2,1,1,1,1,1,1,1,7,3521,repair 2/2 (errors+visual)
+eval_03-C0-s1,eval_03,easy,C0,1,1,1,1,api,deepseek-flash,stop,112,4945,0,15413,5c63c7a7,0,1,1,0,0,0,0,0,2,2281,initial
+eval_03-C3-s2,eval_03,easy,C3,2,1,1,0,api,deepseek-flash,stop,112,3504,0,10398,cbe280e2,0,1,1,0,0,0,0,0,2,1922,initial
+eval_03-C3-s2,eval_03,easy,C3,2,2,2,0,api,deepseek-flash,stop,4385,3111,0,9088,6792e2a7,2,1,1,1,1,0,1,1,6,2926,repair 1/2 (errors+visual)
+eval_03-C3-s2,eval_03,easy,C3,2,3,3,1,api,deepseek-flash,stop,8198,3150,0,9202,7374dc45,2,1,1,1,1,1,1,1,7,2955,repair 2/2 (errors+visual)
+eval_03-C2-s2,eval_03,easy,C2,2,1,1,0,api,deepseek-flash,stop,112,5062,0,15499,e579e34f,0,1,1,1,1,0,1,1,6,3420,initial
+eval_03-C2-s2,eval_03,easy,C2,2,2,2,0,api,deepseek-flash,stop,5203,4487,0,13408,bb8fa30f,0,1,1,1,1,1,1,1,7,3471,repair 1/2 (errors)
+eval_03-C2-s2,eval_03,easy,C2,2,3,3,1,api,deepseek-flash,stop,9710,4522,0,13497,07e4877d,0,1,1,1,1,1,1,1,7,3415,repair 2/2 (errors)
+eval_03-C0-s2,eval_03,easy,C0,2,1,1,1,api,deepseek-flash,stop,112,4259,0,12774,0d70a04c,0,1,1,1,1,0,1,0,5,2861,initial
+eval_03-C1-s2,eval_03,easy,C1,2,1,1,1,api,deepseek-flash,stop,112,3645,0,10428,71a6a5c2,0,1,1,1,1,0,1,1,6,3041,sample 1/5
+eval_03-C1-s2,eval_03,easy,C1,2,1,2,0,api,deepseek-flash,stop,112,4824,0,14420,8ec8c783,0,1,1,1,1,0,1,1,6,3535,sample 2/5
+eval_03-C1-s2,eval_03,easy,C1,2,1,3,0,api,deepseek-flash,stop,112,4011,0,11304,0867dc81,0,1,1,1,1,0,1,1,6,3568,sample 3/5
+eval_03-C1-s2,eval_03,easy,C1,2,1,4,0,api,deepseek-flash,stop,112,5008,0,14971,8686f02c,0,1,1,1,1,0,1,0,5,3721,sample 4/5
+eval_03-C1-s2,eval_03,easy,C1,2,1,5,0,api,deepseek-flash,stop,112,6770,0,19281,35998a88,0,1,1,1,1,0,1,1,6,4653,sample 5/5
+eval_03-C1b-s2,eval_03,easy,C1b,2,1,1,0,api,deepseek-flash,stop,112,3891,0,10879,2a9a4df4,0,1,1,1,1,0,1,0,5,3202,initial
+eval_03-C1b-s2,eval_03,easy,C1b,2,2,2,0,api,deepseek-flash,stop,4021,3603,0,10362,7970ab98,0,1,1,1,1,0,1,1,6,3295,repair 1/2 (placebo)
+eval_03-C1b-s2,eval_03,easy,C1b,2,3,3,1,api,deepseek-flash,stop,7646,3574,0,10323,630c99c6,0,1,1,1,1,0,1,1,6,3511,repair 2/2 (placebo)
+eval_04-C1b-s1,eval_04,easy,C1b,1,1,1,0,api,deepseek-flash,stop,111,3980,0,11858,68b2d7df,0,1,1,1,1,0,1,1,6,3095,initial
+eval_04-C1b-s1,eval_04,easy,C1b,1,2,2,0,api,deepseek-flash,stop,4109,3622,0,10620,fc11eac3,0,1,1,1,1,0,1,1,6,3122,repair 1/2 (placebo)
+eval_04-C1b-s1,eval_04,easy,C1b,1,3,3,1,api,deepseek-flash,stop,7753,3326,0,9558,ba9dfd69,0,1,1,1,1,0,1,1,6,3133,repair 2/2 (placebo)
+eval_04-C2-s1,eval_04,easy,C2,1,1,1,0,api,deepseek-flash,stop,111,4219,0,12669,8276a643,0,1,1,1,1,0,1,1,6,3466,initial
+eval_04-C2-s1,eval_04,easy,C2,1,2,2,0,api,deepseek-flash,stop,4359,4252,0,12765,a4d0be1d,0,1,1,1,1,0,1,1,6,3471,repair 1/2 (errors)
+eval_04-C2-s1,eval_04,easy,C2,1,3,3,1,api,deepseek-flash,stop,8644,4602,0,13758,033e51b5,0,1,1,1,1,1,1,1,7,3415,repair 2/2 (errors)
+eval_04-C0-s1,eval_04,easy,C0,1,1,1,1,api,deepseek-flash,stop,111,3489,0,10161,9b35db4c,0,1,1,1,1,0,1,1,6,3598,initial
+eval_04-C1-s1,eval_04,easy,C1,1,1,1,0,api,deepseek-flash,stop,111,3142,0,9071,080bf657,0,1,1,0,0,0,0,0,2,2107,sample 1/5
+eval_04-C1-s1,eval_04,easy,C1,1,1,2,1,api,deepseek-flash,stop,111,4307,0,12301,8a4da0c2,0,1,1,1,1,0,1,1,6,3629,sample 2/5
+eval_04-C1-s1,eval_04,easy,C1,1,1,3,0,api,deepseek-flash,stop,111,3442,0,9769,24444ff3,0,1,1,1,1,0,1,1,6,3276,sample 3/5
+eval_04-C1-s1,eval_04,easy,C1,1,1,4,0,api,deepseek-flash,stop,111,3867,0,11541,b04c8473,0,1,1,1,1,0,1,1,6,3262,sample 4/5
+eval_04-C1-s1,eval_04,easy,C1,1,1,5,0,api,deepseek-flash,stop,111,3260,0,9443,c6364812,0,1,1,0,0,0,0,0,2,2085,sample 5/5
+eval_04-C3-s1,eval_04,easy,C3,1,1,1,0,api,deepseek-flash,stop,111,4296,0,12465,0c5388a0,0,1,1,1,1,0,1,1,6,3461,initial
+eval_04-C3-s1,eval_04,easy,C3,1,2,2,0,api,deepseek-flash,stop,5105,3932,0,11315,89d63a44,2,1,1,1,1,1,1,1,7,3276,repair 1/2 (errors+visual)
+eval_04-C3-s1,eval_04,easy,C3,1,3,3,1,api,deepseek-flash,stop,9724,3821,0,10896,b422821e,2,1,1,1,1,1,1,1,7,3246,repair 2/2 (errors+visual)
+eval_04-C3-s2,eval_04,easy,C3,2,1,1,0,api,deepseek-flash,stop,111,3988,0,11755,e61d67e3,0,1,1,1,1,0,1,1,6,3189,initial
+eval_04-C3-s2,eval_04,easy,C3,2,2,2,0,api,deepseek-flash,stop,4797,3530,0,10147,6e56a9f2,2,1,1,1,1,1,1,1,7,3315,repair 1/2 (errors+visual)
+eval_04-C3-s2,eval_04,easy,C3,2,3,3,1,api,deepseek-flash,stop,9014,3489,0,10084,71d1b41f,2,1,1,1,1,1,1,1,7,3478,repair 2/2 (errors+visual)
+eval_04-C2-s2,eval_04,easy,C2,2,1,1,0,api,deepseek-flash,stop,111,3998,0,11607,54826810,0,1,1,1,1,0,1,1,6,3249,initial
+eval_04-C2-s2,eval_04,easy,C2,2,2,2,0,api,deepseek-flash,stop,4138,3494,0,9848,f20a17cb,0,1,1,1,1,0,1,1,6,3329,repair 1/2 (errors)
+eval_04-C2-s2,eval_04,easy,C2,2,3,3,1,api,deepseek-flash,stop,7665,3539,0,9949,2cb1406f,0,1,1,1,1,0,1,1,6,3186,repair 2/2 (errors)
+eval_04-C1-s2,eval_04,easy,C1,2,1,1,1,api,deepseek-flash,stop,111,3927,0,11530,c855c4ea,0,1,1,1,1,0,1,1,6,3474,sample 1/5
+eval_04-C1-s2,eval_04,easy,C1,2,1,2,0,api,deepseek-flash,stop,111,3659,0,10652,933e2e95,0,1,1,1,1,0,1,1,6,3139,sample 2/5
+eval_04-C1-s2,eval_04,easy,C1,2,1,3,0,api,deepseek-flash,stop,111,5180,0,14606,88b0e261,0,1,1,1,1,0,1,1,6,3266,sample 3/5
+eval_04-C1-s2,eval_04,easy,C1,2,1,4,0,api,deepseek-flash,stop,111,4414,0,12569,fad57511,0,1,1,1,1,0,1,1,6,3457,sample 4/5
+eval_04-C1-s2,eval_04,easy,C1,2,1,5,0,api,deepseek-flash,stop,111,3037,0,8798,d8d34ac2,0,1,1,0,0,0,0,0,2,2255,sample 5/5
+eval_04-C0-s2,eval_04,easy,C0,2,1,1,1,api,deepseek-flash,stop,111,5190,0,15163,fe6932bd,0,1,1,1,1,0,1,1,6,3539,initial
+eval_04-C1b-s2,eval_04,easy,C1b,2,1,1,0,api,deepseek-flash,stop,111,4282,0,12767,e651abf1,0,1,1,1,1,0,1,1,6,3231,initial
+eval_04-C1b-s2,eval_04,easy,C1b,2,2,2,0,api,deepseek-flash,stop,4411,3700,0,10574,464d05e4,0,1,1,1,1,0,1,1,6,3172,repair 1/2 (placebo)
+eval_04-C1b-s2,eval_04,easy,C1b,2,3,3,1,api,deepseek-flash,stop,8133,2331,0,6874,394c039a,0,1,1,1,1,0,1,1,6,2826,repair 2/2 (placebo)
+eval_05-C2-s1,eval_05,easy,C2,1,1,1,0,api,deepseek-flash,stop,113,5761,0,17543,7ca426bc,0,1,1,1,1,0,1,1,6,3679,initial
+eval_05-C2-s1,eval_05,easy,C2,1,2,2,0,api,deepseek-flash,stop,5903,5218,0,15501,64f3cf81,0,1,1,1,1,1,1,1,7,3731,repair 1/2 (errors)
+eval_05-C2-s1,eval_05,easy,C2,1,3,3,1,api,deepseek-flash,stop,11141,4939,0,14391,e6ec03e9,0,1,1,1,1,1,1,1,7,3618,repair 2/2 (errors)
+eval_05-C0-s1,eval_05,easy,C0,1,1,1,1,api,deepseek-flash,stop,113,6065,0,17177,f7013ea5,0,1,1,1,1,0,1,0,5,3321,initial
+eval_05-C1-s1,eval_05,easy,C1,1,1,1,0,api,deepseek-flash,stop,113,5997,0,18938,4707302b,0,1,1,0,1,0,0,0,3,2308,sample 1/5
+eval_05-C1-s1,eval_05,easy,C1,1,1,2,0,api,deepseek-flash,stop,113,5301,0,14700,ca43a876,0,1,1,1,1,0,1,1,6,3354,sample 2/5
+eval_05-C1-s1,eval_05,easy,C1,1,1,3,1,api,deepseek-flash,stop,113,4447,0,12717,4776f792,0,1,1,1,1,1,1,1,7,3257,sample 3/5
+eval_05-C1-s1,eval_05,easy,C1,1,1,4,0,api,deepseek-flash,stop,113,5667,0,18194,d4ca5d00,0,1,1,1,1,0,1,1,6,3899,sample 4/5
+eval_05-C1-s1,eval_05,easy,C1,1,1,5,0,api,deepseek-flash,stop,113,4603,0,11976,85348b4a,0,1,1,1,1,0,1,1,6,3331,sample 5/5
+eval_05-C1b-s1,eval_05,easy,C1b,1,1,1,0,api,deepseek-flash,stop,113,5821,0,18179,7cf40c5c,0,1,1,1,1,1,1,1,7,3779,initial
+eval_05-C1b-s1,eval_05,easy,C1b,1,2,2,0,api,deepseek-flash,stop,5952,4612,0,12818,bcbc53a4,0,1,1,1,1,1,1,1,7,3771,repair 1/2 (placebo)
+eval_05-C1b-s1,eval_05,easy,C1b,1,3,3,1,api,deepseek-flash,stop,10586,4462,0,12287,37a86923,0,1,1,1,1,1,1,1,7,3746,repair 2/2 (placebo)
+eval_05-C3-s1,eval_05,easy,C3,1,1,1,0,api,deepseek-flash,stop,113,4425,0,12234,bc7d8774,0,1,1,1,1,1,1,0,6,3166,initial
+eval_05-C3-s1,eval_05,easy,C3,1,2,2,0,api,deepseek-flash,stop,5235,4533,0,12388,1d57b862,2,1,1,1,1,1,1,1,7,3205,repair 1/2 (errors+visual)
+eval_05-C3-s1,eval_05,easy,C3,1,3,3,1,api,deepseek-flash,stop,10455,4524,0,12432,709c47fe,2,1,1,1,1,1,1,1,7,3224,repair 2/2 (errors+visual)
+eval_05-C0-s2,eval_05,easy,C0,2,1,1,1,api,deepseek-flash,stop,113,5342,0,16007,2c94c129,0,1,1,1,1,0,1,0,5,2944,initial
+eval_05-C1-s2,eval_05,easy,C1,2,1,1,0,api,deepseek-flash,stop,113,5969,0,16125,617ac6a6,0,1,1,1,1,0,1,0,5,3570,sample 1/5
+eval_05-C1-s2,eval_05,easy,C1,2,1,2,1,api,deepseek-flash,stop,113,5776,0,16812,f53c850f,0,1,1,1,1,0,1,1,6,2971,sample 2/5
+eval_05-C1-s2,eval_05,easy,C1,2,1,3,0,api,deepseek-flash,stop,113,3917,0,10940,8d59db1c,0,1,1,1,1,0,1,0,5,3405,sample 3/5
+eval_05-C1-s2,eval_05,easy,C1,2,1,4,0,api,deepseek-flash,stop,113,6090,0,16448,daffdc23,0,1,1,1,1,0,1,0,5,3721,sample 4/5
+eval_05-C1-s2,eval_05,easy,C1,2,1,5,0,api,deepseek-flash,stop,113,4762,0,13001,4212c76d,0,1,1,1,1,0,1,1,6,3094,sample 5/5
+eval_05-C1b-s2,eval_05,easy,C1b,2,1,1,0,api,deepseek-flash,stop,113,4647,0,12585,a221dbdc,0,1,1,1,1,0,1,1,6,3227,initial
+eval_05-C1b-s2,eval_05,easy,C1b,2,2,2,0,api,deepseek-flash,stop,4778,4388,0,11885,4567c938,0,1,1,1,1,0,1,0,5,3016,repair 1/2 (placebo)
+eval_05-C1b-s2,eval_05,easy,C1b,2,3,3,1,api,deepseek-flash,stop,9188,3692,0,9221,7d229530,0,1,1,1,1,0,1,1,6,2982,repair 2/2 (placebo)
+eval_05-C3-s2,eval_05,easy,C3,2,1,1,0,api,deepseek-flash,stop,113,5311,0,16309,45a2acdc,0,1,1,1,1,0,1,1,6,3162,initial
+eval_05-C3-s2,eval_05,easy,C3,2,2,2,0,api,deepseek-flash,stop,6122,4658,0,13835,fdd40367,2,1,1,1,1,1,1,1,7,3119,repair 1/2 (errors+visual)
+eval_05-C3-s2,eval_05,easy,C3,2,3,3,1,api,deepseek-flash,stop,11467,4916,0,14290,7bfc824d,2,1,1,1,1,0,1,1,6,2997,repair 2/2 (errors+visual)
+eval_05-C2-s2,eval_05,easy,C2,2,1,1,0,api,deepseek-flash,stop,113,4804,0,13764,482fa7a6,0,1,1,0,0,0,0,0,2,1956,initial
+eval_05-C2-s2,eval_05,easy,C2,2,2,2,0,api,deepseek-flash,stop,5018,4704,0,13529,be6fc82b,0,1,1,1,1,0,1,1,6,3052,repair 1/2 (errors)
+eval_05-C2-s2,eval_05,easy,C2,2,3,3,1,api,deepseek-flash,stop,9755,4741,0,13666,929da35b,0,1,1,1,1,1,1,1,7,3135,repair 2/2 (errors)
+eval_06-C1b-s1,eval_06,hard,C1b,1,1,1,0,api,deepseek-flash,stop,113,4665,0,12974,8c4eba28,0,1,1,0,0,0,0,0,2,2183,initial
+eval_06-C1b-s1,eval_06,hard,C1b,1,2,2,0,api,deepseek-flash,stop,4796,4230,0,11804,c1757417,0,1,1,0,0,0,0,0,2,2141,repair 1/2 (placebo)
+eval_06-C1b-s1,eval_06,hard,C1b,1,3,3,1,api,deepseek-flash,stop,9048,4132,0,11544,7151e306,0,1,1,0,0,0,0,0,2,2146,repair 2/2 (placebo)
+eval_06-C1-s1,eval_06,hard,C1,1,1,1,0,api,deepseek-flash,stop,113,5387,0,14748,5c03ebec,0,1,1,1,1,0,1,1,6,3849,sample 1/5
+eval_06-C1-s1,eval_06,hard,C1,1,1,2,1,api,deepseek-flash,stop,113,6455,0,18462,cf67ec4b,0,1,1,1,1,1,1,1,7,4634,sample 2/5
+eval_06-C1-s1,eval_06,hard,C1,1,1,3,0,api,deepseek-flash,stop,113,4224,0,11688,e210bbcc,0,1,1,1,1,0,1,1,6,3616,sample 3/5
+eval_06-C1-s1,eval_06,hard,C1,1,1,4,0,api,deepseek-flash,stop,113,5067,0,14990,1852b604,0,1,1,1,1,0,1,1,6,4635,sample 4/5
+eval_06-C1-s1,eval_06,hard,C1,1,1,5,0,api,deepseek-flash,stop,113,4382,0,11838,33f794c9,0,1,1,1,1,0,1,1,6,4037,sample 5/5
+eval_06-C0-s1,eval_06,hard,C0,1,1,1,1,api,deepseek-flash,stop,113,5299,0,14400,a9c43bf2,0,1,1,1,1,0,1,1,6,4095,initial
+eval_06-C3-s1,eval_06,hard,C3,1,1,1,0,api,deepseek-flash,stop,113,5752,0,16299,2b8661c5,0,1,1,1,1,0,1,1,6,3402,initial
+eval_06-C3-s1,eval_06,hard,C3,1,2,2,0,api,deepseek-flash,stop,6564,5113,0,13884,f9f32033,2,1,1,1,1,1,1,1,7,3698,repair 1/2 (errors+visual)
+eval_06-C3-s1,eval_06,hard,C3,1,3,3,1,api,deepseek-flash,stop,12365,5759,0,15732,c3e49981,2,1,1,1,1,1,1,1,7,3670,repair 2/2 (errors+visual)
+eval_06-C2-s1,eval_06,hard,C2,1,1,1,0,api,deepseek-flash,stop,113,4275,0,12401,38f858d4,0,1,1,1,1,0,1,1,6,4699,initial
+eval_06-C2-s1,eval_06,hard,C2,1,2,2,0,api,deepseek-flash,stop,4421,3829,0,10844,39ee55f5,0,1,1,1,1,1,1,1,7,4247,repair 1/2 (errors)
+eval_06-C2-s1,eval_06,hard,C2,1,3,3,1,api,deepseek-flash,stop,8270,3876,0,10992,268a05b2,0,1,1,1,1,1,1,1,7,4306,repair 2/2 (errors)
+eval_06-C1-s2,eval_06,hard,C1,2,1,1,1,api,deepseek-flash,stop,113,4014,0,10979,e7d48036,0,1,1,1,1,0,1,1,6,3493,sample 1/5
+eval_06-C1-s2,eval_06,hard,C1,2,1,2,0,api,deepseek-flash,stop,113,4679,0,12347,d1022c5a,0,1,1,1,1,0,1,1,6,3492,sample 2/5
+eval_06-C1-s2,eval_06,hard,C1,2,1,3,0,api,deepseek-flash,stop,113,6071,0,16556,3927d517,0,1,1,1,1,0,1,1,6,4323,sample 3/5
+eval_06-C1-s2,eval_06,hard,C1,2,1,4,0,api,deepseek-flash,stop,113,5591,0,16040,ae37da05,0,1,1,1,1,1,1,1,7,4411,sample 4/5
+eval_06-C1-s2,eval_06,hard,C1,2,1,5,0,api,deepseek-flash,stop,113,3813,0,10386,739cf8d3,0,1,1,0,0,0,0,0,2,2114,sample 5/5
+eval_06-C0-s2,eval_06,hard,C0,2,1,1,1,api,deepseek-flash,stop,113,5551,0,15960,b55ababf,0,1,1,1,1,0,1,1,6,3992,initial
+eval_06-C2-s2,eval_06,hard,C2,2,1,1,0,api,deepseek-flash,stop,113,5577,0,14903,5357ae2f,0,1,1,1,1,1,1,1,7,4326,initial
+eval_06-C2-s2,eval_06,hard,C2,2,2,2,0,api,deepseek-flash,stop,5706,5582,0,15117,0b24513b,0,1,1,1,1,1,1,1,7,4064,repair 1/2 (errors)
+eval_06-C2-s2,eval_06,hard,C2,2,3,3,1,api,deepseek-flash,stop,11308,5596,0,15168,41b067d5,0,1,1,1,1,1,1,1,7,4152,repair 2/2 (errors)
+eval_06-C1b-s2,eval_06,hard,C1b,2,1,1,0,api,deepseek-flash,stop,113,5429,0,14570,5f8d5214,0,1,1,1,1,0,1,1,6,3491,initial
+eval_06-C1b-s2,eval_06,hard,C1b,2,2,2,0,api,deepseek-flash,stop,5560,5448,0,14528,9bb00b07,0,1,1,1,1,0,1,1,6,3342,repair 1/2 (placebo)
+eval_06-C1b-s2,eval_06,hard,C1b,2,3,3,1,api,deepseek-flash,stop,11030,5649,0,14869,43096877,0,1,1,1,1,0,1,1,6,3157,repair 2/2 (placebo)
+eval_06-C3-s2,eval_06,hard,C3,2,1,1,0,api,deepseek-flash,stop,113,4364,0,12510,f2a6ade9,0,1,1,1,1,1,1,1,7,3241,initial
+eval_06-C3-s2,eval_06,hard,C3,2,2,2,0,api,deepseek-flash,stop,5161,4349,0,12563,34c32f96,2,1,1,1,1,1,1,1,7,2979,repair 1/2 (errors+visual)
+eval_06-C3-s2,eval_06,hard,C3,2,3,3,1,api,deepseek-flash,stop,10198,4508,0,13007,36a9ef21,2,1,1,1,1,1,1,1,7,2967,repair 2/2 (errors+visual)
+eval_07-C1b-s1,eval_07,hard,C1b,1,1,1,0,api,deepseek-flash,stop,111,5077,0,16137,43820aa6,0,1,1,1,1,0,1,1,6,2809,initial
+eval_07-C1b-s1,eval_07,hard,C1b,1,2,2,0,api,deepseek-flash,stop,5206,4158,0,12597,657a6891,0,1,1,1,1,0,1,1,6,2534,repair 1/2 (placebo)
+eval_07-C1b-s1,eval_07,hard,C1b,1,3,3,1,api,deepseek-flash,stop,9386,2413,0,7430,91c5d019,0,1,1,1,1,0,1,1,6,2280,repair 2/2 (placebo)
+eval_07-C2-s1,eval_07,hard,C2,1,1,1,0,api,deepseek-flash,stop,111,5174,0,18000,d5314023,0,1,1,1,1,0,1,1,6,2880,initial
+eval_07-C2-s1,eval_07,hard,C2,1,2,2,0,api,deepseek-flash,stop,5314,4513,0,15351,f37facf7,0,1,1,1,1,0,1,1,6,2810,repair 1/2 (errors)
+eval_07-C2-s1,eval_07,hard,C2,1,3,3,1,api,deepseek-flash,stop,9860,4439,0,14957,6a743ec9,0,1,1,1,1,1,1,1,7,3023,repair 2/2 (errors)
+eval_07-C1-s1,eval_07,hard,C1,1,1,1,0,api,deepseek-flash,stop,111,5109,0,14709,5be3eed0,0,1,1,1,1,0,1,0,5,2728,sample 1/5
+eval_07-C1-s1,eval_07,hard,C1,1,1,2,1,api,deepseek-flash,stop,111,5914,0,17039,a929a4d0,0,1,1,1,1,0,1,1,6,2950,sample 2/5
+eval_07-C1-s1,eval_07,hard,C1,1,1,3,0,api,deepseek-flash,stop,111,4457,0,13922,0f2c00e0,0,1,1,1,1,0,1,1,6,2748,sample 3/5
+eval_07-C1-s1,eval_07,hard,C1,1,1,4,0,api,deepseek-flash,stop,111,6116,0,18319,fa99827b,0,1,1,1,1,1,1,1,7,2711,sample 4/5
+eval_07-C1-s1,eval_07,hard,C1,1,1,5,0,api,deepseek-flash,stop,111,6844,0,17837,3ddd051e,0,1,1,1,1,0,1,1,6,2954,sample 5/5
+eval_07-C3-s1,eval_07,hard,C3,1,1,1,0,api,deepseek-flash,stop,111,6267,0,17873,a8d8797b,0,1,1,1,1,1,1,1,7,3169,initial
+eval_07-C3-s1,eval_07,hard,C3,1,2,2,0,api,deepseek-flash,stop,7063,6089,0,17287,cc6620d1,2,1,1,1,1,1,1,1,7,3135,repair 1/2 (errors+visual)
+eval_07-C3-s1,eval_07,hard,C3,1,3,3,1,api,deepseek-flash,stop,13841,6166,0,17536,38988a1f,2,1,1,1,1,1,1,1,7,3139,repair 2/2 (errors+visual)
+eval_07-C0-s1,eval_07,hard,C0,1,1,1,1,api,deepseek-flash,stop,111,4909,0,14036,1b8aa21b,0,1,1,0,0,0,0,0,2,1661,initial
+eval_07-C3-s2,eval_07,hard,C3,2,1,1,0,api,deepseek-flash,stop,111,4648,0,12498,0436650e,0,1,1,0,0,0,0,0,2,1746,initial
+eval_07-C3-s2,eval_07,hard,C3,2,2,2,0,api,deepseek-flash,stop,5523,4186,0,11273,8f6383c3,2,1,1,0,0,0,0,0,2,1758,repair 1/2 (errors+visual)
+eval_07-C3-s2,eval_07,hard,C3,2,3,3,1,api,deepseek-flash,stop,10481,4212,0,11398,360ab72d,2,1,1,1,1,1,1,1,7,3514,repair 2/2 (errors+visual)
+eval_07-C2-s2,eval_07,hard,C2,2,1,1,0,api,deepseek-flash,stop,111,4932,0,14611,c26766ca,0,1,1,1,1,0,1,1,6,2724,initial
+eval_07-C2-s2,eval_07,hard,C2,2,2,2,0,api,deepseek-flash,stop,5072,4702,0,14004,92a3781a,0,1,1,1,1,1,1,1,7,2656,repair 1/2 (errors)
+eval_07-C2-s2,eval_07,hard,C2,2,3,3,1,api,deepseek-flash,stop,9794,4126,0,12064,fdf09be0,0,1,1,1,1,1,1,1,7,2621,repair 2/2 (errors)
+eval_07-C0-s2,eval_07,hard,C0,2,1,1,1,api,deepseek-flash,stop,111,6236,0,18760,ae667b50,0,1,1,1,1,0,1,1,6,3282,initial
+eval_07-C1-s2,eval_07,hard,C1,2,1,1,1,api,deepseek-flash,stop,111,5466,0,15039,1efcb873,0,1,1,1,1,0,1,1,6,2964,sample 1/5
+eval_07-C1-s2,eval_07,hard,C1,2,1,2,0,api,deepseek-flash,stop,111,5096,0,14287,1122242b,0,1,1,1,1,0,1,1,6,2791,sample 2/5
+eval_07-C1-s2,eval_07,hard,C1,2,1,3,0,api,deepseek-flash,stop,111,5507,0,16941,671a7726,0,1,1,1,1,0,1,1,6,3013,sample 3/5
+eval_07-C1-s2,eval_07,hard,C1,2,1,4,0,api,deepseek-flash,stop,111,6018,0,16980,52a1a92e,0,1,1,1,1,0,1,1,6,3256,sample 4/5
+eval_07-C1-s2,eval_07,hard,C1,2,1,5,0,api,deepseek-flash,stop,111,5138,0,14689,f7e13786,0,1,1,1,1,0,1,1,6,3019,sample 5/5
+eval_07-C1b-s2,eval_07,hard,C1b,2,1,1,0,api,deepseek-flash,stop,111,6055,0,17096,624a39d0,0,1,1,1,1,1,1,1,7,3041,initial
+eval_07-C1b-s2,eval_07,hard,C1b,2,2,2,0,api,deepseek-flash,stop,6184,5948,0,16811,9a8c93f3,0,1,1,1,1,1,1,1,7,2989,repair 1/2 (placebo)
+eval_07-C1b-s2,eval_07,hard,C1b,2,3,3,1,api,deepseek-flash,stop,12154,5575,0,15726,12fd0134,0,1,1,1,1,1,1,1,7,2824,repair 2/2 (placebo)
+eval_08-C3-s1,eval_08,hard,C3,1,1,1,0,api,deepseek-flash,stop,113,4287,0,10893,f2fb8cff,0,1,1,1,1,0,1,0,5,3038,initial
+eval_08-C3-s1,eval_08,hard,C3,1,2,2,0,api,deepseek-flash,stop,5126,4342,0,11092,a48945a8,2,1,1,1,1,0,1,1,6,3036,repair 1/2 (errors+visual)
+eval_08-C3-s1,eval_08,hard,C3,1,3,3,1,api,deepseek-flash,stop,10171,4405,0,11341,24ef6b6f,2,1,1,1,1,0,1,1,6,3058,repair 2/2 (errors+visual)
+eval_08-C2-s1,eval_08,hard,C2,1,1,1,0,api,deepseek-flash,stop,113,5011,0,13780,1f2e9f8b,0,1,1,0,0,0,0,0,2,1730,initial
+eval_08-C2-s1,eval_08,hard,C2,1,2,2,0,api,deepseek-flash,stop,5224,4689,0,12794,46cf7fcc,0,1,1,1,1,1,1,0,6,3068,repair 1/2 (errors)
+eval_08-C2-s1,eval_08,hard,C2,1,3,3,1,api,deepseek-flash,stop,9948,4798,0,13119,1d013239,0,1,1,1,1,1,1,1,7,3141,repair 2/2 (errors)
+eval_08-C1b-s1,eval_08,hard,C1b,1,1,1,0,api,deepseek-flash,stop,113,5675,0,17859,9ba6d27a,0,1,1,1,1,0,1,0,5,2950,initial
+eval_08-C1b-s1,eval_08,hard,C1b,1,2,2,0,api,deepseek-flash,stop,5806,5096,0,15093,2a02b955,0,1,1,1,1,0,1,0,5,2853,repair 1/2 (placebo)
+eval_08-C1b-s1,eval_08,hard,C1b,1,3,3,1,api,deepseek-flash,stop,10924,5096,0,15093,20e63c62,0,1,1,1,1,0,1,0,5,2842,repair 2/2 (placebo)
+eval_08-C1-s1,eval_08,hard,C1,1,1,1,1,api,deepseek-flash,stop,113,5504,0,17831,80c1d3d6,0,1,1,1,1,0,1,0,5,2788,sample 1/5
+eval_08-C1-s1,eval_08,hard,C1,1,1,2,0,api,deepseek-flash,stop,113,6006,0,19715,f576e85a,0,1,1,1,1,0,1,0,5,2990,sample 2/5
+eval_08-C1-s1,eval_08,hard,C1,1,1,3,0,api,deepseek-flash,stop,113,4135,0,11722,46aeac69,0,1,1,1,1,0,1,0,5,2757,sample 3/5
+eval_08-C1-s1,eval_08,hard,C1,1,1,4,0,api,deepseek-flash,stop,113,4034,0,10897,d6327143,0,1,1,1,1,0,1,1,6,3010,sample 4/5
+eval_08-C1-s1,eval_08,hard,C1,1,1,5,0,api,deepseek-flash,stop,113,4683,0,14570,5b8f1cb9,0,1,1,1,1,0,1,1,6,2520,sample 5/5
+eval_08-C0-s1,eval_08,hard,C0,1,1,1,1,api,deepseek-flash,stop,113,6691,0,20936,935665d6,0,1,1,1,1,0,1,1,6,2843,initial
+eval_08-C1-s2,eval_08,hard,C1,2,1,1,1,api,deepseek-flash,stop,113,5251,0,13280,44abb404,0,1,1,1,1,0,1,1,6,2879,sample 1/5
+eval_08-C1-s2,eval_08,hard,C1,2,1,2,0,api,deepseek-flash,stop,113,4586,0,11375,f75ef3b6,0,1,1,0,0,0,0,0,2,1704,sample 2/5
+eval_08-C1-s2,eval_08,hard,C1,2,1,3,0,api,deepseek-flash,stop,113,4637,0,13279,2a2c56dc,0,1,1,1,1,0,1,0,5,2702,sample 3/5
+eval_08-C1-s2,eval_08,hard,C1,2,1,4,0,api,deepseek-flash,stop,113,5946,0,16320,3e3a3cc1,0,1,1,1,1,1,1,0,6,2943,sample 4/5
+eval_08-C1-s2,eval_08,hard,C1,2,1,5,0,api,deepseek-flash,stop,113,3221,0,8974,a6b3aaf4,0,1,1,0,0,0,0,0,2,1712,sample 5/5
+eval_08-C3-s2,eval_08,hard,C3,2,1,1,0,api,deepseek-flash,stop,113,4854,0,13186,5ecb8f32,0,1,1,1,1,0,1,0,5,2792,initial
+eval_08-C3-s2,eval_08,hard,C3,2,2,2,0,api,deepseek-flash,stop,5689,3903,0,10978,eaab3bb3,2,1,1,1,1,0,1,1,6,2784,repair 1/2 (errors+visual)
+eval_08-C3-s2,eval_08,hard,C3,2,3,3,1,api,deepseek-flash,stop,10295,3908,0,10992,fa0eb8da,2,1,1,1,1,1,1,1,7,2915,repair 2/2 (errors+visual)
+eval_08-C1b-s2,eval_08,hard,C1b,2,1,1,0,api,deepseek-flash,stop,113,4874,0,13181,01848f36,0,1,1,1,1,0,1,0,5,3283,initial
+eval_08-C1b-s2,eval_08,hard,C1b,2,2,2,0,api,deepseek-flash,stop,5005,4873,0,13183,e86b0600,0,1,1,1,1,1,1,0,6,3220,repair 1/2 (placebo)
+eval_08-C1b-s2,eval_08,hard,C1b,2,3,3,1,api,deepseek-flash,stop,9900,4861,0,13153,36913c37,0,1,1,1,1,1,1,0,6,3229,repair 2/2 (placebo)
+eval_08-C0-s2,eval_08,hard,C0,2,1,1,1,api,deepseek-flash,stop,113,3851,0,11553,bd9bd356,0,1,1,1,1,0,1,0,5,2260,initial
+eval_08-C2-s2,eval_08,hard,C2,2,1,1,0,api,deepseek-flash,stop,113,3938,0,11464,82de6278,0,1,1,1,1,0,1,0,5,2644,initial
+eval_08-C2-s2,eval_08,hard,C2,2,2,2,0,api,deepseek-flash,stop,4096,4197,0,12213,5181edc6,0,1,1,1,1,0,1,1,6,2578,repair 1/2 (errors)
+eval_08-C2-s2,eval_08,hard,C2,2,3,3,1,api,deepseek-flash,stop,8326,4232,0,12327,d3661915,0,1,1,1,1,1,1,1,7,2618,repair 2/2 (errors)
+eval_09-C2-s1,eval_09,hard,C2,1,1,1,0,api,deepseek-flash,stop,116,5656,0,16298,2fe3bb3c,0,1,1,1,1,0,1,1,6,3017,initial
+eval_09-C2-s1,eval_09,hard,C2,1,2,2,0,api,deepseek-flash,stop,5801,4871,0,13716,8762d970,0,1,1,1,1,1,1,1,7,3062,repair 1/2 (errors)
+eval_09-C2-s1,eval_09,hard,C2,1,3,3,1,api,deepseek-flash,stop,10692,4496,0,12386,dddfbd1d,0,1,1,1,1,1,1,1,7,3056,repair 2/2 (errors)
+eval_09-C0-s1,eval_09,hard,C0,1,1,1,1,api,deepseek-flash,stop,116,4058,0,11563,3654c6c9,0,1,1,1,1,0,1,1,6,2596,initial
+eval_09-C1-s1,eval_09,hard,C1,1,1,1,0,api,deepseek-flash,stop,116,5107,0,15045,a9eb4e52,0,1,1,1,1,0,1,1,6,2704,sample 1/5
+eval_09-C1-s1,eval_09,hard,C1,1,1,2,1,api,deepseek-flash,stop,116,5553,0,15705,27d6a7dd,0,1,1,1,1,1,1,1,7,2825,sample 2/5
+eval_09-C1-s1,eval_09,hard,C1,1,1,3,0,api,deepseek-flash,stop,116,4196,0,11749,2c4e6d26,0,1,1,1,1,0,1,1,6,2705,sample 3/5
+eval_09-C1-s1,eval_09,hard,C1,1,1,4,0,api,deepseek-flash,stop,116,4773,0,13804,d1b69b88,0,1,1,1,1,0,1,1,6,2820,sample 4/5
+eval_09-C1-s1,eval_09,hard,C1,1,1,5,0,api,deepseek-flash,stop,116,4440,0,13982,97ab0923,0,1,1,1,1,0,1,1,6,2761,sample 5/5
+eval_09-C1b-s1,eval_09,hard,C1b,1,1,1,0,api,deepseek-flash,stop,116,5661,0,15453,51ef1a7e,0,1,1,1,1,0,1,1,6,3114,initial
+eval_09-C1b-s1,eval_09,hard,C1b,1,2,2,0,api,deepseek-flash,stop,5795,5169,0,13853,65b9c0aa,0,1,1,1,1,0,1,1,6,3008,repair 1/2 (placebo)
+eval_09-C1b-s1,eval_09,hard,C1b,1,3,3,1,api,deepseek-flash,stop,10986,5075,0,13741,e462dfb1,0,1,1,1,1,0,1,1,6,2958,repair 2/2 (placebo)
+eval_09-C3-s1,eval_09,hard,C3,1,1,1,0,api,deepseek-flash,stop,116,6716,0,20013,fc9de433,0,1,1,1,1,0,1,1,6,2927,initial
+eval_09-C3-s1,eval_09,hard,C3,1,2,2,0,api,deepseek-flash,stop,7533,5679,0,16361,0eb4324a,2,1,1,1,1,0,1,1,6,2888,repair 1/2 (errors+visual)
+eval_09-C3-s1,eval_09,hard,C3,1,3,3,1,api,deepseek-flash,stop,13914,5742,0,16564,24a7e40a,2,1,1,1,1,1,1,1,7,3129,repair 2/2 (errors+visual)
+eval_09-C0-s2,eval_09,hard,C0,2,1,1,1,api,deepseek-flash,stop,116,5977,0,17807,65c34641,0,1,1,1,1,1,1,1,7,2831,initial
+eval_09-C1-s2,eval_09,hard,C1,2,1,1,1,api,deepseek-flash,stop,116,4409,0,12790,d6e3b545,0,1,1,1,1,0,1,1,6,2941,sample 1/5
+eval_09-C1-s2,eval_09,hard,C1,2,1,2,0,api,deepseek-flash,stop,116,5799,0,16349,07f13adc,0,1,1,1,1,0,1,1,6,2571,sample 2/5
+eval_09-C1-s2,eval_09,hard,C1,2,1,3,0,api,deepseek-flash,stop,116,5477,0,15540,abdd7ff7,0,1,1,0,0,0,0,0,2,1844,sample 3/5
+eval_09-C1-s2,eval_09,hard,C1,2,1,4,0,api,deepseek-flash,stop,116,5903,0,17661,6d5e3a46,0,1,1,1,1,1,1,1,7,2803,sample 4/5
+eval_09-C1-s2,eval_09,hard,C1,2,1,5,0,api,deepseek-flash,stop,116,4965,0,14897,619fbf72,0,1,1,1,1,0,1,1,6,2686,sample 5/5
+eval_09-C1b-s2,eval_09,hard,C1b,2,1,1,0,api,deepseek-flash,stop,116,5049,0,15107,dd6014f9,0,1,1,1,1,0,1,1,6,3027,initial
+eval_09-C1b-s2,eval_09,hard,C1b,2,2,2,0,api,deepseek-flash,stop,5183,4031,0,11484,332f913c,0,1,1,1,1,0,1,1,6,2646,repair 1/2 (placebo)
+eval_09-C1b-s2,eval_09,hard,C1b,2,3,3,1,api,deepseek-flash,stop,9236,4450,0,13337,e76b96e9,0,1,1,1,1,0,1,1,6,2789,repair 2/2 (placebo)
+eval_09-C3-s2,eval_09,hard,C3,2,1,1,0,api,deepseek-flash,stop,116,5312,0,15426,cc11af86,0,1,1,1,1,1,1,1,7,3790,initial
+eval_09-C3-s2,eval_09,hard,C3,2,2,2,0,api,deepseek-flash,stop,6114,5423,0,14997,556ec841,2,1,1,1,1,1,1,1,7,3258,repair 1/2 (errors+visual)
+eval_09-C3-s2,eval_09,hard,C3,2,3,3,1,api,deepseek-flash,stop,12227,5554,0,15583,60390d0d,2,1,1,1,1,1,1,1,7,4260,repair 2/2 (errors+visual)
+eval_09-C2-s2,eval_09,hard,C2,2,1,1,0,api,deepseek-flash,stop,116,4866,0,15349,55a0b424,0,1,1,1,1,1,1,1,7,3625,initial
+eval_09-C2-s2,eval_09,hard,C2,2,2,2,0,api,deepseek-flash,stop,4998,3638,0,10213,33236e47,0,1,1,1,1,1,1,1,7,2695,repair 1/2 (errors)
+eval_09-C2-s2,eval_09,hard,C2,2,3,3,1,api,deepseek-flash,stop,8656,3683,0,10872,45632140,0,1,1,1,1,0,1,1,6,2561,repair 2/2 (errors)
+eval_10-C1-s1,eval_10,hard,C1,1,1,1,0,api,deepseek-flash,stop,114,4740,0,13407,522823cb,0,1,1,1,1,0,1,0,5,2527,sample 1/5
+eval_10-C1-s1,eval_10,hard,C1,1,1,2,1,api,deepseek-flash,stop,114,5517,0,15965,0ca7076b,0,1,1,1,1,1,1,0,6,2627,sample 2/5
+eval_10-C1-s1,eval_10,hard,C1,1,1,3,0,api,deepseek-flash,stop,114,4564,0,12934,33ec1c82,0,1,1,1,1,1,1,0,6,2959,sample 3/5
+eval_10-C1-s1,eval_10,hard,C1,1,1,4,0,api,deepseek-flash,stop,114,5933,0,17542,5a4dd0db,0,1,1,1,1,1,1,1,7,2435,sample 4/5
+eval_10-C1-s1,eval_10,hard,C1,1,1,5,0,api,deepseek-flash,stop,114,3629,0,11020,c53e3434,0,1,1,1,1,0,1,1,6,2819,sample 5/5
+eval_10-C2-s1,eval_10,hard,C2,1,1,1,0,api,deepseek-flash,stop,114,5752,0,17786,c0a24768,0,1,1,1,1,0,1,1,6,3059,initial
+eval_10-C2-s1,eval_10,hard,C2,1,2,2,0,api,deepseek-flash,stop,5895,5550,0,17303,f3f89099,0,1,1,1,1,0,1,1,6,3132,repair 1/2 (errors)
+eval_10-C2-s1,eval_10,hard,C2,1,3,3,1,api,deepseek-flash,stop,11478,5685,0,17619,d5862715,0,1,1,1,1,0,1,1,6,3119,repair 2/2 (errors)
+eval_10-C1b-s1,eval_10,hard,C1b,1,1,1,0,api,deepseek-flash,stop,114,4582,0,13228,b29a61c4,0,1,1,1,1,1,1,0,6,2680,initial
+eval_10-C1b-s1,eval_10,hard,C1b,1,2,2,0,api,deepseek-flash,stop,4714,4053,0,11569,51caf35a,0,1,1,1,1,1,1,1,7,2652,repair 1/2 (placebo)
+eval_10-C1b-s1,eval_10,hard,C1b,1,3,3,1,api,deepseek-flash,stop,8789,4014,0,11587,9ad227b7,0,1,1,1,1,1,1,1,7,2616,repair 2/2 (placebo)
+eval_10-C0-s1,eval_10,hard,C0,1,1,1,1,api,deepseek-flash,stop,114,5334,0,15105,3bad244c,0,1,1,1,1,1,1,1,7,2525,initial
+eval_10-C3-s1,eval_10,hard,C3,1,1,1,0,api,deepseek-flash,stop,114,5882,0,17105,a768139b,0,1,1,1,1,1,1,1,7,3080,initial
+eval_10-C3-s1,eval_10,hard,C3,1,2,2,0,api,deepseek-flash,stop,6681,5316,0,15580,bfcdd9c4,2,1,1,1,1,1,1,1,7,3155,repair 1/2 (errors+visual)
+eval_10-C3-s1,eval_10,hard,C3,1,3,3,1,api,deepseek-flash,stop,12686,5453,0,16093,f9f4514f,2,1,1,1,1,1,1,1,7,3130,repair 2/2 (errors+visual)
+eval_10-C0-s2,eval_10,hard,C0,2,1,1,1,api,deepseek-flash,stop,114,5413,0,18354,4c9fb9ae,0,1,1,1,1,0,1,0,5,3836,initial
+eval_10-C1b-s2,eval_10,hard,C1b,2,1,1,0,api,deepseek-flash,stop,114,4620,0,15762,a3a292e9,0,1,1,1,1,0,1,1,6,2694,initial
+eval_10-C1b-s2,eval_10,hard,C1b,2,2,2,0,api,deepseek-flash,stop,4752,3976,0,13334,91f4d126,0,1,1,1,1,0,1,1,6,2817,repair 1/2 (placebo)
+eval_10-C1b-s2,eval_10,hard,C1b,2,3,3,1,api,deepseek-flash,stop,8750,3885,0,12599,c6a03051,0,1,1,1,1,0,1,1,6,2745,repair 2/2 (placebo)
+eval_10-C2-s2,eval_10,hard,C2,2,1,1,0,api,deepseek-flash,stop,114,6088,0,20493,b829a03a,0,1,1,1,1,0,1,0,5,3454,initial
+eval_10-C2-s2,eval_10,hard,C2,2,2,2,0,api,deepseek-flash,stop,6247,5379,0,17802,b7391508,0,1,1,1,1,0,1,1,6,3317,repair 1/2 (errors)
+eval_10-C2-s2,eval_10,hard,C2,2,3,3,1,api,deepseek-flash,stop,11659,4823,0,15771,38dc7032,0,1,1,1,1,0,1,1,6,3293,repair 2/2 (errors)
+eval_10-C3-s2,eval_10,hard,C3,2,1,1,0,api,deepseek-flash,stop,114,5958,0,19556,6273ea81,0,1,1,1,1,1,1,0,6,4076,initial
+eval_10-C3-s2,eval_10,hard,C3,2,2,2,0,api,deepseek-flash,stop,6769,6044,0,19416,83d3bfef,2,1,1,1,1,1,1,1,7,4024,repair 1/2 (errors+visual)
+eval_10-C3-s2,eval_10,hard,C3,2,3,3,1,api,deepseek-flash,stop,13502,5888,0,18936,e7a1d00e,2,1,1,1,1,1,1,1,7,3597,repair 2/2 (errors+visual)
+eval_10-C1-s2,eval_10,hard,C1,2,1,1,0,api,deepseek-flash,stop,114,4917,0,16533,3ae52c98,0,1,1,1,1,0,1,1,6,3483,sample 1/5
+eval_10-C1-s2,eval_10,hard,C1,2,1,2,0,api,deepseek-flash,stop,114,4955,0,17063,6321f231,0,1,1,1,1,0,1,1,6,3353,sample 2/5
+eval_10-C1-s2,eval_10,hard,C1,2,1,3,1,api,deepseek-flash,stop,114,4432,0,13459,b3507de6,0,1,1,1,1,1,1,1,7,3088,sample 3/5
+eval_10-C1-s2,eval_10,hard,C1,2,1,4,0,api,deepseek-flash,stop,114,5945,0,20030,5f183072,0,1,1,1,1,0,1,1,6,3205,sample 4/5
+eval_10-C1-s2,eval_10,hard,C1,2,1,5,0,api,deepseek-flash,stop,114,4486,0,12278,1083109b,0,1,1,1,1,0,1,1,6,3574,sample 5/5

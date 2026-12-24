@@ -1,0 +1,159 @@
+{
+  "render": "results/main/shots/eval_05-C1-s1_k1/render.json",
+  "html": "results/main/html/eval_05-C1-s1_k1.html",
+  "prompt": null,
+  "target": [
+    {
+      "name": "goat",
+      "aliases": [
+        "goat"
+      ]
+    },
+    {
+      "name": "cart",
+      "aliases": [
+        "cart",
+        "shopping cart",
+        "trolley"
+      ]
+    }
+  ],
+  "clock": "virtual",
+  "deterministic": null,
+  "frames": {
+    "t0": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 114,
+      "background": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "ratio": 0.9783
+      },
+      "nonBackgroundRatio": 0.0211,
+      "lumMean": 251.99,
+      "lumStd": 21.01
+    },
+    "t1000": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 114,
+      "background": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "ratio": 0.9783
+      },
+      "nonBackgroundRatio": 0.0211,
+      "lumMean": 251.99,
+      "lumStd": 21.01
+    },
+    "view_b": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 114,
+      "background": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "ratio": 0.9783
+      },
+      "nonBackgroundRatio": 0.0211,
+      "lumMean": 251.99,
+      "lumStd": 21.01
+    }
+  },
+  "diffs": {
+    "t0_vs_t1000": 0,
+    "t0_vs_view_b": 0
+  },
+  "checks": {
+    "E0": {
+      "pass": true,
+      "source": "html.heuristic",
+      "detail": {
+        "bytes": 18935,
+        "closedHtmlTag": true,
+        "startsAsDocument": true,
+        "note": "无 gen.json 时的降级判断"
+      }
+    },
+    "E1": {
+      "pass": true,
+      "source": "render.loadError",
+      "detail": "ok"
+    },
+    "E2": {
+      "pass": false,
+      "source": "render.errors",
+      "detail": {
+        "console": 2,
+        "page": 0,
+        "requestFailed": 2,
+        "first": [
+          "Failed to load resource: the server responded with a status of 404 ()",
+          "Failed to load resource: the server responded with a status of 404 ()",
+          "https://cdn.jsdelivr.net/npm/three@r170/examples/jsm/controls/OrbitControls.js :: net::ERR_ABORTED"
+        ]
+      }
+    },
+    "E3": {
+      "pass": true,
+      "source": "pixels.t0",
+      "detail": {
+        "nonBackgroundRatio": 0.0211,
+        "uniqueColors": 114,
+        "background": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "ratio": 0.9783
+        }
+      }
+    },
+    "E4": {
+      "pass": false,
+      "source": "scene.objects",
+      "detail": {
+        "groups": [
+          {
+            "name": "goat",
+            "matched": false
+          },
+          {
+            "name": "cart",
+            "matched": false
+          }
+        ],
+        "declared": null
+      }
+    },
+    "E5": {
+      "pass": false,
+      "source": "pixels.t0_vs_view_b",
+      "detail": {
+        "diffRatio": 0,
+        "threshold": 0.005
+      }
+    },
+    "E6": {
+      "pass": false,
+      "source": "pixels.t0_vs_t1000",
+      "detail": {
+        "diffRatio": 0,
+        "threshold": 0.005
+      }
+    }
+  },
+  "Q_exec": 3,
+  "Q_exec_max": 7,
+  "scored": 7,
+  "judged_only": [],
+  "thresholds": {
+    "nonBackgroundMin": 0.02,
+    "uniqueColorsMin": 8,
+    "frameDiffMin": 0.005,
+    "pixelTolerance": 8
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "html": "results/main/html/eval_10-C3-s1_r2.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2813,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Water",
+        "Boat",
+        "Cat",
+        "Fishing Rod",
+        "Bobber",
+        "Fishing Line",
+        "Sunlight",
+        "Clouds",
+        "Hills"
+      ]
+    },
+    "title": "Cat Fishing from a Boat",
+    "bodyText": "Cat fishing from a small boat — drag to orbit"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_10-C3-s1_r2/t0.png",
+      "bytes": 123791,
+      "sha256": "8d0523e47a6ebc9bc19f28cd8b2cee21bea177d11f7811f281baed0a746efbf6"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_10-C3-s1_r2/t1000.png",
+      "bytes": 116494,
+      "sha256": "5f3530edf0ed4a0dcc6c3bec9f2fd5e0905c2c9f88c4869e61817583a9d580b2"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_10-C3-s1_r2/view_b.png",
+      "bytes": 51792,
+      "sha256": "2abff72c7e72c616a953dd7d9d863cda45ef618111f98399220fb5fdd7b21e2a"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "8d0523e47a6ebc9b",
+      "t1000": "5f3530edf0ed4a0d",
+      "view_b": "2abff72c7e72c616"
+    }
+  ]
+}

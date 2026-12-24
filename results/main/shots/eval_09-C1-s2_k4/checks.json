@@ -1,0 +1,200 @@
+{
+  "render": "results/main/shots/eval_09-C1-s2_k4/render.json",
+  "html": "results/main/html/eval_09-C1-s2_k4.html",
+  "prompt": null,
+  "target": [
+    {
+      "name": "giraffe",
+      "aliases": [
+        "giraffe"
+      ]
+    },
+    {
+      "name": "balloon",
+      "aliases": [
+        "balloon"
+      ]
+    },
+    {
+      "name": "basket",
+      "aliases": [
+        "basket",
+        "gondola"
+      ]
+    }
+  ],
+  "clock": "virtual",
+  "deterministic": null,
+  "frames": {
+    "t0": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 6627,
+      "background": {
+        "r": 135,
+        "g": 206,
+        "b": 235,
+        "ratio": 0.5316
+      },
+      "nonBackgroundRatio": 0.4682,
+      "lumMean": 163.76,
+      "lumStd": 46.68
+    },
+    "t1000": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 6510,
+      "background": {
+        "r": 135,
+        "g": 206,
+        "b": 235,
+        "ratio": 0.5305
+      },
+      "nonBackgroundRatio": 0.4693,
+      "lumMean": 163.72,
+      "lumStd": 46.66
+    },
+    "view_b": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 6935,
+      "background": {
+        "r": 135,
+        "g": 206,
+        "b": 235,
+        "ratio": 0.6725
+      },
+      "nonBackgroundRatio": 0.3274,
+      "lumMean": 167.88,
+      "lumStd": 48.77
+    }
+  },
+  "diffs": {
+    "t0_vs_t1000": 0.0608,
+    "t0_vs_view_b": 0.364
+  },
+  "checks": {
+    "E0": {
+      "pass": true,
+      "source": "html.heuristic",
+      "detail": {
+        "bytes": 17657,
+        "closedHtmlTag": true,
+        "startsAsDocument": true,
+        "note": "无 gen.json 时的降级判断"
+      }
+    },
+    "E1": {
+      "pass": true,
+      "source": "render.loadError",
+      "detail": "ok"
+    },
+    "E2": {
+      "pass": true,
+      "source": "render.errors",
+      "detail": {
+        "console": 0,
+        "page": 0,
+        "requestFailed": 0,
+        "first": []
+      }
+    },
+    "E3": {
+      "pass": true,
+      "source": "pixels.t0",
+      "detail": {
+        "nonBackgroundRatio": 0.4682,
+        "uniqueColors": 6627,
+        "background": {
+          "r": 135,
+          "g": 206,
+          "b": 235,
+          "ratio": 0.5316
+        }
+      }
+    },
+    "E4": {
+      "pass": true,
+      "source": "scene.objects",
+      "detail": {
+        "groups": [
+          {
+            "name": "giraffe",
+            "matched": true
+          },
+          {
+            "name": "balloon",
+            "matched": true
+          },
+          {
+            "name": "basket",
+            "matched": true
+          }
+        ],
+        "declared": {
+          "controls": "orbit",
+          "objects": [
+            "giraffeGroup",
+            "basketGroup",
+            "balloonGroup",
+            "body",
+            "neckLower",
+            "neckUpper",
+            "head",
+            "snout",
+            "hornL",
+            "hornR",
+            "earL",
+            "earR",
+            "legFL",
+            "legFR",
+            "legBL",
+            "legBR",
+            "tail",
+            "basketBase",
+            "rim",
+            "balloonMain",
+            "bottomRing",
+            "ropes",
+            "ambientLight",
+            "sunLight",
+            "fillLight",
+            "backLight",
+            "ground",
+            "shadowPlane",
+            "cloud1",
+            "cloud2",
+            "cloud3",
+            "cloud4"
+          ]
+        }
+      }
+    },
+    "E5": {
+      "pass": true,
+      "source": "pixels.t0_vs_view_b",
+      "detail": {
+        "diffRatio": 0.364,
+        "threshold": 0.005
+      }
+    },
+    "E6": {
+      "pass": true,
+      "source": "pixels.t0_vs_t1000",
+      "detail": {
+        "diffRatio": 0.0608,
+        "threshold": 0.005
+      }
+    }
+  },
+  "Q_exec": 7,
+  "Q_exec_max": 7,
+  "scored": 7,
+  "judged_only": [],
+  "thresholds": {
+    "nonBackgroundMin": 0.02,
+    "uniqueColorsMin": 8,
+    "frameDiffMin": 0.005,
+    "pixelTolerance": 8
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "render": "results/main/shots/eval_06-C3-s2_r1/render.json",
+  "html": "results/main/html/eval_06-C3-s2_r1.html",
+  "prompt": null,
+  "target": [
+    {
+      "name": "octopus",
+      "aliases": [
+        "octopus"
+      ]
+    },
+    {
+      "name": "piano",
+      "aliases": [
+        "piano",
+        "keyboard"
+      ]
+    }
+  ],
+  "clock": "virtual",
+  "deterministic": null,
+  "frames": {
+    "t0": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 10235,
+      "background": {
+        "r": 11,
+        "g": 26,
+        "b": 46,
+        "ratio": 0.3149
+      },
+      "nonBackgroundRatio": 0.681,
+      "lumMean": 40.18,
+      "lumStd": 26.36
+    },
+    "t1000": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 10317,
+      "background": {
+        "r": 11,
+        "g": 26,
+        "b": 46,
+        "ratio": 0.3129
+      },
+      "nonBackgroundRatio": 0.683,
+      "lumMean": 40.25,
+      "lumStd": 26.4
+    },
+    "view_b": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 26852,
+      "background": {
+        "r": 11,
+        "g": 26,
+        "b": 46,
+        "ratio": 0.3655
+      },
+      "nonBackgroundRatio": 0.6299,
+      "lumMean": 40.66,
+      "lumStd": 27.59
+    }
+  },
+  "diffs": {
+    "t0_vs_t1000": 0.0238,
+    "t0_vs_view_b": 0.6222
+  },
+  "checks": {
+    "E0": {
+      "pass": true,
+      "source": "html.heuristic",
+      "detail": {
+        "bytes": 12504,
+        "closedHtmlTag": true,
+        "startsAsDocument": true,
+        "note": "无 gen.json 时的降级判断"
+      }
+    },
+    "E1": {
+      "pass": true,
+      "source": "render.loadError",
+      "detail": "ok"
+    },
+    "E2": {
+      "pass": true,
+      "source": "render.errors",
+      "detail": {
+        "console": 0,
+        "page": 0,
+        "requestFailed": 0,
+        "first": []
+      }
+    },
+    "E3": {
+      "pass": true,
+      "source": "pixels.t0",
+      "detail": {
+        "nonBackgroundRatio": 0.681,
+        "uniqueColors": 10235,
+        "background": {
+          "r": 11,
+          "g": 26,
+          "b": 46,
+          "ratio": 0.3149
+        }
+      }
+    },
+    "E4": {
+      "pass": true,
+      "source": "scene.objects",
+      "detail": {
+        "groups": [
+          {
+            "name": "octopus",
+            "matched": true
+          },
+          {
+            "name": "piano",
+            "matched": true
+          }
+        ],
+        "declared": {
+          "controls": "orbit",
+          "objects": [
+            "piano",
+            "octopus",
+            "floor",
+            "particles"
+          ]
+        }
+      }
+    },
+    "E5": {
+      "pass": true,
+      "source": "pixels.t0_vs_view_b",
+      "detail": {
+        "diffRatio": 0.6222,
+        "threshold": 0.005
+      }
+    },
+    "E6": {
+      "pass": true,
+      "source": "pixels.t0_vs_t1000",
+      "detail": {
+        "diffRatio": 0.0238,
+        "threshold": 0.005
+      }
+    }
+  },
+  "Q_exec": 7,
+  "Q_exec_max": 7,
+  "scored": 7,
+  "judged_only": [],
+  "thresholds": {
+    "nonBackgroundMin": 0.02,
+    "uniqueColorsMin": 8,
+    "frameDiffMin": 0.005,
+    "pixelTolerance": 8
+  }
+}

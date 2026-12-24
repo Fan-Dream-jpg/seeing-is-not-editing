@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fox Skipping Rope</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1a2e; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a1a2e);
+scene.fog = new THREE.Fog(0x1a1a2e, 12, 30);
+
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(4, 3.5, 7);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+// Lights
+const hemi = new THREE.HemisphereLight(0xbfd4ff, 0x332233, 0.7);
+scene.add(hemi);
+
+const dir = new THREE.DirectionalLight(0xfff2d8, 2.0);
+dir.position.set(5, 8, 4);
+dir.castShadow = true;
+dir.shadow.mapSize.set(1024, 1024);
+dir.shadow.camera.left = -6;
+dir.shadow.camera.right = 6;
+dir.shadow.camera.top = 6;
+dir.shadow.camera.bottom = -6;
+scene.add(dir);
+
+const rim = new THREE.DirectionalLight(0x88aaff, 0.6);
+rim.position.set(-4, 3, -5);
+scene.add(rim);
+
+// Ground
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(9, 64),
+  new THREE.MeshStandardMaterial({ color: 0x2c2c44, roughness: 0.9 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// Fox group
+const fox = new THREE.Group();
+fox.position.y = 0;
+scene.add(fox);
+
+const orange = new THREE.MeshStandardMaterial({ color: 0xe8661c, roughness: 0.6 });
+const white  = new THREE.MeshStandardMaterial({ color: 0xf6f1e7, roughness: 0.7 });
+const dark   = new THREE.MeshStandardMaterial({ color: 0x2b1c14, roughness: 0.7 });
+
+function part(geo, mat, x, y, z, parent = fox) {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(x, y, z);
+  m.castShadow = true;
+  parent.add(m);
+  return m;
+}
+
+// Body
+const body = part(new THREE.CapsuleGeometry(0.42, 0.55, 8, 16), orange, 0, 0.95, 0);
+body.rotation.z = Math.PI / 2.4;
+
+// Chest / belly
+part(new THREE.SphereGeometry(0.34, 16, 12), white, 0.18, 0.92, 0.18);
+
+// Head
+const head = new THREE.Group();
+head.position.set(0.55, 1.55, 0);
+fox.add(head);
+
+part(new THREE.SphereGeometry(0.38, 20, 16), orange, 0, 0, 0, head);
+// Snout
+const snout = part(new THREE.ConeGeometry(0.2, 0.5, 16), white, 0.36, -0.08, 0, head);
+snout.rotation.z = -Math.PI / 2;
+part(new THREE.SphereGeometry(0.07, 10, 8), dark, 0.62, -0.06, 0, head); // nose
+
+// Ears
+const earGeo = new THREE.ConeGeometry(0.13, 0.3, 8);
+const earL = part(earGeo, orange, -0.05, 0.38, 0.18, head);
+const earR = part(earGeo, orange, -0.05, 0.38, -0.18, head);
+earL.rotation.x = -0.25;
+earR.rotation.x = 0.25;
+
+// Eyes
+const eyeGeo = new THREE.SphereGeometry(0.06, 10, 8);
+part(eyeGeo, dark, 0.28, 0.12, 0.14, head);
+part(eyeGeo, dark, 0.28, 0.12, -0.14, head);
+
+// Legs (pivot groups at hips for kicking)
+const legs = [];
+function makeLeg(x, z) {
+  const pivot = new THREE.Group();
+  pivot.position.set(x, 0.65, z);
+  fox.add(pivot);
+  const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, 0.45, 6, 10), orange);
+  leg.position.y = -0.3;
+  leg.castShadow = true;
+  pivot.add(leg);
+  const paw = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), dark);
+  paw.position.y = -0.55;
+  paw.castShadow = true;
+  pivot.add(paw);
+  legs.push(pivot);
+  return pivot;
+}
+makeLeg(0.15, 0.22);
+makeLeg(-0.15, 0.22);
+makeLeg(0.15, -0.22);
+makeLeg(-0.15, -0.22);
+
+// Tail
+const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.7, 8, 12), orange);
+tail.castShadow = true;
+tail.position.set(-0.75, 1.15, 0);
+tail.rotation.z = 0.9;
+fox.add(tail);
+const tailTip = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), white);
+tailTip.position.set(-1.05, 1.55, 0);
+tailTip.castShadow = true;
+fox.add(tailTip);
+
+// Arms with paws (the paws hold the rope ends)
+const armMat = orange;
+const pawMat = dark;
+const arms = [];
+function makeArm(side) {
+  const pivot = new THREE.Group();
+  pivot.position.set(0.25, 1.2, side * 0.42);
+  fox.add(pivot);
+  const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.4, 6, 10), armMat);
+  arm.position.set(0.1, -0.15, 0);
+  arm.rotation.z = -0.5;
+  arm.castShadow = true;
+  pivot.add(arm);
+  const paw = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), pawMat);
+  paw.position.set(0.25, -0.28, 0);
+  paw.castShadow = true;
+  pivot.add(paw);
+  arms.push(pivot);
+  return pivot;
+}
+const armL = makeArm(1);
+const armR = makeArm(-1);
+
+// Rope (torus we bend by scaling & rotating is not trivial; use a curve-based tube updated per-frame)
+const ropePoints = 40;
+const ropeGeo = new THREE.BufferGeometry();
+const ropePositions = new Float32Array(ropePoints * 3);
+ropeGeo.setAttribute('position', new THREE.BufferAttribute(ropePositions, 3));
+ropeGeo.setAttribute('index', (() => {
+  const idx = [];
+  for (let i = 0; i < ropePoints - 1; i++) {
+    // simple line strip index; TubeGeometry not used, but keep line material
+  }
+  return new THREE.BufferAttribute(new Uint16Array(idx), 1);
+})());
+
+const ropeMat = new THREE.LineBasicMaterial({ color: 0xffe066, linewidth: 2 });
+const ropeLine = new THREE.Line(ropeGeo, ropeMat);
+scene.add(ropeLine);
+
+// Handles (small spheres at rope ends are paw positions; add handle markers visually)
+const handleMatL = new THREE.MeshStandardMaterial({ color: 0xffcf40, roughness: 0.4, metalness: 0.2 });
+const handleL = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.12, 8), handleMatL);
+const handleR = handleL.clone();
+scene.add(handleL, handleR);
+
+controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.1, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 3;
+controls.maxDistance = 16;
+controls.maxPolarAngle = Math.PI * 0.49;
+
+// Animation state
+const clock = new THREE.Clock();
+
+function updateRope(t) {
+  // The rope hangs between the two paws, sagging down and passing under the fox.
+  // Paws (world-ish, in fox space) around x=0.5, y=0.95, z=±0.45
+  const px = 0.55, py = 0.95, pz = 0.42;
+  const sag = 0.9 + Math.sin(t * 6) * 0.08; // bob
+  const pts = [];
+  for (let i = 0; i < ropePoints; i++) {
+    const u = i / (ropePoints - 1); // 0..1
+    const angle = u * Math.PI * 2;
+    // Rope travels: from left paw, down under, up to right paw on an arc
+    // Parametric ellipse in YZ plane with x roughly constant
+    const rx = 0.0;
+    const y = py - Math.sin(Math.PI * u) * sag * 1.35;
+    const z = Math.cos(Math.PI * u) * pz;
+    const x = px + Math.sin(Math.PI * u) * 0.0;
+    // add a little forward bulge near the bottom
+    const bulge = Math.sin(Math.PI * u) * 0.25;
+    pts.push(new THREE.Vector3(x + bulge, y, z));
+  }
+  // handle endpoints: paw positions
+  for (let i = 0; i < ropePoints; i++) {
+    ropePositions[i*3] = pts[i].x;
+    ropePositions[i*3+1] = pts[i].y;
+    ropePositions[i*3+2] = pts[i].z;
+  }
+  ropeGeo.attributes.position.needsUpdate = true;
+  ropeGeo.computeBoundingSphere();
+
+  // Handles at paw locations
+  handleL.position.set(arms[0].position.x + 0.25, arms[0].position.y - 0.28, arms[0].position.z);
+  handleR.position.set(arms[1].position.x + 0.25, arms[1].position.y - 0.28, arms[1].position.z);
+}
+
+let controls;
+const start = performance.now();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = (performance.now() - start) / 1000;
+
+  // Skipping hop
+  const hop = Math.max(0, Math.sin(t * 6)) * 0.28;
+  fox.position.y = hop;
+
+  // Leg tuck when airborne
+  const tuck = hop * 3.2;
+  legs.forEach((leg, i) => {
+    leg.rotation.x = Math.sin(t * 6 + (i < 2 ? 0 : Math.PI)) * 0.5 - tuck * 0.8;
+  });
+
+  // Arms swing to spin the rope (subtle)
+  arms[0].rotation.x = Math.sin(t * 6) * 0.45;
+  arms[1].rotation.x = -Math.sin(t * 6) * 0.45;
+
+  // Tail wag
+  tail.rotation.z = 0.9 + Math.sin(t * 5) * 0.15;
+  tailTip.position.x = -1.05 + Math.sin(t * 5) * 0.04;
+
+  // Head bob
+  head.rotation.z = Math.sin(t * 6) * 0.08;
+
+  updateRope(t);
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+window.__scene = { objects: [fox, ropeLine, ground, handleL, handleR], controls: "orbit" };
+</script>
+</body>
+</html>

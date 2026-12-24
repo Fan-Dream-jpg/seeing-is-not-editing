@@ -1,0 +1,62 @@
+{
+  "html": "results/main/html/eval_01-C3-s1_r2.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2711,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "pelican",
+        "bicycle",
+        "ground",
+        "road",
+        "sunLight",
+        "ambientLight"
+      ]
+    },
+    "title": "Pelican Riding a Bicycle",
+    "bodyText": "🐧 Pelican riding a bicycle | Drag to rotate"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_01-C3-s1_r2/t0.png",
+      "bytes": 46970,
+      "sha256": "e66fb11905366cc0cdf47fb6388b496c011360a4ba6e4b0a7cbf5d1deaebc03d"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_01-C3-s1_r2/t1000.png",
+      "bytes": 46767,
+      "sha256": "45d12ee8db91098f6d79fb6899c4d6dcf9c9bc1cc21417e02b22bea58b241353"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_01-C3-s1_r2/view_b.png",
+      "bytes": 40742,
+      "sha256": "abbb5628871edeb1c60b3d8a55e04b8387ca6f9b56cd471fce8d14aa0275e58c"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "e66fb11905366cc0",
+      "t1000": "45d12ee8db91098f",
+      "view_b": "abbb5628871edeb1"
+    }
+  ]
+}

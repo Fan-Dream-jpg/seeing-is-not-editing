@@ -1,0 +1,92 @@
+runs.csv 13ce1b798cd532485375eac1a27f4b23523fc637307b4ca8614f0282ed9d4341
+sem_scores.csv 35c0a0f7c7b2d6150f21f162718b20301407dfe602d2445386654163554dec07
+300 logged calls, 260 eligible, 100 run selections and both score sums verified.
+Condition, mean(pop_SD) exec, sem, E4 count, perfect count, means without E4 & S5, item means E0-E6 and S1-S5
+C0 5.35(1.28) 6.90(2.96) 3 2 5.2 6.05 [1, 1, 0.9, 0.9, 0.15, 0.9, 0.5, 1.7, 1.65, 1.5, 1.2, 0.85]
+C1 6.25(0.54) 8.10(0.94) 8 6 5.85 7.05 [1, 1, 1, 1, 0.4, 1, 0.85, 1.95, 1.95, 1.75, 1.4, 1.05]
+C1b 5.95(1.02) 7.55(2.29) 6 4 5.65 6.7 [1, 1, 0.95, 0.95, 0.3, 0.95, 0.8, 1.8, 1.85, 1.65, 1.4, 0.85]
+C2 6.75(0.43) 7.65(1.88) 15 15 6.0 6.9 [1, 1, 1, 1, 0.75, 1, 1, 1.85, 1.85, 1.7, 1.5, 0.75]
+C3 6.90(0.30) 7.95(1.69) 18 18 6.0 7.05 [1, 1, 1, 1, 0.9, 1, 1, 1.85, 1.9, 1.75, 1.55, 0.9]
+Pairs ordered by prompt and replicate. Bootstrap 95% percentile intervals and 2-sided sign-flip tests. No multiplicity adjustment.
+A-B, outcome, mean diff, 20-pair CI and Monte Carlo p, 10-prompt CI and exact p, prompt differences in task order
+C1-C0 Q_exec +0.90 (0.3, 1.55) 0.0143 (0.35, 1.5) 0.03125000 [0, 2, 2.5, 0, 1.5, 0.5, 2, 0, 0, 0.5]
+C1-C0 Q_sem +1.20 (0.15, 2.4) 0.0728 (0.05, 2.4) 0.11328125 [0.5, -0.5, 4, 1, 2, -1, 4.5, 0, 2.5, -1]
+C1b-C1 Q_exec -0.30 (-0.9, 0.1) 0.4978 (-0.85, 0.05) 0.50000000 [0, -0.5, 0, 0, 0, -2.5, 0.5, 0, -0.5, 0]
+C1b-C1 Q_sem -0.55 (-1.75, 0.3) 0.4495 (-1.5, 0.2) 0.37500000 [0.5, 0, 0.5, -1, 0, -4, -0.5, 0, -2, 1]
+C2-C1 Q_exec +0.50 (0.2, 0.8) 0.0212 (0.1, 0.9) 0.07421875 [1, -0.5, 1, 0.5, 0.5, 0.5, 1, 1.5, 0, -0.5]
+C2-C1 Q_sem -0.45 (-1.3, 0.3) 0.3762 (-1.3, 0.25) 0.43750000 [0.5, -1, 0.5, 0, 0, 0, -2, 0, -3.5, 1]
+C2-C1b Q_exec +0.80 (0.35, 1.4) 0.0061 (0.3, 1.4) 0.02343750 [1, 0, 1, 0.5, 0.5, 3, 0.5, 1.5, 0.5, -0.5]
+C2-C1b Q_sem +0.10 (-0.7, 1.15) 0.9445 (-0.7, 1.15) 1.00000000 [0, -1, 0, 1, 0, 4, -1.5, 0, -1.5, 0]
+C3-C2 Q_exec +0.15 (-0.1, 0.4) 0.4536 (-0.1, 0.45) 0.53125000 [0, 0.5, 0, 0.5, -0.5, 0, 0, -0.5, 0.5, 1]
+C3-C2 Q_sem +0.30 (-0.45, 1.0) 0.5237 (-0.05, 0.8) 0.37500000 [0, 1, -0.5, 2, 0, 0.5, 0, 0, 0, 0]
+C3-C1 Q_exec +0.65 (0.45, 0.85) 0.0001 (0.4, 0.9) 0.00781250 [1, 0, 1, 1, 0, 0.5, 1, 1, 0.5, 0.5]
+C3-C1 Q_sem -0.15 (-0.9, 0.5) 0.7995 (-1.1, 0.7) 0.87500000 [0.5, 0, 0, 2, 0, 0.5, -2, 0, -3.5, 1]
+Feedback inferred from feedback.mjs and source checks. Counts are messages, not independent tasks.
+C1b perfect by round [5, 5, 4]
+C1b previously perfect 10 then dropped 2
+C2 perfect by round [2, 9, 15]
+C2 previously perfect 11 then dropped 1
+C3 perfect by round [4, 15, 18]
+C3 previously perfect 19 then dropped 1
+C3 caption branches {'names missing': 13, 'visible template': 19, 'motion/drag only': 4, 'empty': 4}
+missing names from E4 details, if present in source data:
+eval_01-C3-s1_r1 ['pelican', 'bicycle']
+eval_02-C3-s2_r1 ['penguin', 'skateboard']
+eval_03-C3-s2_r2 ['frog', 'drum']
+eval_04-C3-s1_r1 ['fox', 'rope']
+eval_04-C3-s2_r1 ['fox', 'rope']
+eval_05-C3-s2_r1 ['goat', 'cart']
+eval_06-C3-s1_r1 ['octopus', 'piano']
+eval_08-C3-s1_r1 ['panda', 'motorcycle']
+eval_08-C3-s1_r2 ['panda', 'motorcycle']
+eval_08-C3-s2_r1 ['panda', 'motorcycle']
+eval_08-C3-s2_r2 ['panda', 'motorcycle']
+eval_09-C3-s1_r1 ['giraffe', 'balloon', 'basket']
+eval_09-C3-s1_r2 ['balloon', 'basket']
+Timing. Generator durations rounded in original run.log. Render_ms excludes generation.
+condition, calls, tokens in/out, median render seconds per call, median logged generation seconds per call, median run sum(generation+render) seconds excluding other overhead
+C0 20 2260 98398 3.113 12.0 14.48
+C1 60 6780 279822 3.087 11.0 43.68
+C1b 60 287964 263688 3.1045 9.5 36.85
+C2 60 290997 273755 3.1425 9.5 39.33
+C3 60 333360 279371 3.1595 10.5 40.89
+Figure 2: declaration difference, other six checks, total difference
+C2 C1b 0.45 0.35 0.8 share 56.2
+C3 C2 0.15 0.0 0.15 share 100.0
+C3 C1 0.5 0.15 0.65 share 76.9
+Post hoc: C1 reselection over original first 3 candidates, breaking ties by earliest call.
+Distinct HTML digests per trio: {3: 20}
+Ties at original maximum: 12
+Changed selections ['eval_01-C1-s1', 'eval_02-C1-s2', 'eval_05-C1-s1', 'eval_06-C1-s1', 'eval_09-C1-s1', 'eval_10-C1-s1', 'eval_10-C1-s2']
+Selection by execq mean over remaining six checks 5.85
+Selection by q6 mean over remaining six checks 5.9
+C2 minus C1b, contributions from the remaining six checks:
+('eval_01', 1) 1
+('eval_06', 1) 4
+('eval_08', 1) 1
+('eval_08', 2) 1
+C0 semantics among 7/7: n,min,median,max 2 9 9.0 9
+C1 semantics among 7/7: n,min,median,max 6 8 8.5 9
+C1b semantics among 7/7: n,min,median,max 4 7 8.5 9
+C2 semantics among 7/7: n,min,median,max 15 5 9 9
+C3 semantics among 7/7: n,min,median,max 18 3 9.0 9
+pooled semantics among 7/7: n,min,median,max 45 3 9 9
+Holm adjustment over the first five contrasts x two endpoints (excludes C3 vs C1).
+C2-C1b Q_exec 0.0061 0.061
+C1-C0 Q_exec 0.0143 0.1287
+C2-C1 Q_exec 0.0212 0.1696
+C1-C0 Q_sem 0.0728 0.5096
+C2-C1 Q_sem 0.3762 1
+C1b-C1 Q_sem 0.4495 1
+C3-C2 Q_exec 0.4536 1
+C1b-C1 Q_exec 0.4978 1
+C3-C2 Q_sem 0.5237 1
+C2-C1b Q_sem 0.9445 1
+Archive consistency checks
+900 full PNG digests, 300 HTML SHA prefixes and 300 binary check vectors agree. Cached judge items agree: Counter({('deepseek-flash', '2026-12-13'): 100})
+Figure 3 eval_01-C3-s1 [6, 7, 7] 9
+Figure 3 eval_03-C3-s2 [2, 6, 7] 9
+Figure 3 eval_09-C3-s1 [6, 6, 7] 3
+Frog R2=R3 t0.png True
+Frog R2=R3 t1000.png True
+Frog R2=R3 view_b.png False

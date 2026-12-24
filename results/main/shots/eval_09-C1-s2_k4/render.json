@@ -1,0 +1,88 @@
+{
+  "html": "results/main/html/eval_09-C1-s2_k4.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2452,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "giraffeGroup",
+        "basketGroup",
+        "balloonGroup",
+        "body",
+        "neckLower",
+        "neckUpper",
+        "head",
+        "snout",
+        "hornL",
+        "hornR",
+        "earL",
+        "earR",
+        "legFL",
+        "legFR",
+        "legBL",
+        "legBR",
+        "tail",
+        "basketBase",
+        "rim",
+        "balloonMain",
+        "bottomRing",
+        "ropes",
+        "ambientLight",
+        "sunLight",
+        "fillLight",
+        "backLight",
+        "ground",
+        "shadowPlane",
+        "cloud1",
+        "cloud2",
+        "cloud3",
+        "cloud4"
+      ]
+    },
+    "title": "Giraffe in Hot-Air Balloon Basket",
+    "bodyText": "🦒 Giraffe in Balloon Basket • Drag to rotate"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_09-C1-s2_k4/t0.png",
+      "bytes": 64488,
+      "sha256": "8e2a1d73a8e7a5ac52ecf3a32ad937279336b567c1112c5a5b46c7f1d3acdfa8"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_09-C1-s2_k4/t1000.png",
+      "bytes": 64101,
+      "sha256": "11d9874374bc1bcb0e1cea5adcc1a966617d365d788a58482219939f8a1ab682"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_09-C1-s2_k4/view_b.png",
+      "bytes": 49197,
+      "sha256": "028a0777caa7e49fc4f0e67893a6ecbcebd7d0dd71ca81293a2187a8389df3d0"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "8e2a1d73a8e7a5ac",
+      "t1000": "11d9874374bc1bcb",
+      "view_b": "028a0777caa7e49f"
+    }
+  ]
+}

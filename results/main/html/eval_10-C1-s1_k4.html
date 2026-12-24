@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cat Fishing from a Boat</title>
+<style>
+  body { margin: 0; overflow: hidden; background-color: #87CEEB; font-family: sans-serif; }
+  #info {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #1a3e4a;
+    background: rgba(255,255,255,0.7);
+    padding: 8px 16px;
+    border-radius: 20px;
+    pointer-events: none;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+  <div id="info">🐱 Cat fishing from a small boat — Drag to rotate</div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // ----- Setup -----
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x87CEEB);
+    
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(6, 4, 10);
+    camera.lookAt(0, 1, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    document.body.appendChild(renderer.domElement);
+
+    // ----- Controls -----
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 1.5, 0);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.autoRotate = false;
+    controls.maxPolarAngle = Math.PI / 2.2;
+
+    // ----- Lights -----
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xfff5e6, 1.2);
+    dirLight.position.set(5, 10, 7);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 1024;
+    dirLight.shadow.mapSize.height = 1024;
+    dirLight.shadow.camera.near = 0.5;
+    dirLight.shadow.camera.far = 30;
+    dirLight.shadow.camera.left = -10;
+    dirLight.shadow.camera.right = 10;
+    dirLight.shadow.camera.top = 10;
+    dirLight.shadow.camera.bottom = -10;
+    scene.add(dirLight);
+
+    // ----- Water (animated plane) -----
+    const waterGeometry = new THREE.PlaneGeometry(30, 30, 32, 32);
+    const waterMaterial = new THREE.MeshStandardMaterial({
+      color: 0x3a9bd9,
+      transparent: true,
+      opacity: 0.85,
+      roughness: 0.3,
+      metalness: 0.1,
+      emissive: new THREE.Color(0x1a5a7a),
+      emissiveIntensity: 0.2
+    });
+    const water = new THREE.Mesh(waterGeometry, waterMaterial);
+    water.rotation.x = -Math.PI / 2;
+    water.position.y = 0;
+    water.receiveShadow = true;
+    scene.add(water);
+
+    // Store original water vertices for animation
+    const waterPos = water.geometry.attributes.position;
+    const waterOriginalY = new Float32Array(waterPos.count);
+    for (let i = 0; i < waterPos.count; i++) {
+      waterOriginalY[i] = waterPos.getY(i);
+    }
+
+    // ----- Boat -----
+    const boatGroup = new THREE.Group();
+    boatGroup.position.set(0, 0.3, 0);
+
+    // Hull - simple rounded shape using a scaled box + curved deck
+    const hullMat = new THREE.MeshStandardMaterial({ color: 0x8B4513, roughness: 0.7 });
+    const hull = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.6, 1.6), hullMat);
+    hull.position.y = 0.2;
+    hull.castShadow = true;
+    hull.receiveShadow = true;
+    boatGroup.add(hull);
+
+    // Bow (front point) - use a scaled sphere or cylinder
+    const bowMat = new THREE.MeshStandardMaterial({ color: 0x8B4513, roughness: 0.7 });
+    const bow = new THREE.Mesh(new THREE.ConeGeometry(0.8, 1.2, 4), bowMat);
+    bow.rotation.z = Math.PI / 2;
+    bow.rotation.y = Math.PI / 4;
+    bow.position.set(2.0, 0.2, 0);
+    bow.scale.set(1, 1, 0.7);
+    bow.castShadow = true;
+    bow.receiveShadow = true;
+    boatGroup.add(bow);
+
+    // Stern (back)
+    const stern = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.6, 1.6), hullMat);
+    stern.position.set(-2.0, 0.2, 0);
+    stern.castShadow = true;
+    boatGroup.add(stern);
+
+    // Inner floor
+    const floorMat = new THREE.MeshStandardMaterial({ color: 0xA0522D, roughness: 0.8 });
+    const floor = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.1, 1.3), floorMat);
+    floor.position.set(0, 0.55, 0);
+    floor.castShadow = true;
+    floor.receiveShadow = true;
+    boatGroup.add(floor);
+
+    // Side rails
+    const railMat = new THREE.MeshStandardMaterial({ color: 0x6B3410, roughness: 0.6 });
+    const railL = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.15, 0.15), railMat);
+    railL.position.set(0, 0.8, -0.8);
+    railL.castShadow = true;
+    boatGroup.add(railL);
+    
+    const railR = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.15, 0.15), railMat);
+    railR.position.set(0, 0.8, 0.8);
+    railR.castShadow = true;
+    boatGroup.add(railR);
+
+    // Seat
+    const seatMat = new THREE.MeshStandardMaterial({ color: 0xCD853F, roughness: 0.7 });
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.15, 1.2), seatMat);
+    seat.position.set(-0.5, 0.75, 0);
+    seat.castShadow = true;
+    seat.receiveShadow = true;
+    boatGroup.add(seat);
+
+    // Oars
+    const oarMat = new THREE.MeshStandardMaterial({ color: 0xD2B48C, roughness: 0.8 });
+    const oarL = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.5, 8), oarMat);
+    oarL.position.set(0.5, 1.1, -0.9);
+    oarL.rotation.z = 0.3;
+    oarL.rotation.x = -0.2;
+    oarL.castShadow = true;
+    boatGroup.add(oarL);
+
+    const oarR = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.5, 8), oarMat);
+    oarR.position.set(0.5, 1.1, 0.9);
+    oarR.rotation.z = 0.3;
+    oarR.rotation.x = 0.2;
+    oarR.castShadow = true;
+    boatGroup.add(oarR);
+
+    // Oar blades
+    const bladeMat = new THREE.MeshStandardMaterial({ color: 0xC1A06B, roughness: 0.9 });
+    const bladeL = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.25, 0.08), bladeMat);
+    bladeL.position.set(1.7, 1.4, -1.1);
+    bladeL.rotation.z = 0.3;
+    bladeL.rotation.x = -0.2;
+    bladeL.castShadow = true;
+    boatGroup.add(bladeL);
+
+    const bladeR = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.25, 0.08), bladeMat);
+    bladeR.position.set(1.7, 1.4, 1.1);
+    bladeR.rotation.z = 0.3;
+    bladeR.rotation.x = 0.2;
+    bladeR.castShadow = true;
+    boatGroup.add(bladeR);
+
+    scene.add(boatGroup);
+
+    // ----- Cat (building as a group) -----
+    const catGroup = new THREE.Group();
+    catGroup.position.set(-0.3, 0.9, 0); // on the seat
+
+    // Body
+    const catBodyMat = new THREE.MeshStandardMaterial({ color: 0xFF8C00, roughness: 0.5 }); // orange tabby
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 12), catBodyMat);
+    body.scale.set(1.1, 0.8, 0.8);
+    body.position.y = 0.3;
+    body.castShadow = true;
+    body.receiveShadow = true;
+    catGroup.add(body);
+
+    // Head
+    const headMat = new THREE.MeshStandardMaterial({ color: 0xFFA500, roughness: 0.5 });
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.35, 16, 12), headMat);
+    head.position.set(0.45, 0.65, 0);
+    head.castShadow = true;
+    catGroup.add(head);
+
+    // Ears
+    const earMat = new THREE.MeshStandardMaterial({ color: 0xFF8C00, roughness: 0.5 });
+    const earL = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.2, 4), earMat);
+    earL.position.set(0.4, 0.95, -0.15);
+    earL.rotation.x = -0.2;
+    earL.rotation.z = 0.2;
+    earL.castShadow = true;
+    catGroup.add(earL);
+
+    const earR = earL.clone();
+    earR.position.z = 0.15;
+    earR.rotation.x = 0.2;
+    catGroup.add(earR);
+
+    // Inner ears (pink)
+    const innerEarMat = new THREE.MeshStandardMaterial({ color: 0xFFB6C1, roughness: 0.6 });
+    const innerEarL = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.1, 4), innerEarMat);
+    innerEarL.position.set(0.42, 0.92, -0.15);
+    innerEarL.rotation.x = -0.2;
+    innerEarL.rotation.z = 0.2;
+    catGroup.add(innerEarL);
+    const innerEarR = innerEarL.clone();
+    innerEarR.position.z = 0.15;
+    innerEarR.rotation.x = 0.2;
+    catGroup.add(innerEarR);
+
+    // Eyes
+    const eyeMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.2 });
+    const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), eyeMat);
+    eyeL.position.set(0.7, 0.72, -0.13);
+    catGroup.add(eyeL);
+    const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), eyeMat);
+    eyeR.position.set(0.7, 0.72, 0.13);
+    catGroup.add(eyeR);
+
+    // Eye highlights (white)
+    const highlightMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.5 });
+    const hlL = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), highlightMat);
+    hlL.position.set(0.73, 0.75, -0.12);
+    catGroup.add(hlL);
+    const hlR = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), highlightMat);
+    hlR.position.set(0.73, 0.75, 0.12);
+    catGroup.add(hlR);
+
+    // Nose (pink)
+    const noseMat = new THREE.MeshStandardMaterial({ color: 0xFF69B4, roughness: 0.5 });
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.07, 6, 6), noseMat);
+    nose.position.set(0.78, 0.62, 0);
+    catGroup.add(nose);
+
+    // Whiskers
+    const whiskerMat = new THREE.MeshStandardMaterial({ color: 0xDDDDDD, roughness: 0.3 });
+    const whiskerPositions = [
+      { x: 0.82, y: 0.65, z: 0.2, rx: 0.3, ry: 0 },
+      { x: 0.82, y: 0.6, z: 0.25, rx: 0.1, ry: 0.2 },
+      { x: 0.82, y: 0.55, z: 0.2, rx: -0.2, ry: 0.3 },
+      { x: 0.82, y: 0.65, z: -0.2, rx: -0.3, ry: 0 },
+      { x: 0.82, y: 0.6, z: -0.25, rx: 0.1, ry: -0.2 },
+      { x: 0.82, y: 0.55, z: -0.2, rx: -0.2, ry: -0.3 }
+    ];
+    whiskerPositions.forEach((p) => {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.35, 4), whiskerMat);
+      w.position.set(p.x, p.y, p.z);
+      w.rotation.z = Math.PI / 2;
+      w.rotation.x = p.rx;
+      w.rotation.y = p.ry;
+      catGroup.add(w);
+    });
+
+    // Front paws (holding rod)
+    const pawMat = new THREE.MeshStandardMaterial({ color: 0xFFA500, roughness: 0.6 });
+    const pawL = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 8), pawMat);
+    pawL.position.set(0.3, 0.15, -0.25);
+    pawL.scale.set(1.2, 0.7, 0.8);
+    pawL.castShadow = true;
+    catGroup.add(pawL);
+    const pawR = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 8), pawMat);
+    pawR.position.set(0.3, 0.15, 0.25);
+    pawR.scale.set(1.2, 0.7, 0.8);
+    pawR.castShadow = true;
+    catGroup.add(pawR);
+
+    // Back paws
+    const backPawL = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 8), pawMat);
+    backPawL.position.set(-0.2, 0.05, -0.2);
+    backPawL.scale.set(1.1, 0.6, 0.8);
+    backPawL.castShadow = true;
+    catGroup.add(backPawL);
+    const backPawR = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 8), pawMat);
+    backPawR.position.set(-0.2, 0.05, 0.2);
+    backPawR.scale.set(1.1, 0.6, 0.8);
+    backPawR.castShadow = true;
+    catGroup.add(backPawR);
+
+    // Tail
+    const tailMat = new THREE.MeshStandardMaterial({ color: 0xFF8C00, roughness: 0.5 });
+    const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 0.8, 8), tailMat);
+    tail.position.set(-0.5, 0.5, 0);
+    tail.rotation.z = -0.8;
+    tail.rotation.x = 0.2;
+    tail.castShadow = true;
+    catGroup.add(tail);
+    
+    // Tail tip
+    const tailTip = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), new THREE.MeshStandardMaterial({ color: 0xFFFFF0, roughness: 0.5 }));
+    tailTip.position.set(-0.85, 0.75, 0.08);
+    tailTip.castShadow = true;
+    catGroup.add(tailTip);
+
+    // Fishing rod (held by the cat's paws)
+    const rodGroup = new THREE.Group();
+    rodGroup.position.set(0.15, 0.2, 0); // relative to cat
+
+    const rodMat = new THREE.MeshStandardMaterial({ color: 0x5C4033, roughness: 0.6 });
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.015, 3.5, 8), rodMat);
+    rod.position.set(1.2, 0.6, 0);
+    rod.rotation.z = -0.9;
+    rod.rotation.x = -0.1;
+    rod.castShadow = true;
+    rodGroup.add(rod);
+
+    // Fishing line (from rod tip down to water)
+    const lineMat = new THREE.LineBasicMaterial({ color: 0xCCCCCC });
+    const linePoints = [
+      new THREE.Vector3(1.2 + 2.0, 0.6 + 1.8, 0), // rod tip approx
+      new THREE.Vector3(2.5, -0.5, 1.2) // into water
+    ];
+    const lineGeo = new THREE.BufferGeometry().setFromPoints(linePoints);
+    const line = new THREE.Line(lineGeo, lineMat);
+    rodGroup.add(line);
+
+    // Bobber
+    const bobberMat = new THREE.MeshStandardMaterial({ color: 0xFF0000, emissive: 0xFF0000, emissiveIntensity: 0.3 });
+    const bobber = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 8), bobberMat);
+    bobber.position.set(2.5, -0.1, 1.2);
+    bobber.scale.y = 1.4;
+    bobber.castShadow = true;
+    rodGroup.add(bobber);
+    
+    // Bobber white stripe
+    const stripeMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF });
+    const stripe = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.04, 8, 12), stripeMat);
+    stripe.position.set(2.5, -0.1, 1.2);
+    stripe.rotation.x = Math.PI / 2;
+    rodGroup.add(stripe);
+
+    catGroup.add(rodGroup);
+    scene.add(catGroup);
+
+    // ----- Sun (for atmosphere) -----
+    const sunMat = new THREE.MeshStandardMaterial({ color: 0xFFFF00, emissive: 0xFFFF00, emissiveIntensity: 1 });
+    const sun = new THREE.Mesh(new THREE.SphereGeometry(1.2, 16, 16), sunMat);
+    sun.position.set(-12, 14, -8);
+    scene.add(sun);
+
+    // ----- Clouds (simple spheres) -----
+    const cloudMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.8 });
+    function createCloud(x, y, z, scale) {
+      const cloud = new THREE.Group();
+      const p1 = new THREE.Mesh(new THREE.SphereGeometry(1, 8, 8), cloudMat);
+      p1.position.set(0, 0, 0);
+      p1.scale.set(1.5, 1, 1);
+      cloud.add(p1);
+      const p2 = new THREE.Mesh(new THREE.SphereGeometry(0.8, 8, 8), cloudMat);
+      p2.position.set(1.2, 0.2, 0.3);
+      cloud.add(p2);
+      const p3 = new THREE.Mesh(new THREE.SphereGeometry(0.7, 8, 8), cloudMat);
+      p3.position.set(-1.2, 0.1, -0.2);
+      cloud.add(p3);
+      cloud.position.set(x, y, z);
+      cloud.scale.set(scale, scale, scale);
+      return cloud;
+    }
+    scene.add(createCloud(-6, 8, -10, 0.8));
+    scene.add(createCloud(5, 7, -8, 0.6));
+    scene.add(createCloud(-2, 9, 6, 0.7));
+
+    // ----- Animation Loop -----
+    const clock = new THREE.Clock();
+
+    function animate() {
+      const time = clock.getElapsedTime();
+
+      // Animate water ripples
+      const positions = water.geometry.attributes.position;
+      for (let i = 0; i < positions.count; i++) {
+        const x = positions.getX(i);
+        const z = positions.getZ(i);
+        // Original Y is used as base, but plane is rotated so Y is actually up in world
+        // We'll modify the Y coordinate (which after rotation becomes vertical)
+        const wave = Math.sin(x * 0.8 + time * 1.5) * 0.08 + Math.cos(z * 0.6 + time * 1.2) * 0.06;
+        positions.setY(i, waterOriginalY[i] + wave);
+      }
+      positions.needsUpdate = true;
+
+      // Bob the boat gently
+      boatGroup.position.y = 0.3 + Math.sin(time * 1.5) * 0.05;
+      boatGroup.rotation.z = Math.sin(time * 1.1) * 0.02;
+      boatGroup.rotation.x = Math.cos(time * 1.3) * 0.015;
+
+      // Cat moves with boat (since cat is added to scene separately, need to update its position)
+      // Actually we should parent cat to boat for easier bobbing. Let's just update cat position to follow boat.
+      // Better: reparent cat to boat, but we already did scene.add(catGroup). Let's make cat follow boat manually.
+      // We'll keep cat's local position relative to boat and add boat's world transform.
+      // Simpler: just parent cat to boatGroup.
+      // Let me reparent: remove from scene, add to boatGroup.
+      // We already added catGroup to scene. Let's change that.
+      // I'll do the reparenting here in the animate loop comment... 
+      // Actually, let me do it cleanly outside the loop.
+      
+      // Tail wag
+      if (catGroup.children) {
+        // Find tail (we know it's one of the cylinders)
+        // Just animate a subtle rotation on the rod group for fishing action
+        rodGroup.rotation.z = Math.sin(time * 0.8) * 0.05;
+        rodGroup.rotation.x = Math.cos(time * 0.9) * 0.03;
+      }
+
+      // Bobber bobbing
+      bobber.position.y = -0.1 + Math.sin(time * 2.5) * 0.05;
+      stripe.position.y = bobber.position.y;
+
+      // Sun glow pulse
+      sun.material.emissiveIntensity = 0.8 + Math.sin(time * 2) * 0.2;
+
+      controls.update();
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+
+    // Reparent cat to boat so it bobs with it
+    boatGroup.add(catGroup);
+    catGroup.position.set(-0.3, 0.6, 0); // adjust for boat local coordinates
+
+    // Start animation
+    animate();
+
+    // Handle resize
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // ----- Expose scene objects as required -----
+    window.__scene = {
+      objects: [
+        'boat', 'cat', 'fishingRod', 'water', 'sun', 'clouds',
+        'bobber', 'oars', 'seat', 'whiskers', 'tail'
+      ],
+      controls: 'orbit'
+    };
+
+  </script>
+</body>
+</html>

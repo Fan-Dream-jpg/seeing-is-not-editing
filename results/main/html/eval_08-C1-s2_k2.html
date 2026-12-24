@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Panda Riding a Motorcycle</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #87b7e8; }
+  canvas { display: block; }
+  #hint {
+    position: fixed; left: 12px; bottom: 10px; color: #fff;
+    font: 13px/1.4 system-ui, sans-serif; opacity: 0.85;
+    text-shadow: 0 1px 3px rgba(0,0,0,.5); pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="hint">Drag to orbit · Scroll to zoom</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+
+// ---------- Renderer / Scene / Camera ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9fc9ee);
+scene.fog = new THREE.Fog(0x9fc9ee, 22, 55);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(6.5, 4.2, 7.5);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.25, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 4;
+controls.maxDistance = 22;
+controls.maxPolarAngle = Math.PI * 0.495;
+
+// ---------- Lights ----------
+scene.add(new THREE.HemisphereLight(0xcfe6ff, 0x4a5a4a, 0.9));
+
+const sun = new THREE.DirectionalLight(0xfff2dd, 2.1);
+sun.position.set(7, 11, 6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+const d = 9;
+sun.shadow.camera.left = -d; sun.shadow.camera.right = d;
+sun.shadow.camera.top = d; sun.shadow.camera.bottom = -d;
+sun.shadow.camera.near = 1; sun.shadow.camera.far = 40;
+sun.shadow.bias = -0.0006;
+scene.add(sun);
+
+const fill = new THREE.DirectionalLight(0xaaccff, 0.5);
+fill.position.set(-6, 4, -7);
+scene.add(fill);
+
+// ---------- Materials ----------
+const mat = {
+  black:  new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.55, metalness: 0.15 }),
+  white:  new THREE.MeshStandardMaterial({ color: 0xf4f4f4, roughness: 0.6 }),
+  tire:   new THREE.MeshStandardMaterial({ color: 0x1b1b1b, roughness: 0.95 }),
+  chrome: new THREE.MeshStandardMaterial({ color: 0xd8dde2, roughness: 0.22, metalness: 1.0 }),
+  red:    new THREE.MeshStandardMaterial({ color: 0xc62828, roughness: 0.32, metalness: 0.45 }),
+  darkRed:new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.4, metalness: 0.3 }),
+  seat:   new THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.85 }),
+  head:   new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7 }),
+  patch:  new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.7 }),
+  glass:  new THREE.MeshStandardMaterial({ color: 0xfff4c4, roughness: 0.15, metalness: 0.1,
+                                           emissive: 0xffe9a0, emissiveIntensity: 0.6 }),
+  ground: new THREE.MeshStandardMaterial({ color: 0x7f9a6a, roughness: 1.0 })
+};
+
+// ---------- Ground ----------
+const ground = new THREE.Mesh(new THREE.CircleGeometry(40, 64), mat.ground);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const road = new THREE.Mesh(new THREE.PlaneGeometry(40, 5.2), 
+  new THREE.MeshStandardMaterial({ color: 0x3c3c40, roughness: 0.95 }));
+road.rotation.x = -Math.PI / 2;
+road.position.y = 0.01;
+road.receiveShadow = true;
+scene.add(road);
+
+// ---------- helpers ----------
+function add(parent, geo, material, x, y, z, rx = 0, ry = 0, rz = 0, shadow = true) {
+  const m = new THREE.Mesh(geo, material);
+  m.position.set(x, y, z);
+  m.rotation.set(rx, ry, rz);
+  m.castShadow = shadow;
+  m.receiveShadow = shadow;
+  parent.add(m);
+  return m;
+}
+const box = (w, h, dp) => new THREE.BoxGeometry(w, h, dp);
+const cyl = (rt, rb, h, seg = 20) => new THREE.CylinderGeometry(rt, rb, h, seg);
+const sph = (r, ws = 24, hs = 16) => new THREE.SphereGeometry(r, ws, hs);
+
+// =========================================================
+// MOTORCYCLE  (faces +X direction)
+// =========================================================
+const bike = new THREE.Group();
+scene.add(bike);
+
+const WHEEL_R = 0.62;
+const wheelGeo = new THREE.TorusGeometry(WHEEL_R, 0.19, 16, 40);
+const rimGeo   = new THREE.CylinderGeometry(WHEEL_R * 0.62, WHEEL_R * 0.62, 0.1, 26);
+
+function makeWheel(x) {
+  const g = new THREE.Group();
+  // tire torus lies in XY plane by default → rotate so it spins about Z-axis (side view)
+  add(g, wheelGeo, mat.tire, 0, 0, 0, 0, 0, 0);
+  add(g, rimGeo, mat.chrome, 0, 0, 0, Math.PI / 2, 0, 0);
+  // spokes
+  for (let i = 0; i < 5; i++) {
+    add(g, box(0.06, WHEEL_R * 1.15, 0.06), mat.chrome,
+        0, 0, 0, 0, 0, (i / 5) * Math.PI);
+  }
+  add(g, cyl(0.14, 0.14, 0.28), mat.chrome, 0, 0, 0, Math.PI / 2, 0, 0);
+  g.position.set(x, WHEEL_R, 0);
+  bike.add(g);
+  return g;
+}
+const rearWheel  = makeWheel(-1.05);
+const frontWheel = makeWheel(1.12);
+
+// Main frame / body
+add(bike, box(2.3, 0.5, 0.62), mat.red, 0.05, 1.02, 0);
+// Tank
+const tank = add(bike, sph(0.42, 22, 14), mat.red, 0.55, 1.32, 0);
+tank.scale.set(1.25, 0.78, 0.85);
+// Engine block
+add(bike, box(0.72, 0.62, 0.5), mat.black, 0.1, 0.78, 0);
+for (let i = 0; i < 3; i++) {
+  add(bike, box(0.6, 0.05, 0.55), mat.chrome, 0.1, 0.92 + i * 0.16 - 0.2, 0);
+}
+// Exhaust
+add(bike, cyl(0.09, 0.11, 1.5, 14), mat.chrome, -0.55, 0.55, 0.3, 0, 0, Math.PI / 2 - 0.22);
+// Seat
+const seat = add(bike, box(0.95, 0.2, 0.5), mat.seat, -0.68, 1.34, 0);
+seat.rotation.z = -0.06;
+// Tail
+add(bike, box(0.4, 0.22, 0.42), mat.darkRed, -1.2, 1.3, 0, 0, 0, 0.18);
+// Rear fender
+add(bike, cyl(WHEEL_R + 0.22, WHEEL_R + 0.22, 0.34, 24, true), mat.darkRed,
+    -1.05, WHEEL_R, 0, Math.PI / 2, 0, 0).material.side = THREE.DoubleSide;
+
+// Front fork
+const forkAngle = 0.42;
+add(bike, cyl(0.055, 0.055, 1.15, 12), mat.chrome, 0.98, 1.28, 0.17, 0, 0, forkAngle);
+add(bike, cyl(0.055, 0.055, 1.15, 12), mat.chrome, 0.98, 1.28, -0.17, 0, 0, forkAngle);
+// Front fender
+const ff = add(bike, cyl(WHEEL_R + 0.16, WHEEL_R + 0.16, 0.3, 24, 1, true), mat.red,
+    1.12, WHEEL_R, 0, Math.PI / 2, 0, 0);
+ff.material = mat.red.clone(); ff.material.side = THREE.DoubleSide;
+
+// Handlebars
+const bar = add(bike, cyl(0.045, 0.045, 0.95, 10), mat.chrome, 1.05, 1.72, 0, Math.PI / 2, 0, 0);
+add(bike, cyl(0.075, 0.075, 0.22, 10), mat.black, 1.05, 1.72, 0.42, Math.PI / 2, 0, 0);
+add(bike, cyl(0.075, 0.075, 0.22, 10), mat.black, 1.05, 1.72, -0.42, Math.PI / 2, 0, 0);
+// Handlebar stem
+add(bike, cyl(0.05, 0.05, 0.5, 10), mat.chrome, 1.02, 1.5, 0, 0, 0, forkAngle);
+
+// Headlight
+add(bike, sph(0.24, 22, 16), mat.chrome, 1.28, 1.42, 0).scale.set(0.7, 1, 1);
+const lamp = add(bike, sph(0.19, 22, 16), mat.glass, 1.36, 1.42, 0);
+lamp.scale.set(0.6, 1, 1);
+const headlamp = new THREE.SpotLight(0xfff0c0, 40, 22, 0.55, 0.5, 1.5);
+headlamp.position.set(1.4, 1.42, 0);
+headlamp.target.position.set(9, 0.6, 0);
+bike.add(headlamp, headlamp.target);
+
+// Chrome details: front number plate / gauge
+add(bike, cyl(0.13, 0.13, 0.06, 16), mat.chrome, 0.9, 1.78, 0, 0, 0, 0.5);
+
+// =========================================================
+// PANDA  (sitting on the seat, hands on the bars)
+// =========================================================
+const panda = new THREE.Group();
+panda.position.set(-0.35, 1.44, 0);
+scene.add(panda);
+
+// Torso
+const torso = add(panda, sph(0.55, 26, 20), mat.head, 0, 0.5, 0);
+torso.scale.set(0.95, 1.15, 0.92);
+
+// Belly shading patch
+const belly = add(panda, sph(0.4, 20, 16), mat.patch, 0.12, 0.42, 0);
+belly.scale.set(0.75, 1.0, 0.9);
+belly.material = new THREE.MeshStandardMaterial({ color: 0x232323, roughness: 0.75 });
+
+// Head
+const head = add(panda, sph(0.42, 26, 20), mat.head, 0.08, 1.32, 0);
+head.scale.set(1.0, 0.92, 0.95);
+
+// Ears
+add(panda, sph(0.155, 16, 12), mat.patch, 0.02, 1.66, 0.29);
+add(panda, sph(0.155, 16, 12), mat.patch, 0.02, 1.66, -0.29);
+
+// Eye patches
+add(panda, sph(0.135, 16, 12), mat.patch, 0.34, 1.4, 0.17).scale.set(0.85, 1.1, 0.6);
+add(panda, sph(0.135, 16, 12), mat.patch, 0.34, 1.4, -0.17).scale.set(0.85, 1.1, 0.6);
+
+// Eyes
+const eyeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2 });
+add(panda, sph(0.055, 14, 10), eyeMat, 0.42, 1.44, 0.17);
+add(panda, sph(0.055, 14, 10), eyeMat, 0.42, 1.44, -0.17);
+const pupilMat = new THREE.MeshStandardMaterial({ color: 0x000000, roughness: 0.1 });
+add(panda, sph(0.03, 12, 8), pupilMat, 0.465, 1.44, 0.17);
+add(panda, sph(0.03, 12, 8), pupilMat, 0.465, 1.44, -0.17);
+
+// Nose + snout
+add(panda, sph(0.075, 14, 10), mat.patch, 0.48, 1.26, 0).scale.set(0.9, 0.7, 0.9);
+const muzzle = add(panda, sph(0.13, 16, 12), mat.white, 0.43, 1.2, 0);
+muzzle.scale.set(0.9, 0.6, 1.0);
+
+// ---------- Arms (reach to handlebars) ----------
+function limb(from, to, radius, material) {
+  const a = new THREE.Vector3(...from);
+  const b = new THREE.Vector3(...to);
+  const dir = new THREE.Vector3().subVectors(b, a);
+  const len = dir.length();
+  const geo = new THREE.CapsuleGeometry(radius, Math.max(len - radius * 2, 0.01), 8, 12);
+  const m = new THREE.Mesh(geo, material);
+  m.position.copy(a).addScaledVector(dir, 0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+  m.castShadow = true; m.receiveShadow = true;
+  panda.add(m);
+  return m;
+}
+// panda-local coords: bars are at world (1.05, 1.72, ±0.42) → panda offset (-0.35,1.44,0)
+const barLocalL = [1.4, 0.28, 0.42];
+const barLocalR = [1.4, 0.28, -0.42];
+limb([0.25, 0.75, 0.34], barLocalL, 0.13, mat.patch);
+limb([0.25, 0.75, -0.34], barLocalR, 0.13, mat.patch);
+// paws on grips
+add(panda, sph(0.15, 14, 12), mat.patch, barLocalL[0], barLocalL[1], barLocalL[2]);
+add(panda, sph(0.15, 14, 12), mat.patch, barLocalR[0], barLocalR[1], barLocalR[2]);
+
+// ---------- Legs (bent forward, feet on pegs) ----------
+limb([0.05, 0.18, 0.3], [0.62, -0.28, 0.36], 0.165, mat.patch);
+limb([0.05, 0.18, -0.3], [0.62, -0.28, -0.36], 0.165, mat.patch);
+// Feet
+const footL = add(panda, sph(0.17, 14, 12), mat.patch, 0.72, -0.32, 0.36);
+footL.scale.set(1.3, 0.7, 1.0);
+const footR = add(panda, sph(0.17, 14, 12), mat.patch, 0.72, -0.32, -0.36);
+footR.scale.set(1.3, 0.7, 1.0);
+
+// ---------- Little round tail ----------
+const tail = add(panda, sph(0.16, 14, 12), mat.white, -0.45, 0.12, 0);
+tail.scale.set(0.8, 0.8, 0.9);
+
+// =========================================================
+// Bobbing animation (gentle idle)
+// =========================================================
+const clock = new THREE.Clock();
+function animate() {
+  const t = clock.getElapsedTime();
+  panda.position.y = 1.44 + Math.sin(t * 2.2) * 0.018;
+  head.rotation.z = 0.05 + Math.sin(t * 1.6) * 0.02;
+  bike.position.y = Math.sin(t * 2.2 + 0.4) * 0.008;
+
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+animate();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+// ---------- Scene registry ----------
+window.__scene = {
+  objects: [panda, bike],
+  controls: "orbit"
+};
+</script>
+</body>
+</html>

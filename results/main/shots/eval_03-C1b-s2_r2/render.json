@@ -1,0 +1,59 @@
+{
+  "html": "results/main/html/eval_03-C1b-s2_r2.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2820,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Group",
+        "Group"
+      ]
+    },
+    "title": "Frog Playing a Drum",
+    "bodyText": ""
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_03-C1b-s2_r2/t0.png",
+      "bytes": 52094,
+      "sha256": "651ba3bebb6328b314f94b62209167361af67e4e982928379035c9e493a8e130"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_03-C1b-s2_r2/t1000.png",
+      "bytes": 52202,
+      "sha256": "ce4ab95560f019256d2e9f778786a046ca553e762f5e4ce287b602d998ef9ebe"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_03-C1b-s2_r2/view_b.png",
+      "bytes": 38635,
+      "sha256": "cb47b0146cf44049f2e04c6bcd493e5ef3ffae72d72e2624df18cdddab5dd656"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "651ba3bebb6328b3",
+      "t1000": "ce4ab95560f01925",
+      "view_b": "cb47b0146cf44049"
+    }
+  ]
+}

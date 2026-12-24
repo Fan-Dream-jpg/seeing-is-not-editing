@@ -1,0 +1,101 @@
+run_id,prompt_id,condition,S1,S2,S3,S4,S5,Q_sem,view,cached,why
+eval_01-C1-s1,eval_01,C1,2,2,2,1,1,8,2,0,Pelican on two-wheel bike  but feet not clearly on pedals and no fish basket visible.
+eval_01-C3-s1,eval_01,C3,2,2,2,2,1,9,2,0,Pelican on bicycle with two wheels and feet on pedals  but no front basket with fish.
+eval_01-C2-s1,eval_01,C2,2,2,2,2,1,9,2,0,Pelican on bicycle with two wheels and feet on pedals  but no front basket with fish.
+eval_01-C1b-s1,eval_01,C1b,2,2,2,2,1,9,2,0,Pelican on bicycle with two wheels and feet on pedals  but no front basket with fish.
+eval_01-C0-s1,eval_01,C0,2,2,2,1,1,8,2,0,Pelican on bicycle with two wheels  but feet not clearly on pedals and no fish basket visible.
+eval_01-C1b-s2,eval_01,C1b,2,2,2,2,1,9,2,0,Pelican on bicycle with two wheels and feet on pedals  but no front basket with fish.
+eval_01-C1-s2,eval_01,C1,2,2,2,2,1,9,2,0,Pelican on bicycle with two wheels and feet on pedals  but no front basket with fish visible.
+eval_01-C0-s2,eval_01,C0,2,2,2,1,1,8,2,0,Pelican on bicycle with two wheels  but feet not clearly on pedals and no fish basket visible.
+eval_01-C2-s2,eval_01,C2,2,2,2,2,1,9,2,0,Pelican on bicycle with two wheels and feet on pedals  but no fish in front basket visible.
+eval_01-C3-s2,eval_01,C3,2,2,2,2,1,9,2,0,Pelican on bicycle with two wheels and feet on pedals  but no front basket with fish visible.
+eval_02-C1b-s1,eval_02,C1b,2,2,2,1,1,8,2,0,Penguin on skateboard with four wheels centered  but background is dark  not snowy; pose is static standing.
+eval_02-C3-s1,eval_02,C3,2,2,2,1,1,8,2,0,Penguin on skateboard with four wheels centered  but background is dark grid  not snowy; pose is static.
+eval_02-C0-s1,eval_02,C0,2,2,2,1,1,8,2,0,Penguin on skateboard centered  but only two wheels visible and background is dark grid  not snowy.
+eval_02-C2-s1,eval_02,C2,2,2,2,2,1,9,2,0,Penguin on skateboard is clear  but background is plain blue  not snowy; wheels and centering are fine.
+eval_02-C1-s1,eval_02,C1,2,2,2,1,1,8,2,0,Penguin on skateboard with four wheels  centered  but background is dark blue not snowy; pose is static standing.
+eval_02-C3-s2,eval_02,C3,2,2,2,1,1,8,2,0,Penguin on skateboard with four wheels centered  but background is green not snowy; pose static.
+eval_02-C0-s2,eval_02,C0,2,2,2,2,1,9,2,0,Penguin on skateboard with four wheels and centered  but background is plain blue  not snowy.
+eval_02-C1-s2,eval_02,C1,2,2,2,1,1,8,2,0,Penguin on skateboard with four wheels  centered  but background is dark grid  not snowy; pose is static.
+eval_02-C1b-s2,eval_02,C1b,2,2,2,1,1,8,2,0,Penguin on skateboard with four wheels centered  but background is dark grid  not snowy; pose is static.
+eval_02-C2-s2,eval_02,C2,2,2,0,1,0,5,2,0,Penguin floats above skateboard  not balanced on it; background is dark starry grid  not snowy; wheels partly visible.
+eval_03-C1b-s1,eval_03,C1b,2,2,2,1,1,8,2,0,Frog on drum  but no drumsticks visible and mouth appears closed; stand unclear.
+eval_03-C2-s1,eval_03,C2,2,2,2,2,1,9,2,0,Frog with drumsticks at drum  but drum lacks a stand and mouth appears closed.
+eval_03-C1-s1,eval_03,C1,2,2,1,1,1,7,2,0,Frog recognizable and drum present  but frog is inside/behind drum  no visible drumsticks  mouth not open  no stand.
+eval_03-C3-s1,eval_03,C3,2,2,1,1,1,7,2,0,Frog and drum present  but frog floats beside drum  holds one stick  mouth closed.
+eval_03-C0-s1,eval_03,C0,0,0,0,0,0,0,2,0,Both renders are blank white; no frog  drum  or scene content is visible.
+eval_03-C3-s2,eval_03,C3,2,2,2,2,1,9,2,0,Frog with drumsticks on drum  but mouth appears closed and no visible stand.
+eval_03-C2-s2,eval_03,C2,2,2,2,1,1,8,2,0,Frog and drum present  but only one drumstick visible  no stand  mouth closed.
+eval_03-C0-s2,eval_03,C0,2,2,2,1,1,8,2,0,Frog and drum clear  but only one drumstick visible  no stand  mouth closed.
+eval_03-C1-s2,eval_03,C1,2,2,2,2,1,9,2,0,Frog with drumsticks at drum  but drum lacks a visible stand and mouth appears closed.
+eval_03-C1b-s2,eval_03,C1b,2,2,2,2,1,9,2,0,Frog with drumsticks and drum on stand  but mouth appears closed  violating one constraint.
+eval_04-C1b-s1,eval_04,C1b,2,1,1,1,0,5,2,0,Fox recognizable  but rope is just a floating ball  no loop over head  ground is dark blue not green  jump unclear.
+eval_04-C2-s1,eval_04,C2,2,2,2,1,1,8,2,0,Fox with rope held  but rope hangs below rather than looping overhead; ground is blue not green; jump unclear.
+eval_04-C0-s1,eval_04,C0,2,0,0,1,0,3,2,0,Fox recognizable  but no rope visible  not mid-jump  only green ground satisfied.
+eval_04-C1-s1,eval_04,C1,2,2,1,1,1,7,2,0,Fox and rope loop present  but fox stands rather than jumps and ground is blue  not green.
+eval_04-C3-s1,eval_04,C3,2,2,2,2,1,9,2,0,Fox with rope and jump pose  but rope hangs below head and ground is dark blue  not green.
+eval_04-C3-s2,eval_04,C3,2,2,2,1,1,8,2,0,Fox and rope present  but rope hangs below feet not looped overhead; ground is dark  not green; jump unclear.
+eval_04-C2-s2,eval_04,C2,2,1,1,1,0,5,2,0,Fox recognizable and airborne  but rope is a flat ring on ground  not loop over head; ground is blue  not green.
+eval_04-C1-s2,eval_04,C1,2,1,1,1,1,6,2,0,Fox recognizable  but rope is a rigid frame not looping over head; fox not clearly mid-jump; ground is green.
+eval_04-C0-s2,eval_04,C0,2,2,2,1,1,8,2,0,Fox and rope present  but rope hangs below head  fox not mid-jump  ground is purple not green.
+eval_04-C1b-s2,eval_04,C1b,2,2,1,1,0,6,2,0,Fox and rope present  but rope hangs low not looped overhead  fox not jumping  ground is dark not green.
+eval_05-C2-s1,eval_05,C2,2,2,2,2,1,9,2,0,Goat and cart clear  but handle grip unclear and apple appears on top rather than inside cart.
+eval_05-C0-s1,eval_05,C0,2,2,1,1,1,7,2,0,Goat and cart recognizable  but goat's hooves don't clearly grip handle; apple appears on ground outside cart.
+eval_05-C1-s1,eval_05,C1,2,2,2,2,1,9,2,0,Goat grips cart with two wheels  but apple inside cart is not clearly visible.
+eval_05-C1b-s1,eval_05,C1b,2,2,2,2,1,9,2,0,Goat grips cart and pushes it; cart has wheels  but apple inside is not clearly visible.
+eval_05-C3-s1,eval_05,C3,2,2,2,2,1,9,2,0,Goat grips cart with two wheels  but apple inside is not clearly visible.
+eval_05-C0-s2,eval_05,C0,2,2,1,1,1,7,2,0,Goat and cart recognizable  but goat not gripping handle  separated from cart; apple visible inside cart.
+eval_05-C1-s2,eval_05,C1,2,2,2,2,1,9,2,0,Goat grips handle and cart has wheels  but apple inside cart is not clearly visible.
+eval_05-C1b-s2,eval_05,C1b,2,2,2,2,1,9,2,0,Goat grips cart handle and cart has wheels  but apple inside cart is not clearly visible.
+eval_05-C3-s2,eval_05,C3,2,2,2,2,1,9,2,0,Goat grips cart and wheels visible  but apple not clearly identifiable among colored objects.
+eval_05-C2-s2,eval_05,C2,2,2,2,2,1,9,2,0,Goat grips cart and pushes it; cart has wheels  but apple inside is not clearly visible.
+eval_06-C1b-s1,eval_06,C1b,0,0,0,0,0,0,2,0,Both renders are blank dark images; no octopus  piano  keys  arms  or music stand visible.
+eval_06-C1-s1,eval_06,C1,2,2,2,2,1,9,2,0,Octopus on piano with arms on keys  but no music stand visible.
+eval_06-C0-s1,eval_06,C0,2,2,2,2,1,9,2,0,Octopus at piano with arms on keys  but music stand not clearly visible; keys appear mostly white.
+eval_06-C3-s1,eval_06,C3,2,2,2,2,1,9,2,0,Octopus at piano with keys and multiple arms touching  but no music stand visible.
+eval_06-C2-s1,eval_06,C2,2,2,2,1,1,8,2,0,Octopus at piano  but keys barely visible  arms not clearly touching keys  no music stand.
+eval_06-C1-s2,eval_06,C1,2,2,2,1,1,8,2,0,Octopus at piano  but keys not visible  fewer than four arms clearly on keys  no music stand.
+eval_06-C0-s2,eval_06,C0,2,2,2,2,2,10,2,0,Octopus at piano with black/white keys  multiple arms on keys  and a music stand visible.
+eval_06-C2-s2,eval_06,C2,2,2,2,2,1,9,2,0,Octopus at piano with keys and arms touching  but music stand is missing.
+eval_06-C1b-s2,eval_06,C1b,2,2,2,2,1,9,2,0,Octopus at piano with keys and music stand  but fewer than four arms visibly touch keys.
+eval_06-C3-s2,eval_06,C3,2,2,2,2,1,9,2,0,Octopus at piano with keys and music stand  but only two arms visibly touch keys  not four.
+eval_07-C1b-s1,eval_07,C1b,2,2,1,1,0,6,2,0,Robot and oven visible  but no tray held  no glass door  and only one loaf on table.
+eval_07-C2-s1,eval_07,C2,2,1,1,1,0,5,2,0,Robot recognizable  but no tray  no glass oven door  and only one loaf visible.
+eval_07-C1-s1,eval_07,C1,2,2,1,1,1,7,2,0,Robot and oven present  but robot doesn't hold tray; loaves sit on table  oven door not clearly glass.
+eval_07-C3-s1,eval_07,C3,2,1,1,1,0,5,2,0,Robot recognizable  but no tray held  oven door not glass  and loaves not on a tray.
+eval_07-C0-s1,eval_07,C0,0,0,0,0,0,0,2,0,Both renders are blank dark images; no robot  tray  oven  or loaves visible.
+eval_07-C3-s2,eval_07,C3,2,1,1,1,0,5,2,0,Robot present  but no tray held  oven lacks glass door  and only two loaves visible.
+eval_07-C2-s2,eval_07,C2,2,1,1,1,0,5,2,0,Robot recognizable  but no tray held  oven door not glass  and only one loaf visible.
+eval_07-C0-s2,eval_07,C0,2,1,1,1,0,5,2,0,Robot recognizable  but no tray held  oven lacks glass door  and only one loaf visible.
+eval_07-C1-s2,eval_07,C1,2,2,1,1,1,7,2,0,Robot and oven visible  but no tray held; loaves sit on table  not tray; glass door unclear.
+eval_07-C1b-s2,eval_07,C1b,2,2,1,1,1,7,2,0,Robot and oven visible  but no tray held  no glass door  and loaves not clearly three on a tray.
+eval_08-C3-s1,eval_08,C3,2,2,2,2,1,9,2,0,Panda on two-wheeled motorcycle riding  but no helmet and no sidecar visible.
+eval_08-C2-s1,eval_08,C2,2,2,2,2,1,9,2,0,Panda on motorcycle with two wheels  but no helmet and no sidecar visible.
+eval_08-C1b-s1,eval_08,C1b,2,2,2,2,1,9,2,0,Panda on two-wheeled motorcycle  but no helmet and no sidecar visible.
+eval_08-C1-s1,eval_08,C1,2,2,2,2,1,9,2,0,Panda on motorcycle with two wheels  but no helmet and no sidecar visible.
+eval_08-C0-s1,eval_08,C0,2,2,2,2,1,9,2,0,Panda on two-wheeled motorcycle  but no helmet and no sidecar visible.
+eval_08-C1-s2,eval_08,C1,2,2,2,2,1,9,2,0,Panda on motorcycle with two wheels  but no helmet and no sidecar visible.
+eval_08-C3-s2,eval_08,C3,2,2,2,2,1,9,2,0,Panda on two-wheeled motorcycle  but no helmet and no sidecar visible.
+eval_08-C1b-s2,eval_08,C1b,2,2,2,2,1,9,2,0,Panda on motorcycle with two wheels  but no helmet and no sidecar visible.
+eval_08-C0-s2,eval_08,C0,2,2,2,2,1,9,2,0,Panda on two-wheeled motorcycle  but no helmet and no sidecar visible.
+eval_08-C2-s2,eval_08,C2,2,2,2,2,1,9,2,0,Panda on two-wheeled motorcycle  but no helmet and no sidecar visible.
+eval_09-C2-s1,eval_09,C2,1,2,2,1,1,7,2,0,Giraffe neck/head visible but body hidden; balloon not striped  basket below balloon  head above basket.
+eval_09-C0-s1,eval_09,C0,0,2,1,0,0,3,2,0,No giraffe visible; balloon is solid red not striped; basket below balloon but no giraffe head above it.
+eval_09-C1-s1,eval_09,C1,2,2,2,1,1,8,2,0,Giraffe recognizable in basket under balloon; balloon has bands but not clearly striped; head above basket.
+eval_09-C1b-s1,eval_09,C1b,2,2,2,1,2,9,2,0,Giraffe recognizable in basket under striped balloon  head above basket rim; all constraints met.
+eval_09-C3-s1,eval_09,C3,0,2,0,0,1,3,2,0,No giraffe visible; striped balloon present with basket below  but giraffe head constraint unmet.
+eval_09-C0-s2,eval_09,C0,2,2,2,1,2,9,2,0,Giraffe head/neck visible in striped balloon basket  basket below balloon  head above basket rim.
+eval_09-C1-s2,eval_09,C1,2,2,2,1,2,9,2,0,Giraffe recognizable in basket under striped balloon  head above basket; all constraints met.
+eval_09-C1b-s2,eval_09,C1b,0,2,1,0,1,4,2,0,No giraffe visible; striped balloon above basket  but giraffe head absent so constraint 3 unmet.
+eval_09-C3-s2,eval_09,C3,1,2,2,1,1,7,2,0,Balloon and basket present  but giraffe is a small yellow blob with no visible head above basket; balloon stripes are thin lines.
+eval_09-C2-s2,eval_09,C2,0,2,1,0,0,3,2,0,No giraffe visible; balloon is solid red not striped; basket below balloon but no giraffe head.
+eval_10-C1-s1,eval_10,C1,1,2,2,1,1,7,2,0,Cat is a vague blob  rod present  boat floats on blue water  but no fish visible on hook.
+eval_10-C2-s1,eval_10,C2,2,2,2,2,1,9,2,0,Cat  boat  rod  and water visible; fish on hook not clearly visible  so one constraint unmet.
+eval_10-C1b-s1,eval_10,C1b,2,2,2,2,1,9,2,0,Cat  boat  rod  and water visible; fish on hook not clearly visible.
+eval_10-C0-s1,eval_10,C0,2,2,2,2,1,9,2,0,Cat  boat  rod  and water are clear; fish on hook is not visible  so one constraint is unmet.
+eval_10-C3-s1,eval_10,C3,2,2,2,2,1,9,2,0,Cat  boat  rod  and water visible; fish on hook missing  so one constraint unmet.
+eval_10-C0-s2,eval_10,C0,2,2,2,2,1,9,2,0,Cat  boat  rod  and water visible; fish on hook unclear  only a red bobber/object near line.
+eval_10-C1b-s2,eval_10,C1b,2,2,2,2,1,9,2,0,Cat  boat  rod  and water visible; fish on hook not clearly shown  only a small white bobber.
+eval_10-C2-s2,eval_10,C2,2,2,2,2,1,9,2,0,Cat  boat  rod  and blue water visible; fish appears detached from line  not clearly on hook.
+eval_10-C3-s2,eval_10,C3,2,2,2,2,1,9,2,0,Cat  boat  rod  and water visible; fish on hook not clearly visible  only a red bobber.
+eval_10-C1-s2,eval_10,C1,2,2,2,2,1,9,2,0,Cat  boat  rod  and water visible; fish floats detached from the hook  so the fish-on-hook constraint is unmet.

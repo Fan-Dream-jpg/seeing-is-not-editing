@@ -1,0 +1,49 @@
+{
+  "html": "results/main/html/eval_07-C3-s2_r1.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 1377,
+  "facts": {
+    "canvasCount": 0,
+    "canvas": null,
+    "webgl": null,
+    "scene": null,
+    "title": "Robot Baking Bread",
+    "bodyText": "Drag to orbit · scroll to zoom"
+  },
+  "errors": {
+    "console": [],
+    "page": [
+      "Invalid or unexpected token"
+    ],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_07-C3-s2_r1/t0.png",
+      "bytes": 4624,
+      "sha256": "0a83754bed256139fb11d9d2aafa42a7347b07a03c1baba4570c2be1c2f48ed3"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_07-C3-s2_r1/t1000.png",
+      "bytes": 4624,
+      "sha256": "0a83754bed256139fb11d9d2aafa42a7347b07a03c1baba4570c2be1c2f48ed3"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_07-C3-s2_r1/view_b.png",
+      "bytes": 4624,
+      "sha256": "0a83754bed256139fb11d9d2aafa42a7347b07a03c1baba4570c2be1c2f48ed3"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "0a83754bed256139",
+      "t1000": "0a83754bed256139",
+      "view_b": "0a83754bed256139"
+    }
+  ]
+}

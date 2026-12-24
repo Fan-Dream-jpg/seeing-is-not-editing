@@ -1,0 +1,49 @@
+{
+  "html": "results/main/html/eval_03-C3-s1_r1.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 1782,
+  "facts": {
+    "canvasCount": 0,
+    "canvas": null,
+    "webgl": null,
+    "scene": null,
+    "title": "Frog playing a drum",
+    "bodyText": "🐸 Frog & Drum • Drag to orbit"
+  },
+  "errors": {
+    "console": [],
+    "page": [
+      "Identifier 'headGeo' has already been declared"
+    ],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_03-C3-s1_r1/t0.png",
+      "bytes": 6144,
+      "sha256": "cea3a8b925e6c5af372be8378058a0bdaac8f3a64dd3644df7d3789c85a10b82"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_03-C3-s1_r1/t1000.png",
+      "bytes": 6144,
+      "sha256": "cea3a8b925e6c5af372be8378058a0bdaac8f3a64dd3644df7d3789c85a10b82"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_03-C3-s1_r1/view_b.png",
+      "bytes": 6144,
+      "sha256": "cea3a8b925e6c5af372be8378058a0bdaac8f3a64dd3644df7d3789c85a10b82"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "cea3a8b925e6c5af",
+      "t1000": "cea3a8b925e6c5af",
+      "view_b": "cea3a8b925e6c5af"
+    }
+  ]
+}

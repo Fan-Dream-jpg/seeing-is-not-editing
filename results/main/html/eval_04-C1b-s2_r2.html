@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fox Skipping Rope</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background-color: #1a1a2e; }
+  canvas { display: block; }
+  #info {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #eee;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    pointer-events: none;
+    background: rgba(0,0,0,0.5);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div id="info">Fox skipping rope</div>
+
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// --- Scene setup ---
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a1a2e);
+scene.fog = new THREE.Fog(0x1a1a2e, 15, 35);
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(4, 3.5, 7);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.2, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.minDistance = 3;
+controls.maxDistance = 20;
+controls.maxPolarAngle = Math.PI / 2 + 0.2;
+
+// --- Lights ---
+scene.add(new THREE.AmbientLight(0x8899bb, 0.7));
+
+const keyLight = new THREE.DirectionalLight(0xffeedd, 2.2);
+keyLight.position.set(5, 10, 6);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.width = 2048;
+keyLight.shadow.mapSize.height = 2048;
+keyLight.shadow.camera.left = -8;
+keyLight.shadow.camera.right = 8;
+keyLight.shadow.camera.top = 8;
+keyLight.shadow.camera.bottom = -8;
+keyLight.shadow.camera.near = 0.5;
+keyLight.shadow.camera.far = 30;
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight(0x6688ff, 0.6);
+fillLight.position.set(-6, 4, -4);
+scene.add(fillLight);
+
+const rimLight = new THREE.PointLight(0xffaa66, 1.2, 15);
+rimLight.position.set(-2, 5, -5);
+scene.add(rimLight);
+
+// --- Ground ---
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(9, 64),
+  new THREE.MeshStandardMaterial({ color: 0x2d3a4a, roughness: 0.9, metalness: 0.1 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const ring = new THREE.Mesh(
+  new THREE.RingGeometry(8.8, 9, 64),
+  new THREE.MeshBasicMaterial({ color: 0x445577, side: THREE.DoubleSide })
+);
+ring.rotation.x = -Math.PI / 2;
+ring.position.y = 0.01;
+scene.add(ring);
+
+// --- Materials ---
+const foxOrange = new THREE.MeshStandardMaterial({ color: 0xd9662a, roughness: 0.6 });
+const foxOrangeLight = new THREE.MeshStandardMaterial({ color: 0xe87a3a, roughness: 0.6 });
+const foxDark = new THREE.MeshStandardMaterial({ color: 0x1a1008, roughness: 0.7 });
+const foxWhite = new THREE.MeshStandardMaterial({ color: 0xf5ede0, roughness: 0.7 });
+
+// --- Fox Group ---
+const fox = new THREE.Group();
+scene.add(fox);
+
+// Body
+const body = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 20), foxOrange);
+body.position.set(0, 1.3, 0);
+body.scale.set(0.9, 1.15, 0.85);
+body.castShadow = true;
+fox.add(body);
+
+// Belly patch
+const belly = new THREE.Mesh(new THREE.SphereGeometry(0.38, 20, 16), foxWhite);
+belly.position.set(0, 1.15, 0.18);
+belly.scale.set(0.85, 1.0, 0.6);
+belly.castShadow = true;
+fox.add(belly);
+
+// Head group
+const headGroup = new THREE.Group();
+headGroup.position.set(0, 2.1, 0.05);
+fox.add(headGroup);
+
+const head = new THREE.Mesh(new THREE.SphereGeometry(0.38, 24, 20), foxOrangeLight);
+head.scale.set(1, 0.95, 1);
+head.castShadow = true;
+headGroup.add(head);
+
+const snout = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.42, 16), foxWhite);
+snout.rotation.x = Math.PI / 2;
+snout.position.set(0, -0.08, 0.36);
+snout.castShadow = true;
+headGroup.add(snout);
+
+const nose = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 10), foxDark);
+nose.position.set(0, -0.04, 0.56);
+headGroup.add(nose);
+
+const eyeGeo = new THREE.SphereGeometry(0.065, 12, 10);
+const eyeMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.2 });
+const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
+eyeL.position.set(-0.16, 0.1, 0.3);
+headGroup.add(eyeL);
+const eyeR = new THREE.Mesh(eyeGeo, eyeMat);
+eyeR.position.set(0.16, 0.1, 0.3);
+headGroup.add(eyeR);
+
+const shineGeo = new THREE.SphereGeometry(0.025, 8, 6);
+const shineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const shineL = new THREE.Mesh(shineGeo, shineMat);
+shineL.position.set(-0.14, 0.13, 0.36);
+headGroup.add(shineL);
+const shineR = new THREE.Mesh(shineGeo, shineMat);
+shineR.position.set(0.18, 0.13, 0.36);
+headGroup.add(shineR);
+
+// Ears
+const earGeo = new THREE.ConeGeometry(0.15, 0.42, 4);
+const earL = new THREE.Mesh(earGeo, foxOrange);
+earL.position.set(-0.22, 0.38, 0);
+earL.rotation.z = 0.15;
+earL.castShadow = true;
+headGroup.add(earL);
+const earR = new THREE.Mesh(earGeo, foxOrange);
+earR.position.set(0.22, 0.38, 0);
+earR.rotation.z = -0.15;
+earR.castShadow = true;
+headGroup.add(earR);
+
+const innerEarMat = new THREE.MeshStandardMaterial({ color: 0x5a2a10 });
+const innerEarGeo = new THREE.ConeGeometry(0.08, 0.24, 4);
+const innerEarL = new THREE.Mesh(innerEarGeo, innerEarMat);
+innerEarL.position.set(-0.22, 0.38, 0.05);
+innerEarL.rotation.z = 0.15;
+headGroup.add(innerEarL);
+const innerEarR = new THREE.Mesh(innerEarGeo, innerEarMat);
+innerEarR.position.set(0.22, 0.38, 0.05);
+innerEarR.rotation.z = -0.15;
+headGroup.add(innerEarR);
+
+// Cheeks
+const cheekGeo = new THREE.SphereGeometry(0.14, 12, 10);
+const cheekL = new THREE.Mesh(cheekGeo, foxWhite);
+cheekL.position.set(-0.26, -0.05, 0.12);
+cheekL.scale.set(0.8, 1, 1);
+headGroup.add(cheekL);
+const cheekR = new THREE.Mesh(cheekGeo, foxWhite);
+cheekR.position.set(0.26, -0.05, 0.12);
+cheekR.scale.set(0.8, 1, 1);
+headGroup.add(cheekR);
+
+// Legs
+const legGeo = new THREE.CylinderGeometry(0.1, 0.09, 0.7, 10);
+const legL = new THREE.Mesh(legGeo, foxDark);
+legL.position.set(-0.28, 0.55, 0);
+legL.castShadow = true;
+fox.add(legL);
+const legR = new THREE.Mesh(legGeo, foxDark);
+legR.position.set(0.28, 0.55, 0);
+legR.castShadow = true;
+fox.add(legR);
+
+// Feet
+const footGeo = new THREE.SphereGeometry(0.14, 12, 10);
+const footL = new THREE.Mesh(footGeo, foxDark);
+footL.position.set(-0.28, 0.12, 0.08);
+footL.scale.set(1, 0.6, 1.4);
+footL.castShadow = true;
+fox.add(footL);
+const footR = new THREE.Mesh(footGeo, foxDark);
+footR.position.set(0.28, 0.12, 0.08);
+footR.scale.set(1, 0.6, 1.4);
+footR.castShadow = true;
+fox.add(footR);
+
+// Arms
+const armLGroup = new THREE.Group();
+armLGroup.position.set(-0.48, 1.55, 0);
+fox.add(armLGroup);
+const armGeo = new THREE.CylinderGeometry(0.08, 0.07, 0.65, 10);
+const armL = new THREE.Mesh(armGeo, foxOrange);
+armL.position.set(-0.05, -0.3, 0);
+armL.castShadow = true;
+armLGroup.add(armL);
+
+const armRGroup = new THREE.Group();
+armRGroup.position.set(0.48, 1.55, 0);
+fox.add(armRGroup);
+const armR = new THREE.Mesh(armGeo, foxOrange);
+armR.position.set(0.05, -0.3, 0);
+armR.castShadow = true;
+armRGroup.add(armR);
+
+const handGeo = new THREE.SphereGeometry(0.09, 10, 8);
+const handL = new THREE.Mesh(handGeo, foxDark);
+handL.position.set(0, -0.62, 0);
+armLGroup.add(handL);
+const handR = new THREE.Mesh(handGeo, foxDark);
+handR.position.set(0, -0.62, 0);
+armRGroup.add(handR);
+
+// Tail
+const tailGroup = new THREE.Group();
+tailGroup.position.set(0, 1.1, -0.42);
+fox.add(tailGroup);
+const tail = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.95, 12), foxOrange);
+tail.rotation.x = -Math.PI / 2.5;
+tail.position.set(0, 0.2, -0.45);
+tail.castShadow = true;
+tailGroup.add(tail);
+const tailTip = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), foxWhite);
+tailTip.position.set(0, 0.55, -0.85);
+tailTip.scale.set(1, 1, 1.2);
+tailTip.castShadow = true;
+tailGroup.add(tailTip);
+
+// --- Skipping Rope ---
+const ropeMaterial = new THREE.MeshStandardMaterial({
+  color: 0xcc4444,
+  roughness: 0.4,
+  metalness: 0.2,
+  emissive: 0x220000
+});
+const ropeMesh = new THREE.Mesh(new THREE.BufferGeometry(), ropeMaterial);
+ropeMesh.castShadow = true;
+scene.add(ropeMesh);
+
+const handLWorld = new THREE.Vector3();
+const handRWorld = new THREE.Vector3();
+const upVector = new THREE.Vector3(0, 1, 0);
+
+function rebuildRope() {
+  handL.getWorldPosition(handLWorld);
+  handR.getWorldPosition(handRWorld);
+
+  const mid = new THREE.Vector3().addVectors(handLWorld, handRWorld).multiplyScalar(0.5);
+  const ctrl = new THREE.Vector3(mid.x, mid.y - 1.1, mid.z + 0.5);
+
+  const curve = new THREE.QuadraticBezierCurve3(handLWorld.clone(), ctrl, handRWorld.clone());
+  const spline = new THREE.CatmullRomCurve3(curve.getPoints(24));
+
+  const newGeo = new THREE.TubeGeometry(spline, 48, 0.035, 8, false);
+  ropeMesh.geometry.dispose();
+  ropeMesh.geometry = newGeo;
+}
+
+// --- Animation ---
+const clock = new THREE.Clock();
+let time = 0;
+
+function animate() {
+  const delta = clock.getDelta();
+  time += delta;
+
+  const bounce = Math.abs(Math.sin(time * 3.5)) * 0.12;
+  fox.position.y = bounce;
+
+  const armSwing = Math.sin(time * 3.5) * 0.9;
+  armLGroup.rotation.x = armSwing;
+  armRGroup.rotation.x = armSwing;
+  armLGroup.rotation.z = -0.2 - Math.abs(armSwing) * 0.1;
+  armRGroup.rotation.z = 0.2 + Math.abs(armSwing) * 0.1;
+
+  tailGroup.rotation.y = Math.sin(time * 2.5) * 0.3;
+  tailGroup.rotation.z = Math.sin(time * 1.8) * 0.1;
+
+  headGroup.rotation.x = Math.sin(time * 3.5) * 0.08;
+  headGroup.rotation.z = Math.sin(time * 1.75) * 0.05;
+
+  earL.rotation.z = 0.15 + Math.sin(time * 4) * 0.08;
+  earR.rotation.z = -0.15 - Math.sin(time * 4) * 0.08;
+
+  legL.rotation.x = Math.sin(time * 3.5) * 0.2;
+  legR.rotation.x = -Math.sin(time * 3.5) * 0.2;
+
+  fox.updateMatrixWorld(true);
+  rebuildRope();
+
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+animate();
+
+window.__scene = {
+  objects: [fox, ground, ring, ropeMesh],
+  controls: "orbit"
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+  "html": "results/main/html/eval_04-C2-s1_r3.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2946,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "fox",
+        "torso",
+        "belly",
+        "neck",
+        "head",
+        "skull",
+        "muzzle",
+        "nose",
+        "cheek",
+        "cheek",
+        "eye",
+        "glint",
+        "eye",
+        "glint",
+        "ear",
+        "ear",
+        "armL",
+        "pawL",
+        "upperArm",
+        "armR",
+        "pawR",
+        "upperArm",
+        "legL",
+        "thigh",
+        "foot",
+        "legR",
+        "thigh",
+        "foot",
+        "tail",
+        "tailBody",
+        "tailTip",
+        "rope",
+        "handleL",
+        "handleR",
+        "ropeLine",
+        "Mesh",
+        "GridHelper"
+      ]
+    },
+    "title": "Fox Skipping Rope",
+    "bodyText": "Drag to rotate · scroll to zoom"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_04-C2-s1_r3/t0.png",
+      "bytes": 62368,
+      "sha256": "7f7e38def1f5f83c169ca3542dc10d5316935e705eb5d380201fad6871b446f1"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_04-C2-s1_r3/t1000.png",
+      "bytes": 61102,
+      "sha256": "ecceebc769ea306ec11a4b43f787145ff8bb04d7f4147714129e2c560e4951f9"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_04-C2-s1_r3/view_b.png",
+      "bytes": 52655,
+      "sha256": "953382f6aa6ba2ce6bae7f3404193d3e8338e4b42f47c9c67700394343030909"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "7f7e38def1f5f83c",
+      "t1000": "ecceebc769ea306e",
+      "view_b": "953382f6aa6ba2ce"
+    }
+  ]
+}

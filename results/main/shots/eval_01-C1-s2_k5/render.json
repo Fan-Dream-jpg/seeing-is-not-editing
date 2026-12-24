@@ -1,0 +1,61 @@
+{
+  "html": "results/main/html/eval_01-C1-s2_k5.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2531,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Mesh"
+      ]
+    },
+    "title": "Pelican riding a bicycle",
+    "bodyText": ""
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_01-C1-s2_k5/t0.png",
+      "bytes": 86398,
+      "sha256": "9ae2762b5197d95639d976758aac7716309a4882676c92222ef0e7b95a154d47"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_01-C1-s2_k5/t1000.png",
+      "bytes": 84879,
+      "sha256": "4549d3c17bb5487d7f1bd2d8e8f1f25ef8789d36a22ea64b0b7f8c06e41d0ce9"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_01-C1-s2_k5/view_b.png",
+      "bytes": 57375,
+      "sha256": "1273f41856207297ba6c7c002a2ab6a593d6825616c7814d2bd3b106b8c1ce28"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "9ae2762b5197d956",
+      "t1000": "4549d3c17bb5487d",
+      "view_b": "1273f41856207297"
+    }
+  ]
+}

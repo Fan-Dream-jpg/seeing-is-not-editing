@@ -1,0 +1,15 @@
+{
+  "name": "a1-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A1 项目：一句话 -> 3D 网页的修复循环对照实验",
+  "scripts": {
+    "render": "node harness/render.mjs",
+    "checks": "node harness/checks.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.2",
+    "yaml": "^2.9.1"
+  }
+}

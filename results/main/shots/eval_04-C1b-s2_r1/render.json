@@ -1,0 +1,60 @@
+{
+  "html": "results/main/html/eval_04-C1b-s2_r1.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2777,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Mesh",
+        "Mesh",
+        "Mesh"
+      ]
+    },
+    "title": "Fox Skipping Rope",
+    "bodyText": "🦊 Fox skipping rope"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_04-C1b-s2_r1/t0.png",
+      "bytes": 35813,
+      "sha256": "a19bdd7ff2c117dab6a4ffa5192457f80e0cb01aa8a04ea67db2d0b368b49eae"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_04-C1b-s2_r1/t1000.png",
+      "bytes": 36416,
+      "sha256": "4d887d3464be26bb08cc2f18b588ca2acf109efb86e27e73099f308ffacb63ac"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_04-C1b-s2_r1/view_b.png",
+      "bytes": 32497,
+      "sha256": "d94a88460b6b1e1e159ad1cc572aa0fcd32e7c956d3ddc1e0adc22d7dfc2068d"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "a19bdd7ff2c117da",
+      "t1000": "4d887d3464be26bb",
+      "view_b": "d94a88460b6b1e1e"
+    }
+  ]
+}

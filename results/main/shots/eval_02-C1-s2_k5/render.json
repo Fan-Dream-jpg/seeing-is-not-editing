@@ -1,0 +1,60 @@
+{
+  "html": "results/main/html/eval_02-C1-s2_k5.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2734,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Group",
+        "Mesh",
+        "Points"
+      ]
+    },
+    "title": "Penguin Riding a Skateboard",
+    "bodyText": ""
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_02-C1-s2_k5/t0.png",
+      "bytes": 21098,
+      "sha256": "b3712f1fb831ff601fe75fed21bdee90c26dd6d32b57b010c7fcac31d052f4e5"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_02-C1-s2_k5/t1000.png",
+      "bytes": 21168,
+      "sha256": "15c9cc5a71ed47b43088ac2e830ac8e35d10cd1bbcef8c75f9a389b240e7c8ca"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_02-C1-s2_k5/view_b.png",
+      "bytes": 18835,
+      "sha256": "6b7d34044376a1f8989d277a8e5040d67b648f56bfae8ff669a0d96e2e8f2d9a"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "b3712f1fb831ff60",
+      "t1000": "15c9cc5a71ed47b4",
+      "view_b": "6b7d34044376a1f8"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "render": "results/main/shots/eval_08-C1-s2_k2/render.json",
+  "html": "results/main/html/eval_08-C1-s2_k2.html",
+  "prompt": null,
+  "target": [
+    {
+      "name": "panda",
+      "aliases": [
+        "panda",
+        "bear"
+      ]
+    },
+    {
+      "name": "motorcycle",
+      "aliases": [
+        "motorcycle",
+        "motorbike",
+        "bike"
+      ]
+    }
+  ],
+  "clock": "virtual",
+  "deterministic": null,
+  "frames": {
+    "t0": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 165,
+      "background": {
+        "r": 135,
+        "g": 183,
+        "b": 232,
+        "ratio": 0.9947
+      },
+      "nonBackgroundRatio": 0.0033,
+      "lumMean": 176.37,
+      "lumStd": 2.05
+    },
+    "t1000": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 165,
+      "background": {
+        "r": 135,
+        "g": 183,
+        "b": 232,
+        "ratio": 0.9947
+      },
+      "nonBackgroundRatio": 0.0033,
+      "lumMean": 176.37,
+      "lumStd": 2.05
+    },
+    "view_b": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 165,
+      "background": {
+        "r": 135,
+        "g": 183,
+        "b": 232,
+        "ratio": 0.9947
+      },
+      "nonBackgroundRatio": 0.0033,
+      "lumMean": 176.37,
+      "lumStd": 2.05
+    }
+  },
+  "diffs": {
+    "t0_vs_t1000": 0,
+    "t0_vs_view_b": 0
+  },
+  "checks": {
+    "E0": {
+      "pass": true,
+      "source": "html.heuristic",
+      "detail": {
+        "bytes": 11369,
+        "closedHtmlTag": true,
+        "startsAsDocument": true,
+        "note": "无 gen.json 时的降级判断"
+      }
+    },
+    "E1": {
+      "pass": true,
+      "source": "render.loadError",
+      "detail": "ok"
+    },
+    "E2": {
+      "pass": false,
+      "source": "render.errors",
+      "detail": {
+        "console": 0,
+        "page": 1,
+        "requestFailed": 0,
+        "first": [
+          "Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+        ]
+      }
+    },
+    "E3": {
+      "pass": false,
+      "source": "pixels.t0",
+      "detail": {
+        "nonBackgroundRatio": 0.0033,
+        "uniqueColors": 165,
+        "background": {
+          "r": 135,
+          "g": 183,
+          "b": 232,
+          "ratio": 0.9947
+        }
+      }
+    },
+    "E4": {
+      "pass": false,
+      "source": "scene.objects",
+      "detail": {
+        "groups": [
+          {
+            "name": "panda",
+            "matched": false
+          },
+          {
+            "name": "motorcycle",
+            "matched": false
+          }
+        ],
+        "declared": null
+      }
+    },
+    "E5": {
+      "pass": false,
+      "source": "pixels.t0_vs_view_b",
+      "detail": {
+        "diffRatio": 0,
+        "threshold": 0.005
+      }
+    },
+    "E6": {
+      "pass": false,
+      "source": "pixels.t0_vs_t1000",
+      "detail": {
+        "diffRatio": 0,
+        "threshold": 0.005
+      }
+    }
+  },
+  "Q_exec": 2,
+  "Q_exec_max": 7,
+  "scored": 7,
+  "judged_only": [],
+  "thresholds": {
+    "nonBackgroundMin": 0.02,
+    "uniqueColorsMin": 8,
+    "frameDiffMin": 0.005,
+    "pixelTolerance": 8
+  }
+}

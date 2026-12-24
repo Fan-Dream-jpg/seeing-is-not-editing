@@ -1,0 +1,61 @@
+{
+  "html": "results/main/html/eval_01-C3-s2_r3.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2506,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "pelican (animated bob, wing flap, head tilt, leg pump)",
+        "bicycle (spinning wheels with red valve markers, rotating crank)",
+        "ground (grass)",
+        "grass tufts",
+        "lighting"
+      ]
+    },
+    "title": "",
+    "bodyText": "Drag to rotate • Scroll to zoom"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_01-C3-s2_r3/t0.png",
+      "bytes": 52200,
+      "sha256": "90007f0f1dac835f0b9d5610186c003fb62f9ecf67c9c3b8d22d1f830593fa47"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_01-C3-s2_r3/t1000.png",
+      "bytes": 51444,
+      "sha256": "581ffff5551e6802e12e28602f4aef908bc6ba2c895c1646bdb740d5066671b8"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_01-C3-s2_r3/view_b.png",
+      "bytes": 51844,
+      "sha256": "39f3dd0837a4f168d6463f32e8e7979a9d39b5e1ff79626fa5976297bf9b44a1"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "90007f0f1dac835f",
+      "t1000": "581ffff5551e6802",
+      "view_b": "39f3dd0837a4f168"
+    }
+  ]
+}

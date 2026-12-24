@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Panda Riding a Motorcycle</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#cfe8f5}
+  canvas{display:block}
+  #hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+        font:13px system-ui,sans-serif;color:#28404f;opacity:.75;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="hint">drag to rotate · scroll to zoom</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ---------- renderer / scene / camera ---------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xcfe8f5);
+scene.fog = new THREE.Fog(0xcfe8f5, 22, 45);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(7, 5.5, 9);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.4, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.minDistance = 4;
+controls.maxDistance = 30;
+controls.maxPolarAngle = Math.PI * 0.49;
+
+/* ---------- lights ---------- */
+scene.add(new THREE.HemisphereLight(0xdff2ff, 0x4a5a3a, 0.9));
+
+const sun = new THREE.DirectionalLight(0xfff3df, 2.4);
+sun.position.set(8, 14, 7);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -12;
+sun.shadow.camera.right = 12;
+sun.shadow.camera.top = 12;
+sun.shadow.camera.bottom = -12;
+sun.shadow.camera.far = 50;
+sun.shadow.bias = -0.0004;
+scene.add(sun);
+
+const rim = new THREE.DirectionalLight(0x9fc7ff, 0.7);
+rim.position.set(-9, 5, -8);
+scene.add(rim);
+
+/* ---------- materials ---------- */
+const M = (color, opts = {}) =>
+  new THREE.MeshStandardMaterial({ color, roughness: 0.65, metalness: 0.05, ...opts });
+
+const white    = M(0xf6f4ef, { roughness: 0.85 });
+const black    = M(0x141414, { roughness: 0.5 });
+const fur      = M(0xf6f4ef, { roughness: 0.95 });
+const darkFur  = M(0x181818, { roughness: 0.9 });
+const metal    = M(0xb9c0c7, { roughness: 0.3, metalness: 0.9 });
+const chrome   = M(0xdfe6ec, { roughness: 0.15, metalness: 1.0 });
+const redPaint = M(0xc62828, { roughness: 0.25, metalness: 0.35 });
+const tyre     = M(0x1b1b1b, { roughness: 0.95 });
+const leather  = M(0x2c2c30, { roughness: 0.8 });
+const lens     = M(0xfff6c8, { roughness: 0.1, metalness: 0.1, emissive: 0x6b5c1a, emissiveIntensity: 0.4 });
+
+/* helper */
+function part(geo, mat, parent, pos = [0, 0, 0], rot = [0, 0, 0], shadow = true) {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(...pos);
+  m.rotation.set(...rot);
+  m.castShadow = shadow;
+  m.receiveShadow = shadow;
+  parent.add(m);
+  return m;
+}
+const cap = (r, l, s = 20) => new THREE.CapsuleGeometry(r, l, 6, s);
+const sph = (r, s = 24) => new THREE.SphereGeometry(r, s, Math.round(s * 0.7));
+
+/* ---------- world / ground ---------- */
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(22, 64),
+  M(0x8fae72, { roughness: 1 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const ring = new THREE.Mesh(
+  new THREE.RingGeometry(21.4, 22, 64),
+  M(0x6c8a55, { roughness: 1 })
+);
+ring.rotation.x = -Math.PI / 2;
+ring.position.y = 0.002;
+scene.add(ring);
+
+/* ============================================================
+   MOTORCYCLE  (built facing +X)
+   ============================================================ */
+const bike = new THREE.Group();
+scene.add(bike);
+
+const WHEEL_R = 0.92;
+const AXLE_Y = 0.92;
+
+/* --- wheels --- */
+function makeWheel(x) {
+  const g = new THREE.Group();
+  g.position.set(x, AXLE_Y, 0);
+
+  const t = part(new THREE.TorusGeometry(WHEEL_R * 0.72, WHEEL_R * 0.28, 18, 40), tyre, g, [0, 0, 0], [0, Math.PI / 2, 0]);
+  t.castShadow = true;
+
+  part(new THREE.CylinderGeometry(WHEEL_R * 0.5, WHEEL_R * 0.5, 0.16, 28), metal, g, [0, 0, 0], [Math.PI / 2, 0, 0]);
+  part(new THREE.CylinderGeometry(0.1, 0.1, 0.34, 16), chrome, g, [0, 0, 0], [Math.PI / 2, 0, 0]);
+
+  /* spokes */
+  for (let i = 0; i < 5; i++) {
+    part(new THREE.BoxGeometry(WHEEL_R * 1.32, 0.07, 0.07), M(0x9aa3ab, { metalness: 0.7, roughness: 0.35 }),
+         g, [0, 0, 0], [0, (i / 5) * Math.PI, 0]);
+  }
+  return g;
+}
+const rearWheel  = makeWheel(-1.75);
+const frontWheel = makeWheel(1.75);
+bike.add(rearWheel, frontWheel);
+
+/* --- frame / spine --- */
+part(new THREE.BoxGeometry(3.1, 0.24, 0.3), metal, bike, [0, 1.28, 0], [0, 0, -0.02]);
+part(new THREE.BoxGeometry(1.5, 0.2, 0.22), metal, bike, [-0.85, 0.95, 0], [0, 0, 0.18]);
+
+/* --- engine block --- */
+const engine = part(new THREE.BoxGeometry(1.05, 0.86, 0.72), M(0x4a4f55, { metalness: 0.85, roughness: 0.35 }),
+                    bike, [0.05, 0.86, 0]);
+part(new THREE.CylinderGeometry(0.4, 0.4, 0.78, 20), chrome, bike, [0.62, 0.8, 0], [0, 0, Math.PI / 2]);
+for (let i = -2; i <= 2; i++) {
+  part(new THREE.CylinderGeometry(0.34, 0.34, 0.05, 18), M(0x2e3236, { metalness: 0.9, roughness: 0.3 }),
+       bike, [0.62 + i * 0.14, 0.8, 0], [0, 0, Math.PI / 2]);
+}
+
+/* --- fuel tank --- */
+const tank = part(new THREE.SphereGeometry(0.68, 32, 20), redPaint, bike, [0.5, 1.6, 0]);
+tank.scale.set(1.55, 0.85, 0.82);
+part(new THREE.BoxGeometry(0.5, 0.06, 0.5), chrome, bike, [0.5, 2.05, 0]);
+
+/* --- saddle --- */
+const seat = part(new THREE.BoxGeometry(1.5, 0.28, 0.72), leather, bike, [-0.85, 1.62, 0], [0, 0, -0.1]);
+seat.geometry.translate(0, 0, 0);
+part(new THREE.BoxGeometry(0.5, 0.55, 0.62), leather, bike, [-1.65, 1.75, 0], [0, 0, 0.25]);
+
+/* --- rear fender + lights --- */
+part(new THREE.BoxGeometry(0.95, 0.13, 0.5), redPaint, bike, [-1.75, 1.33, 0], [0, 0, 0.06]);
+part(new THREE.SphereGeometry(0.13, 16, 12), M(0xdd2222, { emissive: 0x551111, emissiveIntensity: 0.7 }),
+     bike, [-2.22, 1.34, 0]);
+part(new THREE.BoxGeometry(0.35, 0.1, 0.3), M(0x333333), bike, [-2.05, 0.75, 0]);
+
+/* --- exhaust pipes --- */
+[-0.24, 0.24].forEach((z) => {
+  part(new THREE.CylinderGeometry(0.1, 0.12, 1.7, 16), chrome, bike, [-1.15, 0.72, z], [0, 0, Math.PI / 2]);
+  part(new THREE.CylinderGeometry(0.14, 0.14, 0.22, 16), metal, bike, [-2.02, 0.72, z], [0, 0, Math.PI / 2]);
+});
+
+/* --- fork / front end --- */
+const steering = new THREE.Group();
+bike.add(steering);
+
+[-0.24, 0.24].forEach((z) => {
+  part(new THREE.CylinderGeometry(0.075, 0.075, 1.75, 14), chrome, steering, [1.48, 1.78, z], [0, 0, 0.16]);
+  part(new THREE.CylinderGeometry(0.11, 0.11, 0.7, 14), metal, steering, [1.42, 1.05, z], [0, 0, 0.16]);
+});
+part(new THREE.BoxGeometry(0.22, 0.2, 0.62), metal, steering, [1.32, 2.48, 0]);
+
+/* front fender */
+const FF = part(new THREE.CylinderGeometry(1.08, 1.08, 0.4, 24, 1, true, -0.85, 1.7), redPaint,
+                steering, [1.75, AXLE_Y, 0], [0, 0, Math.PI / 2]);
+FF.scale.set(1, 1, 1);
+
+/* headlight */
+const hl = new THREE.Group();
+hl.position.set(1.95, 2.05, 0);
+steering.add(hl);
+part(new THREE.CylinderGeometry(0.32, 0.32, 0.32, 24), chrome, hl, [0, 0, 0], [0, 0, Math.PI / 2]);
+part(new THREE.CircleGeometry(0.26, 24), lens, hl, [0.17, 0, 0], [0, Math.PI / 2, 0], false);
+
+/* handlebars */
+const bars = new THREE.Group();
+bars.position.set(1.34, 2.5, 0);
+steering.add(bars);
+part(new THREE.CylinderGeometry(0.045, 0.045, 0.95, 12), chrome, bars, [0, 0, 0], [Math.PI / 2, 0, 0]);
+[-0.46, 0.46].forEach((z) => {
+  part(new THREE.CylinderGeometry(0.075, 0.075, 0.28, 12), black, bars, [-0.03, 0.02, z], [Math.PI / 2, 0, 0]);
+});
+/* mirrors */
+[-1, 1].forEach((s) => {
+  part(new THREE.CylinderGeometry(0.025, 0.025, 0.36, 8), chrome, bars, [0.02, 0.2, s * 0.3], [0, 0, -0.35]);
+  part(new THREE.CylinderGeometry(0.13, 0.13, 0.05, 16), metal, bars, [0.02, 0.38, s * 0.36], [Math.PI / 2, 0, 0.35]);
+});
+
+/* foot pegs */
+[-0.5, 0.5].forEach((z) => {
+  part(new THREE.CylinderGeometry(0.06, 0.06, 0.3, 10), black, bike, [-0.15, 0.78, z], [Math.PI / 2, 0, 0]);
+});
+
+/* ============================================================
+   PANDA  (sitting on the bike)
+   ============================================================ */
+const panda = new THREE.Group();
+panda.position.set(-0.55, 1.66, 0);
+scene.add(panda);
+
+/* torso */
+const torso = part(sph(0.72, 32), fur, panda, [0, 0.62, 0]);
+torso.scale.set(0.9, 1.05, 0.82);
+
+/* belly patch */
+const belly = part(sph(0.5, 24), white, panda, [0.24, 0.55, 0]);
+belly.scale.set(0.55, 0.95, 0.7);
+
+/* black shoulder band */
+const band = part(new THREE.TorusGeometry(0.63, 0.16, 16, 28), darkFur, panda, [0, 0.86, 0], [0, 0, Math.PI / 2]);
+band.scale.set(1, 0.82, 0.85);
+
+/* head */
+const head = new THREE.Group();
+head.position.set(0.12, 1.62, 0);
+panda.add(head);
+
+const skull = part(sph(0.6, 32), fur, head);
+skull.scale.set(0.95, 0.9, 0.92);
+
+/* ears */
+[-1, 1].forEach((s) => {
+  const e = part(sph(0.24, 20), darkFur, head, [-0.06, 0.48, s * 0.44]);
+  e.scale.set(0.85, 0.85, 0.6);
+});
+
+/* eye patches */
+[-1, 1].forEach((s) => {
+  const p = part(sph(0.2, 20), darkFur, head, [0.44, 0.1, s * 0.24]);
+  p.scale.set(0.7, 1.15, 0.85);
+  p.rotation.set(0, 0, -0.35);
+  /* eyeball */
+  part(sph(0.075, 14), M(0x0d0d0d, { roughness: 0.15, metalness: 0.2 }), head, [0.56, 0.11, s * 0.25]);
+  part(sph(0.028, 10), M(0xffffff, { roughness: 0.1 }), head, [0.61, 0.15, s * 0.25], [0, 0, 0], false);
+});
+
+/* muzzle */
+const muzzle = part(sph(0.3, 24), white, head, [0.52, -0.14, 0]);
+muzzle.scale.set(0.85, 0.75, 0.9);
+part(sph(0.085, 16), darkFur, head, [0.74, -0.05, 0]);              // nose
+part(new THREE.TorusGeometry(0.11, 0.022, 8, 20, Math.PI), M(0x2a2a2a), head,
+     [0.66, -0.26, 0], [0, -Math.PI / 2, Math.PI], false);          // mouth
+part(new THREE.TorusGeometry(0.11, 0.022, 8, 20, Math.PI), M(0x2a2a2a), head,
+     [0.66, -0.26, 0], [0, -Math.PI / 2, 0], false);
+
+/* --- arms reaching the handlebars --- */
+function makeArm(side) {
+  const arm = new THREE.Group();
+  panda.add(arm);
+
+  const shoulder = new THREE.Vector3(0.1, 1.05, side * 0.56);
+  const hand     = new THREE.Vector3(1.92, 0.98, side * 0.46);
+  const mid      = shoulder.clone().lerp(hand, 0.5).add(new THREE.Vector3(0.05, -0.18, 0));
+
+  const curve = new THREE.CatmullRomCurve3([shoulder, mid, hand]);
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 22, 0.17, 12, false), darkFur);
+  tube.castShadow = true;
+  arm.add(tube);
+
+  /* paw */
+  const paw = part(sph(0.21, 18), darkFur, panda, [hand.x, hand.y, hand.z]);
+  paw.scale.set(1.15, 0.9, 0.95);
+}
+makeArm(1);
+makeArm(-1);
+
+/* --- legs straddling the bike --- */
+function makeLeg(side) {
+  const leg = new THREE.Group();
+  panda.add(leg);
+
+  const hip  = new THREE.Vector3(-0.05, 0.18, side * 0.42);
+  const knee = new THREE.Vector3(0.22, -0.35, side * 0.62);
+  const foot = new THREE.Vector3(-0.08, -0.85, side * 0.66);
+
+  /* thigh (white) */
+  const c1 = new THREE.CatmullRomCurve3([hip, hip.clone().lerp(knee, 0.5), knee]);
+  const t1 = new THREE.Mesh(new THREE.TubeGeometry(c1, 16, 0.22, 12, false), fur);
+  t1.castShadow = true;
+  leg.add(t1);
+
+  /* shin (black) */
+  const c2 = new THREE.CatmullRomCurve3([knee, knee.clone().lerp(foot, 0.5), foot]);
+  const t2 = new THREE.Mesh(new THREE.TubeGeometry(c2, 16, 0.18, 12, false), darkFur);
+  t2.castShadow = true;
+  leg.add(t2);
+
+  /* foot */
+  const f = part(sph(0.24, 18), darkFur, panda, [foot.x + 0.08, foot.y, foot.z]);
+  f.scale.set(1.35, 0.7, 0.95);
+}
+makeLeg(1);
+makeLeg(-1);
+
+/* little rounded tail */
+const tail = part(sph(0.17, 14), fur, panda, [-0.62, 0.3, 0]);
+tail.scale.set(0.8, 0.8, 1);
+
+/* ============================================================
+   ANIMATION
+   ============================================================ */
+const clock = new THREE.Clock();
+const objects = [
+  ground, ring,
+  bike, rearWheel, frontWheel, tank, engine, seat,
+  steering, hl, bars,
+  panda, torso, head, skull, muzzle
+];
+
+let t = 0;
+function animate() {
+  const dt = clock.getDelta();
+  t += dt;
+
+  /* ride along a gentle bob */
+  const bob = Math.sin(t * 3.2) * 0.035;
+  bike.position.y = bob;
+  panda.position.y = 1.66 + bob * 1.15;
+
+  /* slight lean while "cornering" */
+  const lean = Math.sin(t * 1.1) * 0.06;
+  bike.rotation.z = lean;
+  panda.rotation.z = lean * 1.25;
+
+  /* head looks around a bit */
+  head.rotation.y = Math.sin(t * 0.8) * 0.16;
+  head.rotation.z = Math.sin(t * 1.6) * 0.05;
+
+  /* wheels spin */
+  const spin = t * 6.0;
+  rearWheel.rotation.z = -spin;
+  frontWheel.rotation.z = -spin;
+
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+/* expose the scene API */
+window.__scene = {
+  objects,
+  controls: "orbit"
+};
+
+animate();
+</script>
+</body>
+</html>

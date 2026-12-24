@@ -1,0 +1,60 @@
+{
+  "html": "results/main/html/eval_02-C1-s1_k3.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2737,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Group",
+        "Mesh",
+        "Points"
+      ]
+    },
+    "title": "Penguin Riding a Skateboard",
+    "bodyText": "🐧 Penguin on a Skateboard 🛹 — Drag to rotate"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_02-C1-s1_k3/t0.png",
+      "bytes": 49194,
+      "sha256": "5b093c36094440ed592b9f989eeacf6221f141f7f2c7b652788caf01789b8059"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_02-C1-s1_k3/t1000.png",
+      "bytes": 49193,
+      "sha256": "bb5aa2d8cd16f3dd890306aae179c11f7f902d57476fa0af1f2d92d0052b8b57"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_02-C1-s1_k3/view_b.png",
+      "bytes": 38075,
+      "sha256": "4794cabe39900ebaf234e442c15b1189fa4e29edb9a3227b6a25c4bdb1eb8366"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "5b093c36094440ed",
+      "t1000": "bb5aa2d8cd16f3dd",
+      "view_b": "4794cabe39900eba"
+    }
+  ]
+}

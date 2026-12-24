@@ -1,0 +1,68 @@
+{
+  "html": "results/main/html/eval_06-C1b-s2_r1.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 3142,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Group",
+        "Mesh",
+        "Points",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh"
+      ]
+    },
+    "title": "Octopus Playing Piano",
+    "bodyText": ""
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_06-C1b-s2_r1/t0.png",
+      "bytes": 167283,
+      "sha256": "c215160eeaf7240fb6561bfc9559c3130178646c03b0751185bfa946f0bd86c4"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_06-C1b-s2_r1/t1000.png",
+      "bytes": 167655,
+      "sha256": "1d864d65b630a813c2e0765b36104997a97ca05cda7e7a9f226ed3a1a28bd8c2"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_06-C1b-s2_r1/view_b.png",
+      "bytes": 105959,
+      "sha256": "da6f916d692e323f76f5ed877b44454f10cfca0005787bbb48aa840ba9e8d85d"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "c215160eeaf7240f",
+      "t1000": "1d864d65b630a813",
+      "view_b": "da6f916d692e323f"
+    }
+  ]
+}

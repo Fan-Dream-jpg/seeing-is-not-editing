@@ -1,0 +1,96 @@
+# A1 harness 配置 —— 主实验（DeepSeek API）
+#
+# 与 pilot_api.yaml 的差别：seeds [1,2]、eval.jsonl、max_calls=320、max_usd=10。
+# 条件/检查/反馈/渲染与 pilot 完全一致（换实验不许改实验逻辑）。
+
+run:
+  id: main-01
+  out_dir: results/main
+  concurrency: 1
+  seed_list: [1, 2]
+  order: interleaved
+  dry_run: false
+
+prompts:
+  file: prompts/eval.jsonl
+  split: eval
+
+models:
+  generator:
+    provider: api
+    name: deepseek-flash          # 有视觉；勿换 v4-pro（纯文本）
+    endpoint: https://api.deepseek.com/v1
+    apiKeyEnv: A1_API_KEY
+    temperature: 1.0
+    top_p: 1.0
+    max_tokens: 20000
+    seed_param: null
+    price: {in: 0, out: 0}        # TODO 填实际单价
+    effort: none                  # 记录用
+    params: {thinking: {type: disabled}}  # 彻底关思考：预算全给正文（v6.1 实测教训）
+
+  captioner:
+    provider: null
+    name: null
+
+  judge:
+    provider: null
+    name: null
+
+conditions:
+  C0:
+    label: "一次生成（地板）"
+    kind: oneshot
+    calls: 1
+    feedback: none
+  C1:
+    label: "等预算重采样（控制）"
+    kind: resample
+    calls: 5
+    select_on: first3_max_exec
+    feedback: none
+  C1b:
+    label: "安慰剂（只说没过）"
+    kind: repair
+    calls: 3
+    max_repair_rounds: 2
+    feedback: placebo
+  C2:
+    label: "错误文本修复"
+    kind: repair
+    calls: 3
+    max_repair_rounds: 2
+    feedback: errors
+  C3:
+    label: "渲染 + 错误修复"
+    kind: repair
+    calls: 3
+    max_repair_rounds: 2
+    feedback: errors+visual
+
+render:
+  backend: swiftshader
+  viewport: {width: 800, height: 600}
+  device_scale_factor: 1
+  viewpoints: [front_side, top_side]
+  fake_clock_ms: [0, 1000]
+  timeout_ms: 20000
+  screenshot_dir: results/main/shots
+
+budget:
+  max_calls: 320                 # 300 预估 + 余量
+  max_usd: 10
+  stop_on_budget: true
+
+checks:
+  E0_output_complete: true
+  E1_page_load: true
+  E2_no_runtime_error: true
+  E3_render_nonblank: true
+  E4_objects_present: true
+  E5_interactable: true
+  E6_animated: true
+
+scoring:
+  rubric_version: A1-rubric-v1-S5
+  human_blind_sample: 48

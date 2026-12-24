@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fox Skipping Rope</title>
+<style>
+  body { margin: 0; overflow: hidden; background-color: #1a1a2e; font-family: sans-serif; }
+  canvas { display: block; }
+  #info {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #f0f0f0;
+    background: rgba(0,0,0,0.5);
+    padding: 8px 16px;
+    border-radius: 20px;
+    pointer-events: none;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+<div id="info">🦊 Fox skipping rope | Drag to rotate</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// --- Setup ---
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a1a2e);
+scene.fog = new THREE.Fog(0x1a1a2e, 10, 30);
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.set(4, 3, 6);
+camera.lookAt(0, 1.5, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+document.body.appendChild(renderer.domElement);
+
+// --- Controls ---
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.5, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.autoRotate = false;
+controls.maxPolarAngle = Math.PI / 2;
+controls.minDistance = 2;
+controls.maxDistance = 15;
+
+// --- Lighting ---
+// Ambient
+const ambient = new THREE.AmbientLight(0x404060, 1.0);
+scene.add(ambient);
+
+// Main directional light (key)
+const keyLight = new THREE.DirectionalLight(0xffeedd, 2.5);
+keyLight.position.set(5, 8, 5);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.width = 1024;
+keyLight.shadow.mapSize.height = 1024;
+keyLight.shadow.camera.near = 0.5;
+keyLight.shadow.camera.far = 25;
+keyLight.shadow.camera.left = -5;
+keyLight.shadow.camera.right = 5;
+keyLight.shadow.camera.top = 5;
+keyLight.shadow.camera.bottom = -5;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+// Fill light (cool)
+const fillLight = new THREE.DirectionalLight(0x8888ff, 0.8);
+fillLight.position.set(-5, 3, -5);
+scene.add(fillLight);
+
+// Rim light (warm)
+const rimLight = new THREE.DirectionalLight(0xffaa66, 1.0);
+rimLight.position.set(0, 4, -8);
+scene.add(rimLight);
+
+// Ground
+const groundGeo = new THREE.CircleGeometry(8, 64);
+const groundMat = new THREE.MeshStandardMaterial({ 
+  color: 0x2d2d44, 
+  roughness: 0.8, 
+  metalness: 0.1 
+});
+const ground = new THREE.Mesh(groundGeo, groundMat);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = 0;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// Grid helper
+const gridHelper = new THREE.GridHelper(16, 32, 0x444466, 0x333355);
+gridHelper.position.y = 0.01;
+scene.add(gridHelper);
+
+// --- Fox Model ---
+const fox = new THREE.Group();
+
+// Colors
+const orange = 0xd9691e;
+const darkOrange = 0xb5531a;
+const white = 0xf5f0e8;
+const dark = 0x1a1a1a;
+const cream = 0xffe4c4;
+
+// --- Materials ---
+const furMat = new THREE.MeshStandardMaterial({ color: orange, roughness: 0.7, metalness: 0.1 });
+const darkFurMat = new THREE.MeshStandardMaterial({ color: darkOrange, roughness: 0.7, metalness: 0.1 });
+const whiteMat = new THREE.MeshStandardMaterial({ color: white, roughness: 0.8, metalness: 0.0 });
+const darkMat = new THREE.MeshStandardMaterial({ color: dark, roughness: 0.4, metalness: 0.2 });
+const creamMat = new THREE.MeshStandardMaterial({ color: cream, roughness: 0.8, metalness: 0.0 });
+
+// Body (ellipsoid)
+const bodyGeo = new THREE.SphereGeometry(0.7, 24, 24);
+const body = new THREE.Mesh(bodyGeo, furMat);
+body.scale.set(1.0, 0.9, 0.7);
+body.position.y = 1.4;
+body.castShadow = true;
+body.receiveShadow = true;
+fox.add(body);
+
+// Belly (white patch)
+const bellyGeo = new THREE.SphereGeometry(0.55, 24, 24);
+const belly = new THREE.Mesh(bellyGeo, whiteMat);
+belly.scale.set(0.8, 0.7, 0.4);
+belly.position.set(0, 1.25, 0.35);
+belly.castShadow = true;
+fox.add(belly);
+
+// Head
+const headGroup = new THREE.Group();
+headGroup.position.set(0, 2.2, 0);
+
+const headGeo = new THREE.SphereGeometry(0.45, 24, 24);
+const head = new THREE.Mesh(headGeo, furMat);
+head.scale.set(1.0, 0.95, 0.9);
+head.castShadow = true;
+headGroup.add(head);
+
+// Snout (white)
+const snoutGeo = new THREE.SphereGeometry(0.28, 20, 20);
+const snout = new THREE.Mesh(snoutGeo, whiteMat);
+snout.scale.set(0.9, 0.65, 1.2);
+snout.position.set(0, -0.12, 0.38);
+snout.castShadow = true;
+headGroup.add(snout);
+
+// Nose
+const noseGeo = new THREE.SphereGeometry(0.08, 12, 12);
+const nose = new THREE.Mesh(noseGeo, darkMat);
+nose.position.set(0, -0.1, 0.68);
+headGroup.add(nose);
+
+// Eyes
+const eyeWhiteGeo = new THREE.SphereGeometry(0.1, 16, 16);
+const pupilGeo = new THREE.SphereGeometry(0.06, 16, 16);
+
+const eyeL = new THREE.Mesh(eyeWhiteGeo, whiteMat);
+eyeL.position.set(-0.18, 0.08, 0.38);
+headGroup.add(eyeL);
+const pupilL = new THREE.Mesh(pupilGeo, darkMat);
+pupilL.position.set(-0.18, 0.08, 0.46);
+headGroup.add(pupilL);
+
+const eyeR = new THREE.Mesh(eyeWhiteGeo, whiteMat);
+eyeR.position.set(0.18, 0.08, 0.38);
+headGroup.add(eyeR);
+const pupilR = new THREE.Mesh(pupilGeo, darkMat);
+pupilR.position.set(0.18, 0.08, 0.46);
+headGroup.add(pupilR);
+
+// Ears
+const earGeo = new THREE.ConeGeometry(0.2, 0.5, 8);
+const earL = new THREE.Mesh(earGeo, furMat);
+earL.position.set(-0.25, 0.5, 0.0);
+earL.rotation.z = -0.2;
+earL.rotation.x = -0.1;
+earL.castShadow = true;
+headGroup.add(earL);
+
+const earR = new THREE.Mesh(earGeo, furMat);
+earR.position.set(0.25, 0.5, 0.0);
+earR.rotation.z = 0.2;
+earR.rotation.x = -0.1;
+earR.castShadow = true;
+headGroup.add(earR);
+
+// Inner ears
+const innerEarGeo = new THREE.ConeGeometry(0.1, 0.3, 8);
+const innerEarMat = new THREE.MeshStandardMaterial({ color: 0x4a2a1a, roughness: 0.8 });
+const innerEarL = new THREE.Mesh(innerEarGeo, innerEarMat);
+innerEarL.position.set(-0.25, 0.53, 0.03);
+innerEarL.rotation.z = -0.2;
+innerEarL.rotation.x = -0.1;
+headGroup.add(innerEarL);
+
+const innerEarR = new THREE.Mesh(innerEarGeo, innerEarMat);
+innerEarR.position.set(0.25, 0.53, 0.03);
+innerEarR.rotation.z = 0.2;
+innerEarR.rotation.x = -0.1;
+headGroup.add(innerEarR);
+
+fox.add(headGroup);
+
+// --- Legs (with pivot groups for animation) ---
+const legGeo = new THREE.CylinderGeometry(0.12, 0.1, 0.6, 12);
+const footGeo = new THREE.SphereGeometry(0.14, 12, 12);
+
+// Front legs
+const frontLegL = new THREE.Group();
+frontLegL.position.set(-0.35, 1.0, 0.35);
+const flMesh = new THREE.Mesh(legGeo, darkFurMat);
+flMesh.position.y = -0.3;
+flMesh.castShadow = true;
+frontLegL.add(flMesh);
+const flFoot = new THREE.Mesh(footGeo, darkMat);
+flFoot.position.set(0, -0.6, 0.05);
+flFoot.scale.set(1, 0.7, 1.3);
+flFoot.castShadow = true;
+frontLegL.add(flFoot);
+fox.add(frontLegL);
+
+const frontLegR = new THREE.Group();
+frontLegR.position.set(0.35, 1.0, 0.35);
+const frMesh = new THREE.Mesh(legGeo, darkFurMat);
+frMesh.position.y = -0.3;
+frMesh.castShadow = true;
+frontLegR.add(frMesh);
+const frFoot = new THREE.Mesh(footGeo, darkMat);
+frFoot.position.set(0, -0.6, 0.05);
+frFoot.scale.set(1, 0.7, 1.3);
+frFoot.castShadow = true;
+frontLegR.add(frFoot);
+fox.add(frontLegR);
+
+// Back legs
+const backLegL = new THREE.Group();
+backLegL.position.set(-0.4, 0.95, -0.3);
+const blMesh = new THREE.Mesh(legGeo, furMat);
+blMesh.position.y = -0.3;
+blMesh.castShadow = true;
+backLegL.add(blMesh);
+const blFoot = new THREE.Mesh(footGeo, darkMat);
+blFoot.position.set(0, -0.6, 0.05);
+blFoot.scale.set(1, 0.7, 1.3);
+blFoot.castShadow = true;
+backLegL.add(blFoot);
+fox.add(backLegL);
+
+const backLegR = new THREE.Group();
+backLegR.position.set(0.4, 0.95, -0.3);
+const brMesh = new THREE.Mesh(legGeo, furMat);
+brMesh.position.y = -0.3;
+brMesh.castShadow = true;
+backLegR.add(brMesh);
+const brFoot = new THREE.Mesh(footGeo, darkMat);
+brFoot.position.set(0, -0.6, 0.05);
+brFoot.scale.set(1, 0.7, 1.3);
+brFoot.castShadow = true;
+backLegR.add(brFoot);
+fox.add(backLegR);
+
+// --- Arms (for holding rope) ---
+const armGeo = new THREE.CylinderGeometry(0.1, 0.08, 0.7, 12);
+const pawGeo = new THREE.SphereGeometry(0.12, 12, 12);
+
+const armL = new THREE.Group();
+armL.position.set(-0.6, 1.6, 0.2);
+armL.rotation.z = -0.6;
+armL.rotation.x = -0.4;
+const armLMesh = new THREE.Mesh(armGeo, darkFurMat);
+armLMesh.position.y = -0.35;
+armLMesh.castShadow = true;
+armL.add(armLMesh);
+const pawL = new THREE.Mesh(pawGeo, darkMat);
+pawL.position.y = -0.7;
+pawL.castShadow = true;
+armL.add(pawL);
+fox.add(armL);
+
+const armR = new THREE.Group();
+armR.position.set(0.6, 1.6, 0.2);
+armR.rotation.z = 0.6;
+armR.rotation.x = -0.4;
+const armRMesh = new THREE.Mesh(armGeo, darkFurMat);
+armRMesh.position.y = -0.35;
+armRMesh.castShadow = true;
+armR.add(armRMesh);
+const pawR = new THREE.Mesh(pawGeo, darkMat);
+pawR.position.y = -0.7;
+pawR.castShadow = true;
+armR.add(pawR);
+fox.add(armR);
+
+// Tail
+const tailGroup = new THREE.Group();
+tailGroup.position.set(0, 1.3, -0.7);
+tailGroup.rotation.x = 0.8;
+
+const tailGeo = new THREE.ConeGeometry(0.3, 1.2, 12);
+const tail = new THREE.Mesh(tailGeo, furMat);
+tail.position.y = 0.6;
+tail.rotation.x = -0.4;
+tail.castShadow = true;
+tailGroup.add(tail);
+
+const tailTipGeo = new THREE.SphereGeometry(0.22, 12, 12);
+const tailTip = new THREE.Mesh(tailTipGeo, whiteMat);
+tailTip.position.set(0, 1.15, 0.15);
+tailTip.castShadow = true;
+tailGroup.add(tailTip);
+
+fox.add(tailGroup);
+
+// Position fox overall
+fox.position.set(0, 0.2, 0);
+scene.add(fox);
+
+// --- Skipping Rope ---
+const ropePoints = [];
+const ropeRadius = 1.1;
+
+// Create a curve for the rope (arc in front of fox)
+const ropeCurve = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-0.6, 1.3, 0.4),
+  new THREE.Vector3(-0.9, 0.6, 0.9),
+  new THREE.Vector3(0, 0.1, 1.2),
+  new THREE.Vector3(0.9, 0.6, 0.9),
+  new THREE.Vector3(0.6, 1.3, 0.4)
+], false, 'catmullrom', 0.5);
+
+const ropeTubeGeo = new THREE.TubeGeometry(ropeCurve, 32, 0.04, 8, false);
+const ropeMat = new THREE.MeshStandardMaterial({ 
+  color: 0xff5555, 
+  roughness: 0.3, 
+  metalness: 0.1,
+  emissive: 0x330000
+});
+const ropeMesh = new THREE.Mesh(ropeTubeGeo, ropeMat);
+ropeMesh.castShadow = true;
+fox.add(ropeMesh);
+
+// Rope handles (small cylinders at ends)
+const handleGeo = new THREE.CylinderGeometry(0.06, 0.06, 0.25, 8);
+const handleMat = new THREE.MeshStandardMaterial({ color: 0x8B4513, roughness: 0.5 });
+
+const handleL = new THREE.Mesh(handleGeo, handleMat);
+handleL.position.set(-0.6, 1.3, 0.4);
+handleL.rotation.x = 0.3;
+handleL.castShadow = true;
+fox.add(handleL);
+
+const handleR = new THREE.Mesh(handleGeo, handleMat);
+handleR.position.set(0.6, 1.3, 0.4);
+handleR.rotation.x = 0.3;
+handleR.castShadow = true;
+fox.add(handleR);
+
+// --- Decorative elements ---
+// Small floating sparkles
+const sparkleGeo = new THREE.SphereGeometry(0.03, 6, 6);
+const sparkleMat = new THREE.MeshStandardMaterial({ 
+  color: 0xffaa44, 
+  emissive: 0xffaa44, 
+  emissiveIntensity: 2
+});
+
+const sparkles = [];
+for (let i = 0; i < 20; i++) {
+  const s = new THREE.Mesh(sparkleGeo, sparkleMat);
+  const angle = Math.random() * Math.PI * 2;
+  const radius = 2 + Math.random() * 2;
+  s.position.set(
+    Math.cos(angle) * radius,
+    1 + Math.random() * 3,
+    Math.sin(angle) * radius
+  );
+  s.userData = { 
+    angle, 
+    radius, 
+    speed: 0.3 + Math.random() * 0.5,
+    yOff: Math.random() * Math.PI * 2,
+    baseY: 1 + Math.random() * 3
+  };
+  scene.add(s);
+  sparkles.push(s);
+}
+
+// --- Animation State ---
+let time = 0;
+
+// Store initial positions for bouncing
+const foxBaseY = 0.2;
+
+// Collect all objects for scene reference
+const sceneObjects = [
+  'Fox', 'Head', 'Body', 'Belly', 'Snout', 'Nose', 
+  'Eyes', 'Ears', 'FrontLegs', 'BackLegs', 'Arms', 
+  'Tail', 'SkippingRope', 'Handles', 'Sparkles'
+];
+
+// --- Animation Loop ---
+function animate() {
+  requestAnimationFrame(animate);
+  
+  time += 0.016;
+  
+  // Fox bobbing (skipping motion)
+  const skipCycle = Math.sin(time * 5);
+  const skipHeight = Math.abs(skipCycle) * 0.35;
+  
+  fox.position.y = foxBaseY + skipHeight;
+  
+  // Leg animation (alternating)
+  frontLegL.rotation.x = Math.sin(time * 5) * 0.5;
+  frontLegR.rotation.x = Math.sin(time * 5 + Math.PI) * 0.5;
+  backLegL.rotation.x = Math.sin(time * 5 + 0.5) * 0.4;
+  backLegR.rotation.x = Math.sin(time * 5 + Math.PI + 0.5) * 0.4;
+  
+  // Arm animation (pumping)
+  armL.rotation.z = -0.6 + Math.sin(time * 5) * 0.15;
+  armR.rotation.z = 0.6 - Math.sin(time * 5) * 0.15;
+  
+  // Head slight bob
+  headGroup.rotation.x = Math.sin(time * 5) * 0.08;
+  headGroup.rotation.z = Math.sin(time * 2.5) * 0.05;
+  
+  // Tail wag
+  tailGroup.rotation.y = Math.sin(time * 3) * 0.3;
+  tailGroup.rotation.x = 0.8 + Math.sin(time * 5) * 0.15;
+  
+  // Rope animation - the rope swings and deforms slightly
+  const ropeSwing = Math.sin(time * 5 + 0.5) * 0.1;
+  ropeMesh.rotation.z = ropeSwing * 0.3;
+  ropeMesh.rotation.x = Math.sin(time * 5) * 0.08;
+  
+  // Rope handles follow arms
+  handleL.position.y = 1.3 + Math.sin(time * 5) * 0.1;
+  handleR.position.y = 1.3 - Math.sin(time * 5) * 0.1;
+  
+  // Ears twitch
+  earL.rotation.z = -0.2 + Math.sin(time * 7) * 0.08;
+  earR.rotation.z = 0.2 - Math.sin(time * 7 + 1) * 0.08;
+  
+  // Sparkle animation
+  sparkles.forEach((s, i) => {
+    const d = s.userData;
+    s.position.x = Math.cos(d.angle + time * d.speed) * d.radius;
+    s.position.z = Math.sin(d.angle + time * d.speed) * d.radius;
+    s.position.y = d.baseY + Math.sin(time * 2 + d.yOff) * 0.5;
+    s.scale.setScalar(0.5 + Math.sin(time * 3 + i) * 0.5);
+  });
+  
+  // Controls update
+  controls.update();
+  
+  // Render
+  renderer.render(scene, camera);
+}
+
+// Handle window resize
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Start animation
+animate();
+
+// Set scene reference for external access
+window.__scene = {
+  objects: [
+    fox,
+    headGroup,
+    body,
+    belly,
+    frontLegL, frontLegR,
+    backLegL, backLegR,
+    armL, armR,
+    tailGroup,
+    ropeMesh,
+    handleL, handleR,
+    ground,
+    ...sparkles,
+    keyLight, fillLight, rimLight, ambient
+  ],
+  controls: "orbit"
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+{
+  "render": "results/main/shots/eval_03-C1-s1_k5/render.json",
+  "html": "results/main/html/eval_03-C1-s1_k5.html",
+  "prompt": null,
+  "target": [
+    {
+      "name": "frog",
+      "aliases": [
+        "frog"
+      ]
+    },
+    {
+      "name": "drum",
+      "aliases": [
+        "drum"
+      ]
+    }
+  ],
+  "clock": "virtual",
+  "deterministic": null,
+  "frames": {
+    "t0": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 8712,
+      "background": {
+        "r": 42,
+        "g": 63,
+        "b": 42,
+        "ratio": 0.4346
+      },
+      "nonBackgroundRatio": 0.4747,
+      "lumMean": 63.55,
+      "lumStd": 19.82
+    },
+    "t1000": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 8693,
+      "background": {
+        "r": 42,
+        "g": 63,
+        "b": 42,
+        "ratio": 0.4341
+      },
+      "nonBackgroundRatio": 0.4752,
+      "lumMean": 63.57,
+      "lumStd": 19.86
+    },
+    "view_b": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 9940,
+      "background": {
+        "r": 42,
+        "g": 63,
+        "b": 42,
+        "ratio": 0.4799
+      },
+      "nonBackgroundRatio": 0.2432,
+      "lumMean": 56.84,
+      "lumStd": 15.94
+    }
+  },
+  "diffs": {
+    "t0_vs_t1000": 0.0065,
+    "t0_vs_view_b": 0.3759
+  },
+  "checks": {
+    "E0": {
+      "pass": true,
+      "source": "html.heuristic",
+      "detail": {
+        "bytes": 15061,
+        "closedHtmlTag": true,
+        "startsAsDocument": true,
+        "note": "无 gen.json 时的降级判断"
+      }
+    },
+    "E1": {
+      "pass": true,
+      "source": "render.loadError",
+      "detail": "ok"
+    },
+    "E2": {
+      "pass": true,
+      "source": "render.errors",
+      "detail": {
+        "console": 0,
+        "page": 0,
+        "requestFailed": 0,
+        "first": []
+      }
+    },
+    "E3": {
+      "pass": true,
+      "source": "pixels.t0",
+      "detail": {
+        "nonBackgroundRatio": 0.4747,
+        "uniqueColors": 8712,
+        "background": {
+          "r": 42,
+          "g": 63,
+          "b": 42,
+          "ratio": 0.4346
+        }
+      }
+    },
+    "E4": {
+      "pass": false,
+      "source": "scene.objects",
+      "detail": {
+        "groups": [
+          {
+            "name": "frog",
+            "matched": false
+          },
+          {
+            "name": "drum",
+            "matched": false
+          }
+        ],
+        "declared": {
+          "controls": "orbit",
+          "objects": [
+            "Group",
+            "Group",
+            "Mesh",
+            "Group"
+          ]
+        }
+      }
+    },
+    "E5": {
+      "pass": true,
+      "source": "pixels.t0_vs_view_b",
+      "detail": {
+        "diffRatio": 0.3759,
+        "threshold": 0.005
+      }
+    },
+    "E6": {
+      "pass": true,
+      "source": "pixels.t0_vs_t1000",
+      "detail": {
+        "diffRatio": 0.0065,
+        "threshold": 0.005
+      }
+    }
+  },
+  "Q_exec": 6,
+  "Q_exec_max": 7,
+  "scored": 7,
+  "judged_only": [],
+  "thresholds": {
+    "nonBackgroundMin": 0.02,
+    "uniqueColorsMin": 8,
+    "frameDiffMin": 0.005,
+    "pixelTolerance": 8
+  }
+}

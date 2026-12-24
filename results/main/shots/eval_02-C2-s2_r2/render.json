@@ -1,0 +1,60 @@
+{
+  "html": "results/main/html/eval_02-C2-s2_r2.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2761,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "penguin",
+        "skateboard",
+        "ground",
+        "snow"
+      ]
+    },
+    "title": "Penguin Riding a Skateboard",
+    "bodyText": "🐧 Penguin on a Skateboard — drag to orbit"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_02-C2-s2_r2/t0.png",
+      "bytes": 91263,
+      "sha256": "b92c0ef7f1ff5c3cd23b51063448a799ffaa3ddbcd7831e2db6a2f4a09196ce3"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_02-C2-s2_r2/t1000.png",
+      "bytes": 91236,
+      "sha256": "8c8834e7b55b20d73df89fa52bebc1fca6f10a2c2d65c49f89225ebf805edaed"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_02-C2-s2_r2/view_b.png",
+      "bytes": 71456,
+      "sha256": "a3ee9b9966479264b435af401ca5d6fdfb93f88b6184ac2b076fa6eab902add8"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "b92c0ef7f1ff5c3c",
+      "t1000": "8c8834e7b55b20d7",
+      "view_b": "a3ee9b9966479264"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "html": "results/main/html/eval_03-C1-s1_k5.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2925,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Group",
+        "Mesh",
+        "Group"
+      ]
+    },
+    "title": "Frog Playing a Drum – three.js",
+    "bodyText": "🐸 Frog playing a drum · drag to orbit"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_03-C1-s1_k5/t0.png",
+      "bytes": 81192,
+      "sha256": "7a4f733ec4b3ae4077e973daf9f1c01e2872b507d014a9ed84e53fc66902c42a"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_03-C1-s1_k5/t1000.png",
+      "bytes": 81258,
+      "sha256": "ad3d3c7ab5716633d248a9d853d4860f4a55b21c98bcbe1bd4ee72ed77d78b9f"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_03-C1-s1_k5/view_b.png",
+      "bytes": 66262,
+      "sha256": "e74a854e6232b0172faf23b630be48242f39f4bb493d726c983c18a3d6964205"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "7a4f733ec4b3ae40",
+      "t1000": "ad3d3c7ab5716633",
+      "view_b": "e74a854e6232b017"
+    }
+  ]
+}

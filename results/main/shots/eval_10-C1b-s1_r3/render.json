@@ -1,0 +1,63 @@
+{
+  "html": "results/main/html/eval_10-C1b-s1_r3.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2273,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "cat",
+        "boat",
+        "fishingRod",
+        "fishBucket",
+        "water",
+        "sunLight",
+        "clouds"
+      ]
+    },
+    "title": "Cat Fishing from a Boat",
+    "bodyText": ""
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_10-C1b-s1_r3/t0.png",
+      "bytes": 36942,
+      "sha256": "2a1f9c910d6df012680238a57f5b8dbdc2577a882f6af398cef6bea149e7945f"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_10-C1b-s1_r3/t1000.png",
+      "bytes": 37174,
+      "sha256": "368ce64eaa0b80c46d8a97eb90dd1d05038db4ac65103a210354e66f4158ade6"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_10-C1b-s1_r3/view_b.png",
+      "bytes": 30464,
+      "sha256": "15859b5dc3caee11dc28602a25b8f97108d9663ea8f744307524866d7cc47589"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "2a1f9c910d6df012",
+      "t1000": "368ce64eaa0b80c4",
+      "view_b": "15859b5dc3caee11"
+    }
+  ]
+}

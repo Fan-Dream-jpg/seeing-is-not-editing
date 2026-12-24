@@ -1,0 +1,71 @@
+{
+  "html": "results/main/html/eval_06-C1-s1_k1.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 3388,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Scene",
+        "PerspectiveCamera",
+        "[object]",
+        "[object]",
+        "Group",
+        "Group",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh"
+      ]
+    },
+    "title": "Octopus Playing Piano",
+    "bodyText": "Drag to orbit  ·  Scroll to zoom"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_06-C1-s1_k1/t0.png",
+      "bytes": 63856,
+      "sha256": "98e32d67da3c3fbec20796e972b9606735c89549494642108ec533bc0a4e8a17"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_06-C1-s1_k1/t1000.png",
+      "bytes": 63344,
+      "sha256": "2e9ef258bf7dd8903c48ed4d3451e0ecb50213c63e9168873a5364a900c6dcf2"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_06-C1-s1_k1/view_b.png",
+      "bytes": 44424,
+      "sha256": "3e6c588c4417684d786fd5a75c1e42297cd434531d30a3b709e487e70acf2c05"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "98e32d67da3c3fbe",
+      "t1000": "2e9ef258bf7dd890",
+      "view_b": "3e6c588c4417684d"
+    }
+  ]
+}

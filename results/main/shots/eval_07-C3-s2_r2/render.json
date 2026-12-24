@@ -1,0 +1,49 @@
+{
+  "html": "results/main/html/eval_07-C3-s2_r2.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 1391,
+  "facts": {
+    "canvasCount": 0,
+    "canvas": null,
+    "webgl": null,
+    "scene": null,
+    "title": "Robot Baking Bread",
+    "bodyText": "Drag to orbit - scroll to zoom"
+  },
+  "errors": {
+    "console": [],
+    "page": [
+      "Identifier 'rim' has already been declared"
+    ],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_07-C3-s2_r2/t0.png",
+      "bytes": 4640,
+      "sha256": "acc67f0f9da5e032947d539557a9a870fac036ea80a77d32563643ceff3bc5d2"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_07-C3-s2_r2/t1000.png",
+      "bytes": 4640,
+      "sha256": "acc67f0f9da5e032947d539557a9a870fac036ea80a77d32563643ceff3bc5d2"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_07-C3-s2_r2/view_b.png",
+      "bytes": 4640,
+      "sha256": "acc67f0f9da5e032947d539557a9a870fac036ea80a77d32563643ceff3bc5d2"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "acc67f0f9da5e032",
+      "t1000": "acc67f0f9da5e032",
+      "view_b": "acc67f0f9da5e032"
+    }
+  ]
+}

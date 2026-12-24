@@ -1,0 +1,63 @@
+{
+  "html": "results/main/html/eval_10-C3-s2_r3.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 3130,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "water",
+        "boatGroup",
+        "catGroup",
+        "rodGroup",
+        "bobberGroup",
+        "hills",
+        "lilypads"
+      ]
+    },
+    "title": "Cat Fishing",
+    "bodyText": "🐱 Cat fishing — drag to rotate"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_10-C3-s2_r3/t0.png",
+      "bytes": 105745,
+      "sha256": "9d242bc426a5b2fc347f0439513e6fa63d734eb55c2c12552037d85308156793"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_10-C3-s2_r3/t1000.png",
+      "bytes": 105717,
+      "sha256": "6ff35594f76af1f560cfd3400ab5811763c623196d52cefadd706f758317b62a"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_10-C3-s2_r3/view_b.png",
+      "bytes": 42842,
+      "sha256": "3fdf109f16218045518db9ac9b9e4ca2d58b9dcbf5631eaad4a7ddea7b596a8b"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "9d242bc426a5b2fc",
+      "t1000": "6ff35594f76af1f5",
+      "view_b": "3fdf109f16218045"
+    }
+  ]
+}

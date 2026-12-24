@@ -1,0 +1,62 @@
+{
+  "html": "results/main/html/eval_02-C0-s1_r1.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 2896,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Scene",
+        "Group",
+        "Group",
+        "Mesh",
+        "PerspectiveCamera",
+        "DirectionalLight"
+      ]
+    },
+    "title": "Penguin Riding a Skateboard",
+    "bodyText": "Penguin on Skateboard 🐧🛹 — drag to orbit"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_02-C0-s1_r1/t0.png",
+      "bytes": 43967,
+      "sha256": "69337cc63b1eeb69b37fca0f0dec10889b587c309e2ae6a583872847c0023615"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_02-C0-s1_r1/t1000.png",
+      "bytes": 44004,
+      "sha256": "ac18ecc4065d20443722d81ab4933c57b5bfa2200e22490e68dbd654e5aa70c8"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_02-C0-s1_r1/view_b.png",
+      "bytes": 32627,
+      "sha256": "85bcee6661767ca3040ebe7b383b7b64a1e622cad1307f422b9a70c05dec65ac"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "69337cc63b1eeb69",
+      "t1000": "ac18ecc4065d2044",
+      "view_b": "85bcee6661767ca3"
+    }
+  ]
+}

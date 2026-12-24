@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robot Baking Bread</title>
+<style>
+  body { margin: 0; overflow: hidden; background-color: #1a1a1a; font-family: sans-serif; }
+  #info {
+    position: absolute; bottom: 20px; left: 20px; color: #ccc;
+    background: rgba(0,0,0,0.5); padding: 8px 16px; border-radius: 20px;
+    pointer-events: none; font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div id="info">🤖 Robot baking bread — drag to orbit</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ----- Setup scene, camera, renderer -----
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x2a2a3a);
+scene.fog = new THREE.Fog(0x2a2a3a, 15, 35);
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.set(5.5, 4.5, 8);
+camera.lookAt(0, 1.2, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+document.body.appendChild(renderer.domElement);
+
+// ----- Lights -----
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+scene.add(ambientLight);
+
+const mainLight = new THREE.DirectionalLight(0xffeedd, 2.2);
+mainLight.position.set(6, 10, 5);
+mainLight.castShadow = true;
+mainLight.shadow.mapSize.width = 1024;
+mainLight.shadow.mapSize.height = 1024;
+const d = 12;
+mainLight.shadow.camera.left = -d;
+mainLight.shadow.camera.right = d;
+mainLight.shadow.camera.top = d;
+mainLight.shadow.camera.bottom = -d;
+mainLight.shadow.camera.near = 1;
+mainLight.shadow.camera.far = 25;
+mainLight.shadow.bias = -0.0005;
+scene.add(mainLight);
+
+const fillLight = new THREE.DirectionalLight(0xaaccff, 0.8);
+fillLight.position.set(-5, 2, -3);
+scene.add(fillLight);
+
+const ovenLight = new THREE.PointLight(0xff8833, 1.5, 6);
+ovenLight.position.set(-1.2, 1.0, 0.8);
+scene.add(ovenLight);
+
+// ----- Floor -----
+const floorMat = new THREE.MeshStandardMaterial({ color: 0x3a3a4a, roughness: 0.9 });
+const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 32), floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+// Grid helper for depth
+const grid = new THREE.GridHelper(14, 20, 0x505070, 0x404060);
+grid.position.y = 0.01;
+scene.add(grid);
+
+// ----- Materials -----
+const metalMat = new THREE.MeshStandardMaterial({ color: 0xb0b8c8, metalness: 0.9, roughness: 0.3 });
+const darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x5a6070, metalness: 0.8, roughness: 0.5 });
+const accentMat = new THREE.MeshStandardMaterial({ color: 0xff6b35, metalness: 0.4, roughness: 0.5 });
+const eyeMat = new THREE.MeshStandardMaterial({ color: 0x00e5ff, emissive: 0x00aacc, emissiveIntensity: 2.0 });
+const doughMat = new THREE.MeshStandardMaterial({ color: 0xf0d4a0, roughness: 0.85, metalness: 0.0 });
+const crustMat = new THREE.MeshStandardMaterial({ color: 0xb5651d, roughness: 0.7, metalness: 0.0 });
+const woodMat = new THREE.MeshStandardMaterial({ color: 0x8b5a2b, roughness: 0.8 });
+const ovenMat = new THREE.MeshStandardMaterial({ color: 0x30303a, metalness: 0.6, roughness: 0.6 });
+
+// Collect objects for __scene
+const sceneObjects = [];
+
+// ----- Worktable -----
+const tableGroup = new THREE.Group();
+const tableTop = new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.25, 2.2), woodMat);
+tableTop.position.set(0, 1.0, 0);
+tableTop.castShadow = true;
+tableTop.receiveShadow = true;
+tableGroup.add(tableTop);
+
+const legGeo = new THREE.BoxGeometry(0.25, 1.0, 0.25);
+const legPositions = [[-2.2, 0.5, -0.9], [2.2, 0.5, -0.9], [-2.2, 0.5, 0.9], [2.2, 0.5, 0.9]];
+legPositions.forEach(p => {
+  const leg = new THREE.Mesh(legGeo, darkMetalMat);
+  leg.position.set(...p);
+  leg.castShadow = true;
+  leg.receiveShadow = true;
+  tableGroup.add(leg);
+});
+scene.add(tableGroup);
+sceneObjects.push(tableGroup);
+
+// ----- Bread dough on table -----
+const doughGroup = new THREE.Group();
+const dough = new THREE.Mesh(new THREE.SphereGeometry(0.45, 24, 16), doughMat);
+dough.scale.set(1.3, 0.55, 1.0);
+dough.position.set(0.6, 1.28, 0.1);
+dough.castShadow = true;
+dough.receiveShadow = true;
+doughGroup.add(dough);
+
+// score marks on dough
+const scoreMat = new THREE.MeshStandardMaterial({ color: 0xd4b07a, roughness: 0.9 });
+for (let i = 0; i < 3; i++) {
+  const score = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.03, 0.05), scoreMat);
+  score.position.set(0.6, 1.48, 0.1 + (i - 1) * 0.18);
+  score.rotation.y = 0.2;
+  doughGroup.add(score);
+}
+
+// A finished loaf (crusty) to the side
+const loaf = new THREE.Mesh(new THREE.SphereGeometry(0.4, 20, 14), crustMat);
+loaf.scale.set(1.4, 0.6, 0.9);
+loaf.position.set(-1.3, 1.26, 0.1);
+loaf.castShadow = true;
+loaf.receiveShadow = true;
+doughGroup.add(loaf);
+
+// flour dusting
+const flourMat = new THREE.MeshStandardMaterial({ color: 0xf5f0e8, roughness: 1.0 });
+for (let i = 0; i < 30; i++) {
+  const speck = new THREE.Mesh(new THREE.SphereGeometry(0.015 + Math.random() * 0.02, 4, 4), flourMat);
+  speck.position.set(
+    (Math.random() - 0.5) * 3.5,
+    1.13,
+    (Math.random() - 0.5) * 1.6
+  );
+  doughGroup.add(speck);
+}
+scene.add(doughGroup);
+sceneObjects.push(doughGroup);
+
+// ----- Rolling pin on table -----
+const pinGroup = new THREE.Group();
+const pinBody = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.6, 12), woodMat);
+pinBody.rotation.z = Math.PI / 2;
+pinBody.position.set(0, 1.15, -0.6);
+pinBody.castShadow = true;
+pinGroup.add(pinBody);
+const handle1 = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.35, 8), darkMetalMat);
+handle1.rotation.z = Math.PI / 2;
+handle1.position.set(0.95, 1.15, -0.6);
+pinGroup.add(handle1);
+const handle2 = handle1.clone();
+handle2.position.x = -0.95;
+pinGroup.add(handle2);
+scene.add(pinGroup);
+sceneObjects.push(pinGroup);
+
+// ----- Oven (behind table) -----
+const ovenGroup = new THREE.Group();
+const ovenBody = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.2, 1.6), ovenMat);
+ovenBody.position.set(-1.8, 1.1, -2.0);
+ovenBody.castShadow = true;
+ovenBody.receiveShadow = true;
+ovenGroup.add(ovenBody);
+
+// oven opening (glowing)
+const ovenMouth = new THREE.Mesh(
+  new THREE.PlaneGeometry(1.4, 0.9),
+  new THREE.MeshStandardMaterial({ color: 0x331100, emissive: 0xff6600, emissiveIntensity: 0.8 })
+);
+ovenMouth.position.set(-1.8, 1.0, -1.19);
+ovGroupAdd(ovenMouth);
+function ovGroupAdd(m) { ovenGroup.add(m); }
+
+// oven racks / details
+const rack = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.05, 0.6), darkMetalMat);
+rack.position.set(-1.8, 0.72, -1.2);
+ovenGroup.add(rack);
+
+// knobs
+for (let i = 0; i < 3; i++) {
+  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.06, 12), accentMat);
+  knob.rotation.x = Math.PI / 2;
+  knob.position.set(-2.6 + i * 0.6, 1.9, -1.18);
+  ovenGroup.add(knob);
+}
+
+// heat shimmer particles
+const shimmerMat = new THREE.MeshBasicMaterial({ color: 0xffaa33, transparent: true, opacity: 0.4 });
+for (let i = 0; i < 8; i++) {
+  const p = new THREE.Mesh(new THREE.SphereGeometry(0.04 + Math.random() * 0.05, 6, 6), shimmerMat);
+  p.position.set(-1.8 + (Math.random() - 0.5) * 1.0, 1.2 + Math.random() * 0.6, -1.1);
+  p.userData.phase = Math.random() * Math.PI * 2;
+  ovenGroup.add(p);
+  if (!ovenGroup.userData.shimmer) ovenGroup.userData.shimmer = [];
+  ovenGroup.userData.shimmer.push(p);
+}
+scene.add(ovenGroup);
+sceneObjects.push(ovenGroup);
+
+// ----- Robot (subject) -----
+const robotGroup = new THREE.Group();
+robotGroup.position.set(0.2, 0, 1.9);
+
+// Body
+const body = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.65, 1.0, 12), metalMat);
+body.position.y = 1.45;
+body.castShadow = true;
+body.receiveShadow = true;
+robotGroup.add(body);
+
+// Chest accent plate
+const chestPlate = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.35, 0.1), accentMat);
+chestPlate.position.set(0, 1.5, 0.58);
+robotGroup.add(chestPlate);
+
+// Chest light
+const chestLight = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), eyeMat);
+chestLight.position.set(0, 1.5, 0.65);
+robotGroup.add(chestLight);
+
+// Head
+const headGroup = new THREE.Group();
+headGroup.position.set(0, 2.2, 0);
+const head = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.55, 0.55), metalMat);
+head.castShadow = true;
+headGroup.add(head);
+
+// Eyes
+const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), eyeMat);
+eyeL.position.set(-0.16, 0.05, 0.29);
+headGroup.add(eyeL);
+const eyeR = eyeL.clone();
+eyeR.position.x = 0.16;
+headGroup.add(eyeR);
+
+// Antenna
+const antennaStick = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.35, 6), darkMetalMat);
+antennaStick.position.set(0, 0.45, 0);
+headGroup.add(antennaStick);
+const antennaBall = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), accentMat);
+antennaBall.position.set(0, 0.65, 0);
+headGroup.add(antennaBall);
+
+robotGroup.add(headGroup);
+
+// Neck
+const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 0.25, 8), darkMetalMat);
+neck.position.y = 1.98;
+robotGroup.add(neck);
+
+// Arms — left arm reaching toward oven, right arm holding rolling pin position
+const armLGroup = new THREE.Group();
+armLGroup.position.set(-0.6, 1.9, 0);
+const shoulderL = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 10), accentMat);
+armLGroup.add(shoulderL);
+const upperArmL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.6, 8), metalMat);
+upperArmL.position.set(-0.15, -0.3, 0);
+upperArmL.rotation.z = 0.3;
+upperArmL.castShadow = true;
+armLGroup.add(upperArmL);
+const foreArmL = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.55, 8), darkMetalMat);
+foreArmL.position.set(-0.35, -0.75, 0.15);
+foreArmL.rotation.z = 0.2;
+foreArmL.rotation.x = -0.5;
+foreArmL.castShadow = true;
+armLGroup.add(foreArmL);
+const handL = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 10), metalMat);
+handL.position.set(-0.38, -1.02, 0.38);
+armLGroup.add(handL);
+// fingers
+for (let i = 0; i < 3; i++) {
+  const f = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.14, 3, 6), darkMetalMat);
+  f.position.set(-0.38 + (i - 1) * 0.09, -1.1, 0.38);
+  f.rotation.x = 0.3;
+  armLGroup.add(f);
+}
+robotGroup.add(armLGroup);
+
+// Right arm — holding rolling pin over dough
+const armRGroup = new THREE.Group();
+armRGroup.position.set(0.6, 1.9, 0);
+const shoulderR = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 10), accentMat);
+armRGroup.add(shoulderR);
+const upperArmR = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.6, 8), metalMat);
+upperArmR.position.set(0.15, -0.3, 0);
+upperArmR.rotation.z = -0.3;
+upperArmR.castShadow = true;
+armRGroup.add(upperArmR);
+const foreArmR = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.6, 8), darkMetalMat);
+foreArmR.position.set(0.28, -0.72, 0.5);
+foreArmR.rotation.z = -0.1;
+foreArmR.rotation.x = -1.1;
+foreArmR.castShadow = true;
+armRGroup.add(foreArmR);
+const handR = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 10), metalMat);
+handR.position.set(0.3, -0.85, 1.0);
+armRGroup.add(handR);
+robotGroup.add(armRGroup);
+
+// Legs (simple, planted)
+const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.9, 8), darkMetalMat);
+legL.position.set(-0.28, 0.45, 0);
+legL.castShadow = true;
+robotGroup.add(legL);
+const legR = legL.clone();
+legR.position.x = 0.28;
+robotGroup.add(legR);
+
+// Feet
+const footL = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.15, 0.55), accentMat);
+footL.position.set(-0.28, 0.07, 0.12);
+footL.castShadow = true;
+robotGroup.add(footL);
+const footR = footL.clone();
+footR.position.x = 0.28;
+robotGroup.add(footR);
+
+// Apron (purely cosmetic)
+const apron = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.05), new THREE.MeshStandardMaterial({ color: 0xf0f0e8, roughness: 0.9 }));
+apron.position.set(0, 1.2, 0.62);
+robotGroup.add(apron);
+
+scenesceneAddHelper();
+function scenesceneAddHelper() { scene.add(robotGroup); }
+sceneObjects.push(robotGroup);
+
+// ----- A little bread basket -----
+const basket = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.4, 0.35, 12, 1, true), woodMat);
+basket.position.set(2.2, 1.3, 0.2);
+basket.castShadow = true;
+const basketBottom = new THREE.Mesh(new THREE.CircleGeometry(0.4, 12), woodMat);
+basketBottom.rotation.x = -Math.PI / 2;
+basketBottom.position.set(2.2, 1.13, 0.2);
+scene.add(basket);
+scene.add(basketBottom);
+sceneObjects.push(basket, basketBottom);
+
+// small bread rolls in basket
+for (let i = 0; i < 4; i++) {
+  const roll = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), crustMat);
+  roll.position.set(2.2 + (Math.random() - 0.5) * 0.4, 1.3 + Math.random() * 0.1, 0.2 + (Math.random() - 0.5) * 0.4);
+  roll.scale.y = 0.6;
+  roll.castShadow = true;
+  scene.add(roll);
+  sceneObjects.push(roll);
+}
+
+// ----- OrbitControls -----
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.3, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.minDistance = 3;
+controls.maxDistance = 18;
+controls.maxPolarAngle = Math.PI / 2 - 0.05;
+controls.update();
+
+// ----- Animation loop -----
+let time = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  time += 0.016;
+
+  // subtle robot idle — gentle bob & head tilt
+  robotGroup.position.y = Math.sin(time * 1.8) * 0.015;
+  headGroup.rotation.y = Math.sin(time * 0.7) * 0.12;
+  headGroup.rotation.z = Math.sin(time * 1.1) * 0.04;
+
+  // chest light pulse
+  chestLight.material.emissiveIntensity = 1.5 + Math.sin(time * 3) * 0.8;
+
+  // antenna ball bob
+  antennaBall.position.y = 0.65 + Math.sin(time * 2.2) * 0.02;
+
+  // oven shimmer
+  if (ovenGroup.userData.shimmer) {
+    ovenGroup.userData.shimmer.forEach((p, i) => {
+      const ph = p.userData.phase || 0;
+      p.position.y = 1.25 + Math.sin(time * 1.5 + ph) * 0.12;
+      p.material.opacity = 0.25 + Math.sin(time * 2 + ph) * 0.15;
+    });
+  }
+
+  // rolling pin idle rotation (right hand pretend rolling motion)
+  pinGroup.rotation.z = Math.sin(time * 1.2) * 0.03;
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+
+// Handle resize
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ----- Expose scene metadata (required) -----
+window.__scene = {
+  objects: sceneObjects,
+  controls: "orbit"
+};
+</script>
+</body>
+</html>

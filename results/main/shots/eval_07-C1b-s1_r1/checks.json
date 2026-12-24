@@ -1,0 +1,176 @@
+{
+  "render": "results/main/shots/eval_07-C1b-s1_r1/render.json",
+  "html": "results/main/html/eval_07-C1b-s1_r1.html",
+  "prompt": null,
+  "target": [
+    {
+      "name": "robot",
+      "aliases": [
+        "robot"
+      ]
+    },
+    {
+      "name": "oven",
+      "aliases": [
+        "oven"
+      ]
+    },
+    {
+      "name": "bread",
+      "aliases": [
+        "bread",
+        "loaf",
+        "dough"
+      ]
+    }
+  ],
+  "clock": "virtual",
+  "deterministic": null,
+  "frames": {
+    "t0": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 9621,
+      "background": {
+        "r": 26,
+        "g": 26,
+        "b": 46,
+        "ratio": 0.617
+      },
+      "nonBackgroundRatio": 0.3821,
+      "lumMean": 62.59,
+      "lumStd": 60.93
+    },
+    "t1000": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 9756,
+      "background": {
+        "r": 26,
+        "g": 26,
+        "b": 46,
+        "ratio": 0.617
+      },
+      "nonBackgroundRatio": 0.3821,
+      "lumMean": 62.63,
+      "lumStd": 60.95
+    },
+    "view_b": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 6569,
+      "background": {
+        "r": 26,
+        "g": 26,
+        "b": 46,
+        "ratio": 0.771
+      },
+      "nonBackgroundRatio": 0.2279,
+      "lumMean": 40.77,
+      "lumStd": 34
+    }
+  },
+  "diffs": {
+    "t0_vs_t1000": 0.0148,
+    "t0_vs_view_b": 0.3331
+  },
+  "checks": {
+    "E0": {
+      "pass": true,
+      "source": "html.heuristic",
+      "detail": {
+        "bytes": 16133,
+        "closedHtmlTag": true,
+        "startsAsDocument": true,
+        "note": "无 gen.json 时的降级判断"
+      }
+    },
+    "E1": {
+      "pass": true,
+      "source": "render.loadError",
+      "detail": "ok"
+    },
+    "E2": {
+      "pass": true,
+      "source": "render.errors",
+      "detail": {
+        "console": 0,
+        "page": 0,
+        "requestFailed": 0,
+        "first": []
+      }
+    },
+    "E3": {
+      "pass": true,
+      "source": "pixels.t0",
+      "detail": {
+        "nonBackgroundRatio": 0.3821,
+        "uniqueColors": 9621,
+        "background": {
+          "r": 26,
+          "g": 26,
+          "b": 46,
+          "ratio": 0.617
+        }
+      }
+    },
+    "E4": {
+      "pass": false,
+      "source": "scene.objects",
+      "detail": {
+        "groups": [
+          {
+            "name": "robot",
+            "matched": false
+          },
+          {
+            "name": "oven",
+            "matched": false
+          },
+          {
+            "name": "bread",
+            "matched": false
+          }
+        ],
+        "declared": {
+          "controls": "orbit",
+          "objects": [
+            "Group",
+            "Group",
+            "Group",
+            "Group",
+            "Mesh",
+            "Mesh",
+            "Points"
+          ]
+        }
+      }
+    },
+    "E5": {
+      "pass": true,
+      "source": "pixels.t0_vs_view_b",
+      "detail": {
+        "diffRatio": 0.3331,
+        "threshold": 0.005
+      }
+    },
+    "E6": {
+      "pass": true,
+      "source": "pixels.t0_vs_t1000",
+      "detail": {
+        "diffRatio": 0.0148,
+        "threshold": 0.005
+      }
+    }
+  },
+  "Q_exec": 6,
+  "Q_exec_max": 7,
+  "scored": 7,
+  "judged_only": [],
+  "thresholds": {
+    "nonBackgroundMin": 0.02,
+    "uniqueColorsMin": 8,
+    "frameDiffMin": 0.005,
+    "pixelTolerance": 8
+  }
+}

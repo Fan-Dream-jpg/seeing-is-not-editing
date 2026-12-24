@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goat pushing a shopping cart</title>
+  <style>
+    body { margin: 0; overflow: hidden; font-family: system-ui, sans-serif; }
+    #info {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      pointer-events: none;
+      font-size: 14px;
+      backdrop-filter: blur(4px);
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+  <div id="info">🐐 Goat pushing a shopping cart • drag to orbit</div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // --- Setup scene, camera, renderer ---
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xaaccff);
+    scene.fog = new THREE.Fog(0xaaccff, 10, 30);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(4, 3.5, 7);
+    camera.lookAt(0, 1.5, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+    document.body.appendChild(renderer.domElement);
+
+    // --- Orbit Controls ---
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 1.2, 0);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.8;
+    controls.maxPolarAngle = Math.PI / 2.2;
+    controls.update();
+
+    // --- Lights ---
+    const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambient);
+
+    const sun = new THREE.DirectionalLight(0xfff5e6, 2.2);
+    sun.position.set(5, 8, 4);
+    sun.castShadow = true;
+    sun.shadow.mapSize.width = 2048;
+    sun.shadow.mapSize.height = 2048;
+    sun.shadow.camera.near = 0.5;
+    sun.shadow.camera.far = 25;
+    sun.shadow.camera.left = -6;
+    sun.shadow.camera.right = 6;
+    sun.shadow.camera.top = 6;
+    sun.shadow.camera.bottom = -6;
+    sun.shadow.bias = -0.0005;
+    scene.add(sun);
+
+    const fill = new THREE.DirectionalLight(0xddeeff, 0.8);
+    fill.position.set(-4, 3, -3);
+    scene.add(fill);
+
+    const rim = new THREE.PointLight(0xffeedd, 0.6, 15);
+    rim.position.set(-2, 3, -4);
+    scene.add(rim);
+
+    // --- Ground ---
+    const groundGeometry = new THREE.CircleGeometry(12, 64);
+    const groundMaterial = new THREE.MeshStandardMaterial({
+      color: 0x8fbc8f,
+      roughness: 0.9,
+      metalness: 0.0,
+    });
+    const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = 0;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    const ringGeo = new THREE.RingGeometry(2.2, 2.3, 64);
+    const ringMat = new THREE.MeshStandardMaterial({ color: 0x7a9f7a, side: THREE.DoubleSide, roughness: 1 });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = 0.01;
+    scene.add(ring);
+
+    // --- Helper ---
+    function addPart(parent, geo, mat, pos, rot, castShadow = true) {
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(pos.x, pos.y, pos.z);
+      if (rot) mesh.rotation.set(rot.x, rot.y, rot.z);
+      if (castShadow) mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      parent.add(mesh);
+      return mesh;
+    }
+
+    // Materials
+    const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf5f5f5, roughness: 0.7 });
+    const pinkMat = new THREE.MeshStandardMaterial({ color: 0xffb6c1, roughness: 0.5 });
+    const hornMat = new THREE.MeshStandardMaterial({ color: 0xd2b48c, roughness: 0.4, metalness: 0.1 });
+    const hoofMat = new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.8 });
+    const eyeWhiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
+    const eyeBlackMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.2 });
+    const metalMat = new THREE.MeshStandardMaterial({ color: 0xcccccc, roughness: 0.3, metalness: 0.8 });
+    const wheelMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.8 });
+
+    // --- Goat Group ---
+    const goat = new THREE.Group();
+    goat.name = "goat";
+    goat.position.set(-0.8, 0, 0);
+    goat.rotation.y = -0.2;
+    scene.add(goat);
+
+    // Body
+    const bodyGeo = new THREE.SphereGeometry(0.9, 32, 24);
+    const body = addPart(goat, bodyGeo, whiteMat, { x: 0, y: 1.3, z: 0 }, null);
+    body.scale.set(1.15, 0.85, 0.9);
+
+    // Neck
+    const neckGeo = new THREE.CylinderGeometry(0.45, 0.55, 0.9, 12);
+    addPart(goat, neckGeo, whiteMat, { x: 0.9, y: 1.7, z: 0 }, { x: 0, y: 0, z: -0.4 });
+
+    // Head
+    const headGeo = new THREE.SphereGeometry(0.55, 24, 20);
+    const head = addPart(goat, headGeo, whiteMat, { x: 1.5, y: 2.05, z: 0 }, null);
+    head.scale.set(1.0, 0.9, 0.85);
+
+    // Snout
+    const snoutGeo = new THREE.SphereGeometry(0.32, 16, 16);
+    const snout = addPart(goat, snoutGeo, pinkMat, { x: 1.95, y: 1.95, z: 0 }, null);
+    snout.scale.set(0.9, 0.7, 0.8);
+
+    // Nose
+    const noseGeo = new THREE.SphereGeometry(0.1, 8, 8);
+    addPart(goat, noseGeo, hoofMat, { x: 2.2, y: 1.98, z: 0.15 }, null);
+
+    // Eyes
+    const eyeL = new THREE.Group();
+    addPart(eyeL, new THREE.SphereGeometry(0.14, 12, 12), eyeWhiteMat, { x: 0, y: 0, z: 0 }, null, false);
+    addPart(eyeL, new THREE.SphereGeometry(0.08, 8, 8), eyeBlackMat, { x: 0.07, y: 0, z: 0 }, null, false);
+    eyeL.position.set(1.75, 2.2, 0.42);
+    goat.add(eyeL);
+
+    const eyeR = new THREE.Group();
+    addPart(eyeR, new THREE.SphereGeometry(0.14, 12, 12), eyeWhiteMat, { x: 0, y: 0, z: 0 }, null, false);
+    addPart(eyeR, new THREE.SphereGeometry(0.08, 8, 8), eyeBlackMat, { x: 0.07, y: 0, z: 0 }, null, false);
+    eyeR.position.set(1.75, 2.2, -0.42);
+    goat.add(eyeR);
+
+    // Horns
+    function createHorn(side) {
+      const hornGroup = new THREE.Group();
+      const hornGeo = new THREE.ConeGeometry(0.12, 0.7, 8);
+      const horn = new THREE.Mesh(hornGeo, hornMat);
+      horn.castShadow = true;
+      horn.position.y = 0.35;
+      horn.rotation.z = 0.3;
+      horn.rotation.x = side * 0.2;
+      hornGroup.add(horn);
+      hornGroup.position.set(1.35, 2.5, side * 0.3);
+      hornGroup.rotation.x = side * 0.4;
+      hornGroup.rotation.z = -0.2;
+      return hornGroup;
+    }
+    goat.add(createHorn(1));
+    goat.add(createHorn(-1));
+
+    // Ears
+    function createEar(side) {
+      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.25, 10, 8), whiteMat);
+      ear.scale.set(0.5, 0.15, 0.7);
+      ear.position.set(1.35, 2.15, side * 0.55);
+      ear.rotation.z = side * 0.5;
+      ear.rotation.x = side * 0.3;
+      ear.castShadow = true;
+      return ear;
+    }
+    goat.add(createEar(1));
+    goat.add(createEar(-1));
+
+    // Beard
+    const beardGeo = new THREE.ConeGeometry(0.18, 0.45, 8);
+    const beard = addPart(goat, beardGeo, whiteMat, { x: 1.85, y: 1.6, z: 0 }, { x: 0, y: 0, z: 0.2 });
+    beard.scale.set(1, 1, 0.6);
+
+    // Legs
+    function createLeg(x, z) {
+      const legGroup = new THREE.Group();
+      const legGeo = new THREE.CylinderGeometry(0.15, 0.18, 0.9, 8);
+      const leg = new THREE.Mesh(legGeo, whiteMat);
+      leg.position.y = 0.45;
+      leg.castShadow = true;
+      legGroup.add(leg);
+      const hoofGeo = new THREE.CylinderGeometry(0.18, 0.2, 0.2, 8);
+      const hoof = new THREE.Mesh(hoofGeo, hoofMat);
+      hoof.position.y = 0.05;
+      hoof.castShadow = true;
+      legGroup.add(hoof);
+      legGroup.position.set(x, 0.0, z);
+      return legGroup;
+    }
+    goat.add(createLeg(0.8, 0.5));
+    goat.add(createLeg(0.8, -0.5));
+    goat.add(createLeg(-0.8, 0.5));
+    goat.add(createLeg(-0.8, -0.5));
+
+    // Tail
+    addPart(goat, new THREE.SphereGeometry(0.2, 8, 8), whiteMat, { x: -1.2, y: 1.6, z: 0 }, null);
+
+    // Arms reaching to cart
+    function createArm(side) {
+      const armGroup = new THREE.Group();
+      const armGeo = new THREE.CylinderGeometry(0.1, 0.12, 0.8, 6);
+      const arm = new THREE.Mesh(armGeo, whiteMat);
+      arm.castShadow = true;
+      arm.position.y = 0.4;
+      armGroup.add(arm);
+      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.15, 6, 6), hoofMat);
+      hand.position.y = 0.8;
+      hand.castShadow = true;
+      armGroup.add(hand);
+      armGroup.position.set(1.0, 1.65, side * 0.45);
+      armGroup.rotation.z = -0.7;
+      armGroup.rotation.x = side * 0.2;
+      return armGroup;
+    }
+    goat.add(createArm(1));
+    goat.add(createArm(-1));
+
+    // --- Shopping Cart Group ---
+    const cart = new THREE.Group();
+    cart.name = "cart";
+    cart.position.set(1.8, 0, 0);
+    scene.add(cart);
+
+    const basketWidth = 1.6;
+    const basketHeight = 0.9;
+    const basketDepth = 1.2;
+    const basketY = 1.0;
+
+    // Basket body
+    const basketGeo = new THREE.BoxGeometry(basketWidth, basketHeight, basketDepth);
+    const basketMat = new THREE.MeshStandardMaterial({ color: 0xcc3333, roughness: 0.4, metalness: 0.1, transparent: true, opacity: 0.85 });
+    const basket = new THREE.Mesh(basketGeo, basketMat);
+    basket.castShadow = true;
+    basket.receiveShadow = true;
+    basket.position.set(0, basketY, 0);
+    cart.add(basket);
+
+    // Wireframe overlay
+    const wireframeGeo = new THREE.BoxGeometry(basketWidth, basketHeight, basketDepth);
+    const wireframeMat = new THREE.MeshStandardMaterial({ color: 0xaa2222, wireframe: true, emissive: 0x330000 });
+    const wireframe = new THREE.Mesh(wireframeGeo, wireframeMat);
+    wireframe.position.set(0, basketY, 0);
+    cart.add(wireframe);
+
+    // Inner horizontal grid lines
+    const lineMat = new THREE.LineBasicMaterial({ color: 0xaa2222 });
+    for (let i = 0; i < 4; i++) {
+      const y = basketY - basketHeight/2 + 0.15 + i * 0.22;
+      const points = [
+        new THREE.Vector3(-basketWidth/2, y, -basketDepth/2),
+        new THREE.Vector3(basketWidth/2, y, -basketDepth/2),
+        new THREE.Vector3(basketWidth/2, y, basketDepth/2),
+        new THREE.Vector3(-basketWidth/2, y, basketDepth/2),
+        new THREE.Vector3(-basketWidth/2, y, -basketDepth/2)
+      ];
+      const geometry = new THREE.BufferGeometry().setFromPoints(points);
+      const line = new THREE.Line(geometry, lineMat);
+      cart.add(line);
+    }
+
+    // Handle bar
+    const handleGeo = new THREE.CylinderGeometry(0.06, 0.06, basketWidth + 0.2, 8);
+    const handle = new THREE.Mesh(handleGeo, metalMat);
+    handle.rotation.z = Math.PI / 2;
+    handle.position.set(0, basketY + basketHeight/2 + 0.05, -basketDepth/2);
+    handle.castShadow = true;
+    cart.add(handle);
+
+    // Handle supports
+    const supportGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.5, 6);
+    for (const side of [-1, 1]) {
+      const support = new THREE.Mesh(supportGeo, metalMat);
+      support.position.set(side * (basketWidth/2 + 0.05), basketY + basketHeight/2 - 0.25, -basketDepth/2);
+      support.castShadow = true;
+      cart.add(support);
+    }
+
+    // Bottom frame
+    const bottomBarGeo = new THREE.CylinderGeometry(0.04, 0.04, basketWidth, 6);
+    for (const zOff of [-basketDepth/2 + 0.2, basketDepth/2 - 0.2]) {
+      const bar = new THREE.Mesh(bottomBarGeo, metalMat);
+      bar.rotation.z = Math.PI / 2;
+      bar.position.set(0, 0.2, zOff);
+      bar.castShadow = true;
+      cart.add(bar);
+    }
+
+    // Support legs
+    for (const xOff of [-basketWidth/2 + 0.15, basketWidth/2 - 0.15]) {
+      for (const zOff of [-basketDepth/2 + 0.2, basketDepth/2 - 0.2]) {
+        const legGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.8, 6);
+        const leg = new THREE.Mesh(legGeo, metalMat);
+        leg.position.set(xOff, 0.6, zOff);
+        leg.castShadow = true;
+        cart.add(leg);
+      }
+    }
+
+    // Wheels
+    const wheelGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.08, 12);
+    const wheelPositions = [
+      { x: -basketWidth/2 + 0.15, z: -basketDepth/2 + 0.2 },
+      { x: basketWidth/2 - 0.15, z: -basketDepth/2 + 0.2 },
+      { x: -basketWidth/2 + 0.15, z: basketDepth/2 - 0.2 },
+      { x: basketWidth/2 - 0.15, z: basketDepth/2 - 0.2 },
+    ];
+    wheelPositions.forEach(pos => {
+      const wheel = new THREE.Mesh(wheelGeo, wheelMat);
+      wheel.rotation.z = Math.PI / 2;
+      wheel.position.set(pos.x, 0.18, pos.z);
+      wheel.castShadow = true;
+      cart.add(wheel);
+    });
+
+    // Groceries
+    const groceryMat1 = new THREE.MeshStandardMaterial({ color: 0xffaa00, roughness: 0.6 });
+    const groceryMat2 = new THREE.MeshStandardMaterial({ color: 0x66cc66, roughness: 0.6 });
+    const groceryMat3 = new THREE.MeshStandardMaterial({ color: 0xaa66cc, roughness: 0.6 });
+    const groceryMat4 = new THREE.MeshStandardMaterial({ color: 0xff6666, roughness: 0.6 });
+
+    const boxGeo = new THREE.BoxGeometry(0.4, 0.4, 0.4);
+    const sphereGeo = new THREE.SphereGeometry(0.22, 10, 10);
+
+    const g1 = new THREE.Mesh(boxGeo, groceryMat1);
+    g1.position.set(-0.4, basketY + 0.2, 0.1);
+    g1.rotation.y = 0.3;
+    g1.castShadow = true;
+    cart.add(g1);
+
+    const g2 = new THREE.Mesh(sphereGeo, groceryMat2);
+    g2.position.set(0.3, basketY + 0.28, -0.1);
+    g2.castShadow = true;
+    cart.add(g2);
+
+    const g3 = new THREE.Mesh(boxGeo, groceryMat3);
+    g3.position.set(0.1, basketY + 0.2, 0.35);
+    g3.rotation.y = -0.5;
+    g3.scale.set(0.8, 0.8, 0.8);
+    g3.castShadow = true;
+    cart.add(g3);
+
+    const g4 = new THREE.Mesh(sphereGeo, groceryMat4);
+    g4.position.set(-0.2, basketY + 0.42, -0.2);
+    g4.castShadow = true;
+    cart.add(g4);
+
+    // Grass tufts
+    const grassMat = new THREE.MeshStandardMaterial({ color: 0x5a9e5a, roughness: 0.9 });
+    for (let i = 0; i < 30; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 3.5 + Math.random() * 5;
+      const x = Math.cos(angle) * radius;
+      const z = Math.sin(angle) * radius;
+      const grassGeo = new THREE.ConeGeometry(0.1, 0.3 + Math.random() * 0.3, 4);
+      const grass = new THREE.Mesh(grassGeo, grassMat);
+      grass.position.set(x, 0.15, z);
+      grass.rotation.y = Math.random() * Math.PI;
+      grass.castShadow = true;
+      grass.receiveShadow = true;
+      scene.add(grass);
+    }
+
+    // --- Animation loop ---
+    const clock = new THREE.Clock();
+
+    function animate() {
+      const elapsed = performance.now() / 1000;
+      goat.position.y = Math.sin(elapsed * 6) * 0.03;
+      cart.rotation.z = Math.sin(elapsed * 5) * 0.01;
+      controls.update();
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // --- Required scene declaration ---
+    window.__scene = {
+      objects: [goat, cart],
+      controls: "orbit"
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+{
+  "render": "results/main/shots/eval_06-C1b-s1_r2/render.json",
+  "html": "results/main/html/eval_06-C1b-s1_r2.html",
+  "prompt": null,
+  "target": [
+    {
+      "name": "octopus",
+      "aliases": [
+        "octopus"
+      ]
+    },
+    {
+      "name": "piano",
+      "aliases": [
+        "piano",
+        "keyboard"
+      ]
+    }
+  ],
+  "clock": "virtual",
+  "deterministic": null,
+  "frames": {
+    "t0": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 1,
+      "background": {
+        "r": 11,
+        "g": 16,
+        "b": 32,
+        "ratio": 1
+      },
+      "nonBackgroundRatio": 0,
+      "lumMean": 16.09,
+      "lumStd": 0
+    },
+    "t1000": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 1,
+      "background": {
+        "r": 11,
+        "g": 16,
+        "b": 32,
+        "ratio": 1
+      },
+      "nonBackgroundRatio": 0,
+      "lumMean": 16.09,
+      "lumStd": 0
+    },
+    "view_b": {
+      "width": 800,
+      "height": 600,
+      "uniqueColors": 1,
+      "background": {
+        "r": 11,
+        "g": 16,
+        "b": 32,
+        "ratio": 1
+      },
+      "nonBackgroundRatio": 0,
+      "lumMean": 16.09,
+      "lumStd": 0
+    }
+  },
+  "diffs": {
+    "t0_vs_t1000": 0,
+    "t0_vs_view_b": 0
+  },
+  "checks": {
+    "E0": {
+      "pass": true,
+      "source": "html.heuristic",
+      "detail": {
+        "bytes": 11804,
+        "closedHtmlTag": true,
+        "startsAsDocument": true,
+        "note": "无 gen.json 时的降级判断"
+      }
+    },
+    "E1": {
+      "pass": true,
+      "source": "render.loadError",
+      "detail": "ok"
+    },
+    "E2": {
+      "pass": false,
+      "source": "render.errors",
+      "detail": {
+        "console": 0,
+        "page": 1,
+        "requestFailed": 0,
+        "first": [
+          "Failed to resolve module specifier \"three\". Relative references must start with either \"/\", \"./\", or \"../\"."
+        ]
+      }
+    },
+    "E3": {
+      "pass": false,
+      "source": "pixels.t0",
+      "detail": {
+        "nonBackgroundRatio": 0,
+        "uniqueColors": 1,
+        "background": {
+          "r": 11,
+          "g": 16,
+          "b": 32,
+          "ratio": 1
+        }
+      }
+    },
+    "E4": {
+      "pass": false,
+      "source": "scene.objects",
+      "detail": {
+        "groups": [
+          {
+            "name": "octopus",
+            "matched": false
+          },
+          {
+            "name": "piano",
+            "matched": false
+          }
+        ],
+        "declared": null
+      }
+    },
+    "E5": {
+      "pass": false,
+      "source": "pixels.t0_vs_view_b",
+      "detail": {
+        "diffRatio": 0,
+        "threshold": 0.005
+      }
+    },
+    "E6": {
+      "pass": false,
+      "source": "pixels.t0_vs_t1000",
+      "detail": {
+        "diffRatio": 0,
+        "threshold": 0.005
+      }
+    }
+  },
+  "Q_exec": 2,
+  "Q_exec_max": 7,
+  "scored": 7,
+  "judged_only": [],
+  "thresholds": {
+    "nonBackgroundMin": 0.02,
+    "uniqueColorsMin": 8,
+    "frameDiffMin": 0.005,
+    "pixelTolerance": 8
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "html": "results/main/html/eval_06-C1-s2_k3.html",
+  "chrome": "Chrome 156.0.8078.80",
+  "clockMode": "virtual",
+  "loadError": null,
+  "dragError": null,
+  "ms": 3861,
+  "facts": {
+    "canvasCount": 1,
+    "canvas": {
+      "width": 800,
+      "height": 600,
+      "clientWidth": 800,
+      "clientHeight": 600
+    },
+    "webgl": "webgl2",
+    "scene": {
+      "controls": "orbit",
+      "objects": [
+        "Group",
+        "Group",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Mesh",
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Group",
+        "Points"
+      ]
+    },
+    "title": "Octopus Playing a Piano",
+    "bodyText": "Drag to orbit · scroll to zoom"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "requests": []
+  },
+  "shots": {
+    "t0": {
+      "file": "results/main/shots/eval_06-C1-s2_k3/t0.png",
+      "bytes": 117419,
+      "sha256": "f29aa5f3ebfc9c556338478f1c44640f7cf090ad0ffc284cbc1f002a387c6de9"
+    },
+    "t1000": {
+      "file": "results/main/shots/eval_06-C1-s2_k3/t1000.png",
+      "bytes": 117953,
+      "sha256": "56410bf9d90bbe8d45e0a7dd4e821a8554fa9c7872651e4aab433723cc9e29c1"
+    },
+    "view_b": {
+      "file": "results/main/shots/eval_06-C1-s2_k3/view_b.png",
+      "bytes": 74959,
+      "sha256": "19e616729822b55f809b144f1e578b7b0af5451925c6d80d842e5ee358e6662b"
+    }
+  },
+  "repeat": 1,
+  "deterministic": null,
+  "allRunHashes": [
+    {
+      "t0": "f29aa5f3ebfc9c55",
+      "t1000": "56410bf9d90bbe8d",
+      "view_b": "19e616729822b55f"
+    }
+  ]
+}
